@@ -410,7 +410,27 @@ details.cfgdet .rules { font-size: 12px; margin-bottom: 4px; white-space: pre-li
 .ds-w tr.uneq td { opacity: .55; }
 .ds-w .pn { font-weight: 400; color: var(--gray); }
 .ds-w .eqn { display: inline-block; min-width: 1.6em; padding: 0 3px; border-radius: 4px; background: var(--cost); color: #fff; font-size: 11px; text-align: center; }
-.kwc[title] { text-decoration: underline dotted; cursor: help; }
+.kwc[title], button.kwc.tip { text-decoration: underline dotted; cursor: help; }
+button.kwc {
+  appearance: none; -webkit-appearance: none; background: none; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; line-height: inherit; border-radius: 2px; text-align: inherit;
+}
+td.kw, .ds-kws, .ab-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+td.kw { align-items: center; }
+button.kwc.tip { min-height: 22px; padding: 0 1px; }
+button.kwc.tip:hover, button.kwc.tip:focus-visible { background: color-mix(in srgb, var(--cost) 16%, transparent); }
+button.kwc.tip[aria-expanded="true"] { background: color-mix(in srgb, var(--cost) 22%, transparent); }
+button.kwc.tip:focus-visible { outline: 2px solid var(--cost); outline-offset: 1px; }
+.kw-tip {
+  flex: 1 0 100%; margin: 2px 0 4px; padding: 6px 8px; font-size: 12px; font-weight: 400;
+  line-height: 1.35; color: var(--text); background: var(--sect);
+  border-left: 3px solid var(--cost); border-radius: 3px;
+  white-space: pre-line; cursor: default; text-decoration: none;
+}
+.kw-tip[hidden] { display: none !important; }
+.ab-card.enh { border-left-color: var(--c-enh, var(--cost)); }
+.ab-card.enh .ab-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+html[data-c-enh] .enh-n { color: var(--c-enh); }
 .ds-sec { margin: 8px 0 10px; }
 .ds-h { font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: .04em; border-bottom: 2px solid var(--cost); padding-bottom: 2px; margin-bottom: 6px; }
 .ds-ab { margin: 4px 0; line-height: 1.4; }

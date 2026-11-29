@@ -771,12 +771,16 @@
   function savePlay(id, st) { const o = playAll(); o[id] = st; try { localStorage.setItem(LS_PLAY, JSON.stringify(o)); } catch (e) { /* ignore */ } }
   const playHash = (id) => `#/list/${encodeURIComponent(id)}/play`;
   function keepPlayScroll(fn) { const y = window.scrollY || 0; const cols = $$(".pcol").map((e) => e.scrollTop); fn(); $$(".pcol").forEach((e, i) => { e.scrollTop = cols[i] || 0; }); try { window.scrollTo(0, y); } catch (e) { /* ignore */ } }
-  // a unit's own enhancement text (name + rules) for the Play datasheet
+  // a unit's assigned enhancement (name, points, rules) for every datasheet / profile view
   function enhOf(F, r) {
-    const e = r.entry && r.entry.enh; if (!e) return null;
-    const d = F.dets[e.det]; const h = d && (d.d ? d.d.enh : d.enh);
-    const row = (h || (F.f.dets.find((y) => y.n === e.det) || {}).enh || []).find((y) => y[0] === e.name);
-    return row ? [row[0], row[2] || "", e.det] : [e.name, "", e.det];
+    const e = r && r.entry && r.entry.enh; if (!e) return null;
+    const d = F && F.dets && F.dets[e.det]; const h = d && (d.d ? d.d.enh : d.enh);
+    const row = (h || (F && F.f && (F.f.dets.find((y) => y.n === e.det) || {}).enh) || []).find((y) => y[0] === e.name);
+    return { name: row ? row[0] : e.name, pts: row ? row[1] : null, text: row ? (row[2] || "") : "", upgrade: !!(row && row[3]), det: e.det };
+  }
+  function enhSection(F, r) {
+    const en = enhOf(F, r); if (!en) return "";
+    return `<div class="ds-sec" data-testid="ds-enh"><div class="ds-h">Enhancement</div><div class="ab-card enh"><div class="ab-n"><span class="enh-n">${esc(en.name)}</span>${en.upgrade ? ` <span class="tag">Upgrade</span>` : ""}${en.pts != null ? " " + pts(en.pts) : ""}${en.det ? ` <span class="muted">(${esc(en.det)})</span>` : ""}</div>${en.text ? `<div class="ab-t">${esc(clean(en.text))}</div>` : ""}</div></div>`;
   }
   // compact profile line on each Play row (base stats with enhancement/attachment changes highlighted, as on the datasheet)
   function playStats(F, r) {
@@ -849,9 +853,7 @@
     const F = C.getFaction(S.idx, CUR); if (!F) return;
     const c = C.calcList(CUR, S.idx); const r = c.entries.find((x) => x.uid === uid); if (!r || !r.unit) return;
     const dets = (CUR.dets || []).map((n) => F.dets[n]).filter(Boolean);
-    const en = enhOf(F, r);
-    const head = (r.entry && r.entry.warlord ? `<div class="ab-card lead" data-testid="play-ds-warlord"><div class="ab-n">Warlord</div></div>` : "") +
-      (en ? `<div class="ds-sec" data-testid="play-ds-enh"><div class="ds-h">Enhancement</div><div class="ab-card enh"><div class="ab-n"><span class="enh-n">${esc(en[0])}</span> <span class="muted">(${esc(en[2])})</span></div>${en[1] ? `<div class="ab-t">${esc(clean(en[1]))}</div>` : ""}</div></div>` : "");
+    const head = (r.entry && r.entry.warlord ? `<div class="ab-card lead" data-testid="play-ds-warlord"><div class="ab-n">Warlord</div></div>` : "");
     const g = groupOf(r).filter((x) => x !== r).map((x) => x.name);
     modal(r.name + (g.length ? ` (+ ${g.join(", ")})` : ""), `<div class="play-ds" data-testid="play-ds">${head}${memberDatasheet(F, r, { play: true })}${unitStratsHtml(F, r.unit, dets)}</div>`, floatOpts("ds"));
   }
@@ -1095,8 +1097,24 @@
     if (!d.s || typeof d.s !== "object") d.s = {};
     return d;
   }
-  const kwTip = (k) => { const g = S.ds && S.ds.weapon_keywords; const base = String(k).replace(/\s+[\dD+\-"]+$/, "").replace(/^\[|\]$/g, "");
-    const t = g && (g[k] || g[base] || g[C.title ? base : base]); return t ? ` title="${esc(clean(t).slice(0, 400))}"` : ""; };
+  function factionKwNames() {
+    const s = new Set();
+    if (S.idx && S.idx.factions) for (const F of Object.values(S.idx.factions)) {
+      if (F.f && F.f.name) s.add(F.f.name);
+      for (const u of (F.f && F.f.units) || []) if (u.fk) s.add(u.fk);
+    }
+    if (S.ds && S.ds.factions) for (const f of Object.values(S.ds.factions)) {
+      for (const u of Object.values(f.units || {})) for (const k of (u.fkw || [])) s.add(k);
+    }
+    return s;
+  }
+  function kwChip(k, kind, unitDs, extraCls) {
+    const t = C.keywordText(k, { glossary: S.ds && S.ds.weapon_keywords, unitDs, kind, factionNames: factionKwNames(), unitName: unitDs && unitDs.n, ds: S.ds });
+    const label = String(k);
+    if (!t) return `<span class="kwc${extraCls ? " " + extraCls : ""}">${esc(label)}</span>`;
+    const tip = clean(t);
+    return `<button type="button" class="kwc tip${extraCls ? " " + extraCls : ""}" data-action="kw-tip" data-testid="kw" title="${esc(tip.slice(0, 400))}" aria-expanded="false" aria-label="${esc(label + ". " + tip)}">${esc(label)}</button><span class="kw-tip" hidden data-testid="kw-tip">${esc(tip)}</span>`;
+  }
   /* what the unit currently carries: weapon name -> count, picked option names; null when unknown */
   /* datasheet weapon profiles that some loadout option of the unit refers to (fixed gear or a choice) */
   const LO_REF = new WeakMap();
@@ -1167,7 +1185,7 @@
       const umods = smods.filter((m) => m.scope === "unit");            // other model types in the unit: unit-wide mods only
       const srow = (name, x, inv, mm, tid) => `<tr${tid || ""}><td class="nm">${esc(name)}</td>${statCell("M", x.M, mm)}${statCell("T", x.T, mm)}${statCell("SV", x.SV || x.Sv, mm)}${statCell("W", x.W, mm)}${statCell("LD", x.LD || x.Ld, mm)}${statCell("OC", x.OC, mm)}${statCell("INV", inv, mm, ' data-testid="ds-inv"')}</tr>`;
       if (!filt) html += `<table class="ds-t ds-unit" data-testid="ds-stats"><tr><th class="nm">Unit</th><th>M</th><th>T</th><th>Sv</th><th>W</th><th>Ld</th><th>OC</th><th>InSv</th></tr>
-        ${srow(u.n, st, ds.inv, smods)}${(ds.sx || []).map((x) => srow(x[0], x[1], x[2], umods, ' data-testid="ds-sx"')).join("")}</table>${smods.length ? emodNote(smods) : ""}${ds.src === "codex" ? `<div class="ds-src muted" data-testid="ds-codex">Source: Codex: Space Marines (11th edition)</div>` : ""}`;
+        ${srow(u.n, st, ds.inv, smods)}${(ds.sx || []).map((x) => srow(x[0], x[1], x[2], umods, ' data-testid="ds-sx"')).join("")}</table>${smods.length ? emodNote(smods) : ""}${ds.src === "codex" ? `<div class="ds-src muted" data-testid="ds-codex">Source: Codex: Space Marines (11th edition)</div>` : ""}${enhSection(F, r)}`;
       const wmods = (r ? C.entryStatMods(F, r, (CUR && CUR.dets) || [], wpn) : []).filter((m) => ["RANGE", "A", "WS", "BS", "S", "AP", "D"].includes(m.stat));
       if (filt && wmods.length) html += emodNote(wmods);
       const cnt = (w) => (eq ? eq.w.get(C.norm(w[0])) || 0 : null);
@@ -1185,7 +1203,7 @@
           ${ws.map((w) => { const n = cnt(w); const cls = n === null ? "" : n > 0 ? "eq" : "uneq";
             return w[2].map((p, i) => `<tr class="${cls}"${i === 0 ? ` data-weapon="${esc(w[0])}"` : ""}><td class="nm">${i === 0 ? `${n ? `<span class="eqn" title="Equipped">${n}×</span> ` : ""}${esc(w[0])}` : ""}${p[0] ? `<span class="pn">${i === 0 ? " – " : "↳ "}${esc(p[0])}</span>` : ""}</td>
               ${(() => { const wm = wmods.filter((m) => C.weaponMatches(m, kind, w[0] + " " + (p[0] || ""), p[7])); return statCell("RANGE", p[1], wm) + statCell("A", p[2], wm) + statCell(kind === "r" ? "BS" : "WS", p[3], wm) + statCell("S", p[4], wm) + statCell("AP", p[5], wm) + statCell("D", p[6], wm); })()}
-              <td class="kw">${(p[7] || []).map((k) => `<span class="kwc"${kwTip(k)}>${esc(k)}</span>`).join(", ") || "-"}</td></tr>`).join(""); }).join("")}</table>`;
+              <td class="kw">${(p[7] || []).map((k) => kwChip(k, "weapon", ds)).join("") || "-"}</td></tr>`).join(""); }).join("")}</table>`;
       };
       html += wtab("r", "Ranged Weapons", "BS") + wtab("m", "Melee Weapons", "WS");
       if (onlyEq) html += `<div class="ds-note muted" data-testid="ds-eq-note">Current loadout only (× = number of models carrying it).</div>`;
@@ -1212,7 +1230,7 @@
       const waHtml = wa.map((a) => { const on = waOn(a); const aura = isAura([a[1], a[2]]);
         return card(`${esc(a[1])}${C.norm(a[0]) !== C.norm(a[1]) ? ` <span class="muted">(${esc(a[0])})</span>` : ""}`, esc(clean(a[2])), `${eq ? (on ? "eq" : "uneq") : ""}${aura ? " aura" : ""}`, aura ? auraBadge : ""); }).join("");
       if (!filt) {
-        const core = ds.cr.length ? `<div class="ab-card core"><div class="ab-chips">${ds.cr.map((n) => `<span class="ab-chip kwc"${kwTip(n)}>${esc(n)}</span>`).join("")}</div></div>` : "";
+        const core = ds.cr.length ? `<div class="ab-card core"><div class="ab-chips">${ds.cr.map((n) => kwChip(n, "core", ds, "ab-chip")).join("")}</div></div>` : "";
         // Pactbound Zealots: the unit's Mark of Chaos and what it does
         const pm = r && CUR && C.markRuleActive(CUR, F) ? C.unitMark(CUR, F, u, r.entry, r.lo) : null;
         const pfx = pm ? (C.markEffects(CUR, F)[pm] || []) : [];
@@ -1246,9 +1264,11 @@
     }
     if (!filt) {
       const dk = ds || {};
-      html += `<div class="ds-sec" data-testid="ds-keywords"><div class="ds-h">Keywords</div><div class="ds-ab">${esc((dk.kwm ? u.kw.filter((k) => !dk.kwm.some((m) => m[1].includes(k))) : u.kw || []).join(", ") || "—")}</div>
-        ${(dk.kwm || []).map((m) => `<div class="ds-ab"><b>${esc(m[0])}:</b> ${esc(m[1].join(", "))}</div>`).join("")}
-        <div class="ds-ab"><b>Faction keywords:</b> ${esc(dk.fkw ? dk.fkw.join(", ") : u.fk || F.f.name)}</div></div>`;
+      const unitKws = dk.kwm ? (u.kw || []).filter((k) => !dk.kwm.some((m) => m[1].includes(k))) : (u.kw || []);
+      const facKws = dk.fkw && dk.fkw.length ? dk.fkw : [u.fk || (F && F.f && F.f.name)].filter(Boolean);
+      html += `<div class="ds-sec" data-testid="ds-keywords"><div class="ds-h">Keywords</div><div class="ds-ab ds-kws">${unitKws.length ? unitKws.map((k) => kwChip(k, "unit", Object.assign({ n: u.n }, dk))).join("") : "—"}</div>
+        ${(dk.kwm || []).map((m) => `<div class="ds-ab ds-kws"><b>${esc(m[0])}:</b> ${m[1].map((k) => kwChip(k, "unit", Object.assign({ n: u.n }, dk))).join("")}</div>`).join("")}
+        <div class="ds-ab ds-kws"><b>Faction keywords:</b> ${facKws.map((k) => kwChip(k, "faction", dk)).join("")}</div></div>`;
       if (!o.noPoints && !o.play) html += `<div class="ds-sec"><div class="ds-h">Points (MFM)</div>${pointsTable(u)}</div>`;
     }
     return `<div class="ds" data-testid="datasheet">${html}</div>`;
@@ -2507,26 +2527,33 @@
       renderRulesBody(); }, 70); },
     "meta-q": (t) => { S.ui.metaQ = t.value; const pos = t.selectionStart; renderMeta(null); const n = $("[data-input=meta-q]"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { /* ignore */ } } },
   };
-  /* "check" / "any unit" tags: tap shows the reason; must not toggle the <details> row. Tap again or elsewhere closes. */
+  /* "check" / "any unit" tags and weapon/unit keyword chips: tap shows the text; must not toggle a surrounding <details>.
+     Tap again or elsewhere closes. */
   function closeUstTips() {
     document.querySelectorAll(".ust-tip").forEach((el) => { el.hidden = true; });
     document.querySelectorAll("[data-action=ust-tip][aria-expanded=true]").forEach((el) => el.setAttribute("aria-expanded", "false"));
   }
+  function closeKwTips() {
+    document.querySelectorAll(".kw-tip").forEach((el) => { el.hidden = true; });
+    document.querySelectorAll("[data-action=kw-tip][aria-expanded=true]").forEach((el) => el.setAttribute("aria-expanded", "false"));
+  }
   document.addEventListener("click", (ev) => {
-    const tag = ev.target.closest && ev.target.closest("[data-action=ust-tip]");
-    const note = ev.target.closest && ev.target.closest(".ust-tip");
+    const tag = ev.target.closest && ev.target.closest("[data-action=ust-tip], [data-action=kw-tip]");
+    const note = ev.target.closest && ev.target.closest(".ust-tip, .kw-tip");
     if (tag) {
       ev.preventDefault();
       ev.stopPropagation();
-      const wrap = tag.closest("details.ust") || tag.parentElement;
-      const tip = wrap && wrap.querySelector(":scope > summary > .ust-tip, :scope > .ust-tip, .ust-tip");
+      const isKw = tag.dataset.action === "kw-tip";
+      const tip = isKw
+        ? (tag.nextElementSibling && tag.nextElementSibling.classList.contains("kw-tip") ? tag.nextElementSibling : null)
+        : (() => { const wrap = tag.closest("details.ust") || tag.parentElement; return wrap && wrap.querySelector(":scope > summary > .ust-tip, :scope > .ust-tip, .ust-tip"); })();
       const open = tip && !tip.hidden;
-      closeUstTips();
+      closeUstTips(); closeKwTips();
       if (tip && !open) { tip.hidden = false; tag.setAttribute("aria-expanded", "true"); }
       return;
     }
     if (note) { ev.preventDefault(); ev.stopPropagation(); return; }
-    closeUstTips();
+    closeUstTips(); closeKwTips();
   }, true);
   document.addEventListener("click", (ev) => {
     if (!ev.target.closest(".menu")) closeMenus();

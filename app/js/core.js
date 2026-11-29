@@ -1377,6 +1377,11 @@
     if (u.r === "Character" || u.r === "Epic Hero") add("Character");
     if (u.r === "Epic Hero") add("Epic Hero");
     if (u.r === "Dedicated Transport") { add("Dedicated Transport"); add("Transport"); }
+    // Native units also have the army's faction keyword, even when the datasheet lists a parent
+    // keyword instead (Heretic Astartes on a Death Guard unit, Asuryani in an Aeldari army).
+    // Allies and detachment-unlocked units keep only their own keywords (a Plague Legions
+    // Great Unclean One is not DEATH GUARD).
+    if (F && !u.grp && !u.req && !u.ally) add(F.f.name);
     // Space Marine chapters: units on a chapter page carry the chapter keyword (BLOOD ANGELS, SPACE WOLVES...)
     if (F && u.fk === "Adeptus Astartes" && !u.sg) add(F.f.name);
     return k;
@@ -2759,7 +2764,185 @@
   }
   /* ==== end text import ==== */
 
-  return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
+
+  /* ---------------------------------------------------------------- keyword / weapon-ability text (tappable tips) */
+  /* Faction- and datasheet-specific weapon abilities that are not in the core glossary. Wording from the printed
+     datasheet (via Wahapedia 11th ed.). Conversion is printed with more than one range (often 12" or 18"). */
+  const KW_WEAPON_EXTRAS = {
+    "Reverberating Summons": "Each time a model is destroyed by this weapon, you can select one friendly PLAGUEBEARERS unit within 12\" of the bearer and return 1 destroyed Plaguebearer model to that unit.",
+    "Conversion": "Each time an attack is made with this weapon, if the target is more than a specified distance from the bearer, an unmodified successful Hit roll of 4+ scores a Critical Hit. The distance is the one printed with this ability on the datasheet (often 12\" or 18\").",
+    "Psychic Assassin": "Each time you select a PSYKER unit as the target for this weapon, until those attacks are resolved, change the Attacks characteristic of this weapon to 6.",
+    "Defensive Array": "Once per phase, per unit: you can target this unit with the Fire Overwatch stratagem regardless of any other uses of that stratagem this phase. If you do, that use is -1 CP.",
+    "Plasma Warhead": "The bearer can only shoot with this weapon in your Shooting phase, and only if it Remained Stationary this turn and you did not use its Deathstrike Missile ability to Designate Target or Adjust Target this phase. When the bearer shoots with this weapon, do not select a target. Instead, resolve this weapon's attacks, rolling for each unit within 6\" of the centre of its Deathstrike Target marker individually.",
+    "Linked Fire": "When selecting targets for this weapon, you can measure range and determine visibility from another friendly FIRE PRISM model that is visible to the bearer. When doing so, this weapon has an Attacks characteristic of 1.",
+    "Impaled": "Each time this weapon scores a hit against an enemy MONSTER or VEHICLE unit, until the end of the turn, if the bearer selects that unit as a target of a charge, add 2 to Charge rolls made for the bearer.",
+    "Overcharge": "Each time the bearer takes a Hazardous test for this weapon profile, subtract 2 from the result.",
+    "Hooked": "Each time the bearer makes an attack with this weapon that targets a MONSTER or VEHICLE unit, if a hit is scored, until the end of the turn, if the bearer selects that unit as a target of a charge, add 2 to Charge rolls made for the bearer and enemy units cannot use the Fire Overwatch Stratagem to shoot at the bearer.",
+    "Harpooned": "When this unit declares a charge, if an enemy MONSTER/VEHICLE unit is within 12\" of this unit and was hit by an attack made by this weapon this turn, you can use this ability. If you do:\n- This unit has +2 to charge rolls until the end of the phase.\n- This unit must end that charge move engaged with that MONSTER/VEHICLE unit.",
+    "Hive Defences": "You can target this model with the Fire Overwatch Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this turn. This model can only be targeted with that Stratagem once per turn.",
+    "Hunter": "Always written [HUNTER: X]. Before selecting targets for this weapon, select one of its eligible profiles to make attacks with. Hunter profiles can only target units with the specified keywords (for example, MONSTER or VEHICLE)."
+  };
+  /* Category / role keywords that have no long ability text of their own: a short plain explanation of what they do. */
+  const KW_CATEGORY = {
+    "Infantry": "Foot troops. Many transports only carry Infantry, and a lot of stratagems and abilities name this keyword.",
+    "Character": "A character unit, usually a leader or hero. Character units have limits in an army, and rules such as Precision and the Epic Challenge stratagem interact with them.",
+    "Epic Hero": "A unique named character. You can only include one of each Epic Hero in your army, and they typically cannot take enhancements.",
+    "Battleline": "A core troop choice. The unit limit for Battleline is double that of other units, and some rules and detachments only apply to Battleline.",
+    "Vehicle": "A vehicle. Enemy Vehicles can be shot even while engaged (with -1 to hit, except Close-quarters), can move through some models, and many weapons have Anti-Vehicle.",
+    "Monster": "A monster. Monsters follow the same engaged-shooting and movement rules as Vehicles, and many weapons have Anti-Monster.",
+    "Fly": "This unit can take to the skies when it moves, passing over models and terrain as described in the Flying rules.",
+    "Aircraft": "An aircraft, with special movement rules. Aircraft typically cannot be charged or Heroically Intervened against in the usual way. See the Aircraft section of the Core Rules.",
+    "Psyker": "A psyker. Rules that affect Psykers can apply to this unit, and its Psychic weapons and abilities make Psychic Attacks.",
+    "Mounted": "Cavalry or bikers. A unit type keyword; some transports, terrain and abilities treat Mounted units differently from Infantry.",
+    "Beast": "A beast. A unit type keyword that some rules, transports and terrain interact with.",
+    "Swarm": "A swarm. A unit type keyword; some weapons and abilities interact specifically with Swarms.",
+    "Walker": "A walking vehicle (Dreadnoughts, some Knights, and similar). A Vehicle sub-type that some abilities name.",
+    "Titanic": "A titanic unit (Knights, Super-heavy vehicles, some huge monsters). Titanic models have special movement around terrain, and some weapons have Anti-Titanic.",
+    "Towering": "A towering unit. Towering models can gain Plunging Fire when shooting targets within 12\" on lower ground, and some rules and weapons name this keyword.",
+    "Fortification": "A fortification. It uses the Fortification rules (limited movement and special engagement rules for units fighting it).",
+    "Dedicated Transport": "A transport taken to carry other units. The unit limit for Dedicated Transports is double that of other units.",
+    "Transport": "This model can carry passengers, as described on its datasheet. See the Transport rules for embarking and disembarking.",
+    "Grenades": "This unit can be the target of the Explosives Core Stratagem (1 CP), which also names Grenades units.",
+    "Explosives": "This unit can be the target of the Explosives Core Stratagem (1 CP): an unengaged model in the unit throws explosives at an enemy within 8\", rolling six D6 and inflicting a mortal wound for each 4+.",
+    "Smoke": "This unit can be the target of the Smokescreen Core Stratagem (1 CP), giving it (and units hidden by it) the benefit of Cover for the rest of your opponent's Shooting phase.",
+    "Leader": "A unit with Leader can be attached to a bodyguard unit before the battle, in the Muster Armies step, to form a single attached unit.",
+    "Support": "A support unit can be attached to a bodyguard (often alongside a Leader) to form a single attached unit.",
+    "Warlord": "Your Warlord is the leader of your army. You must pick one unit as your Warlord, and some stratagems and abilities only apply to the Warlord.",
+    "Imperium": "An allegiance keyword. Rules, detachments and army restrictions that name IMPERIUM can apply to this unit, and it can be included in some allied Imperium armies.",
+    "Chaos": "An allegiance keyword. Rules, detachments and army restrictions that name CHAOS can apply to this unit, and it can be included in some allied Chaos armies.",
+    "Aeldari": "An allegiance keyword. Rules, detachments and army restrictions that name AELDARI can apply to this unit, and it can be included in some allied Aeldari armies."
+  };
+
+  function kwFold(s) {
+    return String(s || "").replace(/^\[|\]$/g, "").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/\s+/g, " ").trim();
+  }
+  function kwBare(s) {
+    return kwFold(s).replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function kwStripParam(s) {
+    return kwBare(s).replace(/\s+(?:\d*[dD]\d+(?:\+\d+)?|\d+\+?|\d+"?)\*?$/u, "").trim();
+  }
+  function kwParenNote(s) {
+    const m = String(s || "").match(/\(([^)]+)\)/);
+    return m ? " (" + m[1].trim().replace(/[.]+$/, "") + ".)" : "";
+  }
+  function kwIndex(glossary) {
+    const idx = Object.create(null);
+    const add = (k, t) => {
+      if (!k || t == null || t === "") return;
+      for (const key of [k, kwFold(k), kwFold(k).toLowerCase(), norm(k)]) if (key && idx[key] == null) idx[key] = t;
+    };
+    for (const [k, t] of Object.entries(KW_WEAPON_EXTRAS)) add(k, t);
+    for (const [k, t] of Object.entries(KW_CATEGORY)) add(k, t);
+    for (const [k, t] of Object.entries(glossary || {})) add(k, t);
+    return idx;
+  }
+  function kwLookup(idx, raw) {
+    if (raw == null || raw === "") return "";
+    const folded = kwFold(raw);
+    const tries = [raw, folded, folded.toLowerCase(), norm(raw), kwStripParam(folded), kwStripParam(folded).toLowerCase(), norm(kwStripParam(folded))];
+    for (const k of tries) if (k && idx[k]) return idx[k];
+    if (/^anti[- ]/i.test(folded) || /^anti[- ]/i.test(kwStripParam(folded))) return idx.Anti || idx.anti || idx[norm("Anti")] || "";
+    return "";
+  }
+  function kwQualifierNote(base, q, isHunter) {
+    const raw = String(q || "").trim().replace(/[.]+$/, "");
+    if (!raw) return "";
+    if (/^non-?$/i.test(raw)) return " This weapon only has this ability against some targets.";
+    const non = /^non[- ]/i.test(raw);
+    const rest = raw.replace(/^non[- ]/i, "").replace(/\s*\/\s*/g, " or ").toUpperCase();
+    if (isHunter) return rest ? ` This profile can only target ${rest} units.` : "";
+    if (non) return ` This weapon only has this ability when the target is not a ${rest} unit.`;
+    return ` This weapon only has this ability when the target is a ${rest} unit.`;
+  }
+  function kwFromUnit(unitDs, raw) {
+    if (!unitDs || !raw) return "";
+    const want = norm(String(raw).replace(/\s*\([^)]*\)\s*/g, " "));
+    if (!want) return "";
+    const rows = [].concat(unitDs.ab || [], unitDs.wa || []);
+    for (const a of rows) {
+      const name = Array.isArray(a) ? (a.length > 2 ? a[1] : a[0]) : a;
+      const text = Array.isArray(a) ? (a.length > 2 ? a[2] : a[1]) : "";
+      const n = String(name || "").replace(/\s*\([^)]*\)\s*/g, " ");
+      if (norm(n) === want && text) return String(text);
+    }
+    return "";
+  }
+  function kwFromFactionRules(ds, raw) {
+    const want = norm(String(raw).replace(/\s*\([^)]*\)\s*/g, " "));
+    if (!ds || !ds.factions || !want) return "";
+    for (const f of Object.values(ds.factions)) {
+      for (const r of f.rules || []) {
+        if (norm(r[0]) === want && r[1]) return String(r[1]);
+      }
+    }
+    return "";
+  }
+  function kwPrefixLookup(idx, raw) {
+    const nraw = norm(kwBare(raw));
+    if (!nraw || nraw.length < 8) return "";
+    let best = "", bestLen = 0;
+    for (const key of Object.keys(idx)) {
+      const nk = norm(key);
+      if (nk.length >= 8 && nraw.startsWith(nk) && nk.length > bestLen) { best = idx[key]; bestLen = nk.length; }
+    }
+    return best;
+  }
+  function kwFactionNames(ds, factions) {
+    const s = new Set();
+    const add = (k) => { if (k) s.add(String(k)); };
+    if (factions) {
+      const list = Array.isArray(factions) ? factions : Object.values(factions);
+      for (const f of list) {
+        const fac = f && (f.f || f);
+        add(fac && fac.name);
+        add(f && f.name);
+        for (const u of (fac && fac.units) || (f && f.units) || []) add(u.fk);
+      }
+    }
+    if (ds && ds.factions) for (const f of Object.values(ds.factions)) {
+      for (const u of Object.values(f.units || {})) for (const k of (u.fkw || [])) add(k);
+    }
+    return s;
+  }
+  function kwFactionText(name) {
+    const n = String(name || "").trim();
+    if (!n) return "";
+    return n + " is this unit's faction keyword. You use it when mustering your army, and army rules, detachments and stratagems that name " + n.toUpperCase() + " can apply to this unit.";
+  }
+  function kwGenericUnitText(name, unitName) {
+    const n = String(name || "").trim();
+    if (!n) return "";
+    if (unitName && norm(n) === norm(unitName)) return "This unit's name also counts as a keyword, so rules that name " + n.toUpperCase() + " apply to it.";
+    return "A keyword on this datasheet. Stratagems, enhancements and abilities that name " + n.toUpperCase() + " can apply to this unit.";
+  }
+  /* Resolve the rules text (or a short explanation) for a weapon ability, core ability, unit keyword or faction keyword.
+     opts: { glossary, unitDs, kind ('weapon'|'core'|'unit'|'faction'), factionNames, unitName, ds, factions } */
+  function keywordText(raw, opts) {
+    opts = opts || {};
+    const kind = opts.kind || "";
+    const idx = kwIndex(opts.glossary);
+    const folded = kwFold(raw);
+    const colon = folded.match(/^(.*?)\s*:\s*(.+)$/);
+    const base = colon ? colon[1].trim() : folded;
+    const qual = colon ? colon[2].trim() : "";
+    let text = kwLookup(idx, raw) || (colon ? kwLookup(idx, base) : "")
+      || kwFromUnit(opts.unitDs, raw) || (colon ? kwFromUnit(opts.unitDs, base) : "")
+      || kwFromFactionRules(opts.ds, raw) || kwFromFactionRules(opts.ds, base)
+      || kwPrefixLookup(idx, raw);
+    if (text && qual) text = text + kwQualifierNote(base, qual, norm(kwStripParam(base)) === "hunter");
+    const paren = kwParenNote(raw);
+    if (text && paren && !text.includes(paren.trim())) text = text + paren;
+    if (text) return text;
+    const names = opts.factionNames || kwFactionNames(opts.ds, opts.factions);
+    const isFac = kind === "faction" || (names && [...names].some((n) => norm(n) === norm(folded)));
+    if (isFac) return kwFactionText(folded);
+    if (kind === "unit" || kind === "faction") return kwGenericUnitText(folded, opts.unitName);
+    if (kind === "weapon" || kind === "core") return "";
+    return kwGenericUnitText(folded, opts.unitName);
+  }
+
+  return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, keywordText, KW_WEAPON_EXTRAS, KW_CATEGORY, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
     minCost, unitLimit, isCharacter, isEpicHero, isBattleline, isTransport, newList, newEntry, calcList, searchUnits,
     diffData, diffLists, costSummary, listToText, exportLists, importLists, duplicateList,
     EXPORT_FORMATS, exportText, exportYellowscribe, exportYellowscribeRosz, ysCodeFrom, ysResolveGear, zipStore, crc32, discordBlocks, toMarkdown, b64urlEncode, b64urlDecode, shareableList, listFromShareable };

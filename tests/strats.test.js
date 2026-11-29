@@ -105,3 +105,28 @@ test("targets that aren't your units are never listed; rule-granted keywords are
   assert.equal(r.core.total, 10);
   assert.deepEqual(r.core.items.map((x) => x.s[0]), ["COMMAND RE-ROLL", "INSANE BRAVERY", "EXPLOSIVES", "RAPID INGRESS", "FIRE OVERWATCH", "HEROIC INTERVENTION", "COUNTEROFFENSIVE"]);
 });
+
+test("Death Guard Tallyband Summoners: Clutching Corruption targets DEATH GUARD, not Plague Legions daemons", () => {
+  const dg = "death-guard", s = st(dg, "Tallyband Summoners", "Clutching Corruption");
+  assert.match(C.stratTargetText(s), /DEATH GUARD unit from your army/i);
+  yes(dg, "Plague Marines", s);
+  yes(dg, "Lord of Virulence", s);
+  yes(dg, "Mortarion", s);
+  no(dg, "Great Unclean One", s, "(Plague Legions, no DEATH GUARD keyword)");
+  no(dg, "Rotigus", s, "(Plague Legions, no DEATH GUARD keyword)");
+  no(dg, "Nurglings", s);
+  // datasheet / grimslate may list the parent keyword (Heretic Astartes) instead of DEATH GUARD;
+  // native Death Guard units must still match
+  const F = I.factions[dg], raw = F.units["Plague Marines"];
+  const u = Object.assign({}, raw, { fk: "Heretic Astartes" });
+  const m = C.unitStratMatch(u, F, s);
+  assert.equal(m.ok, true, `Plague Marines with fk=Heretic Astartes must still get Clutching Corruption – ${m.why}`);
+  assert.match(m.why, /DEATH GUARD/i);
+});
+
+test("native units receive the army faction keyword for 'X unit from your army' stratagems", () => {
+  // Howling Banshees are Asuryani but their datasheet omits the AELDARI keyword
+  const ae = "aeldari", s = st(ae, "Corsair Coterie", "Pirates’ Due");
+  yes(ae, "Howling Banshees", s, "(army keyword AELDARI, even though fk is Asuryani and AELDARI is missing from kw)");
+  yes(ae, "Dire Avengers", s);
+});
