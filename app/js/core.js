@@ -366,10 +366,11 @@
     const o = modelOptions(unit, copy || 1);
     return o.length ? Math.min(...o.map((x) => x.points)) : 0;
   }
-  function unitLimit(unit, size) {
+  /* bl: optional predicate from battlelineGrants(list, F) - true when a selected detachment gives this datasheet BATTLELINE */
+  function unitLimit(unit, size, bl) {
     if (isEpicHero(unit)) return 1;
     if (!size || size.unit_limit == null) return null;
-    return (isBattleline(unit) || isTransport(unit)) ? size.unit_limit * 2 : size.unit_limit;
+    return (isBattleline(unit) || isTransport(unit) || (typeof bl === "function" ? bl(unit) : !!bl)) ? size.unit_limit * 2 : size.unit_limit;
   }
 
   /* ---------------------------------------------------------------- list model */
@@ -730,8 +731,9 @@
     for (const r of res.entries) if (r.entry.enh && r.unit) { const g = r.attachedTo ? r.attachedTo.uid : r.uid; (enhByGroup[g] = enhByGroup[g] || []).push(r); }
     for (const rs of Object.values(enhByGroup)) if (rs.length > 1)
       err(`No unit (including attached units) can have more than one enhancement: ${rs.map((x) => `${x.unit.n} (${x.entry.enh.name})`).join(", ")}`, rs[1].uid);
+    const blg = battlelineGrants(list, F);
     for (const [n, c] of Object.entries(copies)) {
-      const u = F.units[n]; const lim = unitLimit(u, size);
+      const u = F.units[n]; const lim = unitLimit(u, size, blg);
       if (lim != null && c > lim) err(`${n}: ${c} / ${lim} units`);
     }
     for (const [k, v] of Object.entries(enhUse)) {
@@ -1385,6 +1387,46 @@
     // Space Marine chapters: units on a chapter page carry the chapter keyword (BLOOD ANGELS, SPACE WOLVES...)
     if (F && u.fk === "Adeptus Astartes" && !u.sg) add(F.f.name);
     return k;
+  }
+  /* Detachment rules that give units the BATTLELINE keyword ('POXWALKERS units from your army gain the BATTLELINE keyword',
+     'Friendly OUTRIDER SQUAD units have BATTLELINE.', or the list form 'Friendly X units have:' + a 'BATTLELINE.' line).
+     Parsed from the rule text: [{ subj: [keyword phrases], wl: [phrases] | null }]. wl = 'If a friendly X model is your
+     WARLORD, ...' - the grant only applies while the list's Warlord is such a model. */
+  function detBattlelineRules(d) {
+    if (!d || !d.rule || !d.rule[1]) return [];
+    if (d._blg) return d._blg;
+    const out = [];
+    const lines = String(d.rule[1]).split("\n").map((x) => x.trim()).filter(Boolean);
+    const add = (head) => {
+      let wl = null, subj = head;
+      const w = head.match(/^(.*?\bis your WARLORD),?\s*(.*)$/i);
+      if (w) { wl = emPhrases(w[1]).filter((x) => !x.excl && x.p !== "WARLORD").map((x) => x.p); subj = w[2]; }
+      const ph = emPhrases(subj).filter((x) => !x.excl && x.p !== "BATTLELINE").map((x) => x.p);
+      if (ph.length) out.push({ subj: ph, wl: wl && wl.length ? wl : null });
+    };
+    lines.forEach((ln, i) => {
+      if (/^BATTLELINE\.?$/i.test(ln)) {                               // 'Friendly X units have:' then a 'BATTLELINE.' line
+        for (let j = i - 1; j >= 0; j--) { if (/\bhave:?$/i.test(lines[j])) { add(lines[j].replace(/:?$/, "")); break; } if (!/^[A-Z0-9'’ ./+-]+\.?$/.test(lines[j])) break; }
+        return;
+      }
+      for (const sent of ln.split(/(?<=\.)\s+/)) {
+        const g = sent.match(/^(.*?)\b(?:units?|models?)\b[^.]*?\b(?:gains?|have|has) (?:the )?BATTLELINE\b(?! (?:models|unit))/i);
+        if (g) add(g[1] + "units");
+      }
+    });
+    Object.defineProperty(d, "_blg", { value: out, enumerable: false });
+    return out;
+  }
+  /* -> predicate(unit) | null: does one of the list's selected detachments give this datasheet BATTLELINE (raising its unit limit to the Battleline cap)? */
+  function battlelineGrants(list, F) {
+    if (!list || !F || !F.dets) return null;
+    const rules = [];
+    for (const dn of list.dets || []) for (const r of detBattlelineRules(F.dets[dn])) rules.push(r);
+    if (!rules.length) return null;
+    const wlSets = (list.entries || []).filter((e) => e.warlord).map((e) => { const u = F.units[e.unit] || findUnit(F, e.unit); return u ? unitKeywords(u, F) : null; }).filter(Boolean);
+    const active = rules.filter((r) => !r.wl || wlSets.some((set) => r.wl.every((p) => kwMatch(p, set))));
+    if (!active.length) return null;
+    return (u) => { if (!u) return false; const set = unitKeywords(u, F); return active.some((r) => r.subj.some((p) => kwMatch(p, set))); };
   }
   function stratVocab(F) {
     if (F && F._stv) return F._stv;
@@ -2943,7 +2985,7 @@
   }
 
   return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, keywordText, KW_WEAPON_EXTRAS, KW_CATEGORY, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
-    minCost, unitLimit, isCharacter, isEpicHero, isBattleline, isTransport, newList, newEntry, calcList, searchUnits,
+    minCost, unitLimit, battlelineGrants, detBattlelineRules, isCharacter, isEpicHero, isBattleline, isTransport, newList, newEntry, calcList, searchUnits,
     diffData, diffLists, costSummary, listToText, exportLists, importLists, duplicateList,
     EXPORT_FORMATS, exportText, exportYellowscribe, exportYellowscribeRosz, ysCodeFrom, ysResolveGear, zipStore, crc32, discordBlocks, toMarkdown, b64urlEncode, b64urlDecode, shareableList, listFromShareable };
 });

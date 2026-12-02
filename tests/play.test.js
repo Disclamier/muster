@@ -118,7 +118,7 @@ test("Play assets: icon, styles, service worker bump", () => {
   const css = read("css/app.css");
   assert.match(css, /\.backfab\.playback \{ position: fixed; right: max\(14px/);
   assert.match(css, /html\[data-c-list\] \.prow \.pl1 \.n \{ color: var\(--c-list\); \}/);
-  assert.match(read("sw.js"), /muster-shell-v74/);
+  assert.match(read("sw.js"), /muster-shell-v75/);
 });
 
 test("PC (wide + mouse) looks like v70: no Play button, no list-row Play, #/list/<id>/play opens the editor", async () => {

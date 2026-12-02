@@ -890,9 +890,9 @@
       Show ${lockedAll.length} unit${lockedAll.length === 1 ? "" : "s"} that need${lockedAll.length === 1 ? "s" : ""} another detachment <span class="muted">(${esc([...new Set(lockedAll.flatMap((u) => u.req))].join(", "))})</span></label>` : "";
     const own = units.filter((u) => !u.af), allied = units.filter((u) => u.af);
     const byRole = {}; for (const u of own) (byRole[u.r] = byRole[u.r] || []).push(u);
-    const size = c.size;
+    const size = c.size; const blg = C.battlelineGrants(l, F);   // detachment-granted BATTLELINE (Shamblerot Poxwalkers) raises the cap
     const row = (u) => {
-          const n = copies[u.n] || 0; const lim = C.unitLimit(u, size); let al = C.unitAllowed(u, l);
+          const n = copies[u.n] || 0; const lim = C.unitLimit(u, size, blg); let al = C.unitAllowed(u, l);
           if (al.ok && u.af) al = C.allyAddCheck(u, c.allies, size, C.minCost(u, n + 1));   // allied: points cap / Daemonic Pact god ratio
           if (!al.ok) return `<div class="crow locked" data-unit="${esc(u.n)}" data-testid="locked-unit" title="${esc(al.reason)}">
             ${pts(C.minCost(u, n + 1))}<span class="cname">${esc(u.n)}${u.lg ? `<span class="tag">Legends</span>` : ""}<span class="why">🔒 ${esc(al.reason)}</span></span>
@@ -1548,7 +1548,7 @@
       <ul class="errlist">${c.errors.map((x) => `<li class="err"${x.uid ? ` data-action="select-entry" data-uid="${esc(x.uid)}"` : ""}>${esc(x.msg)}</li>`).join("")}</ul>
       ${c.warnings.length ? `<b>Warnings</b><ul class="errlist">${c.warnings.map((x) => `<li class="warn"${x.uid ? ` data-action="select-entry" data-uid="${esc(x.uid)}"` : ""}>${esc(x.msg)}</li>`).join("")}</ul>` : ""}
       ${!c.errors.length && !c.warnings.length ? "<p>This list passes all checks Muster knows about.</p>" : ""}
-      <p class="muted">Checks: points limit, Detachment Points, enhancement count/eligibility/duplicates, unit limits (Battleline &amp; Dedicated Transport ×2, Epic Heroes 1), Warlord, Force Disposition. Detachment-granted Battleline is not modelled.</p></div>`;
+      <p class="muted">Checks: points limit, Detachment Points, enhancement count/eligibility/duplicates, unit limits (Battleline &amp; Dedicated Transport ×2, Epic Heroes 1), Warlord, Force Disposition. A detachment that gives a unit BATTLELINE (e.g. Shamblerot Poxwalkers) raises that unit's limit too.</p></div>`;
   }
 
   /* ------------------------------------------------------------------ export (mirrors New Recruit's export dialog) */
