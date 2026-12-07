@@ -29,7 +29,10 @@ test("no unit in any faction outside the Daemon Princes carries the Heretic Asta
 test("CSM characters: no mark picker, no mark stat changes; the Daemon Prince keeps both", () => {
   const F = I.factions["chaos-space-marines"];
   const l = C.newList({ name: "x", faction: "chaos-space-marines", sub: "chaos-space-marines" }); l.dets = CSM.dets.map((d) => d.n).slice(0, 1);
-  for (const u of CSM.units.filter((x) => (x.kw || []).includes("Character") && !DP.includes(x.n))) {
+  // the Chaos Daemons Daemon Prince of Chaos (Daemonic Pact ally) has its own Daemonic Allegiance (same modifiers, "if this
+  // model has the KHORNE keyword ..."): its pick is a keyword, not a Heretic Astartes mark picker
+  const ownAllegiance = (x) => (x.lo && x.lo.m || []).some((m) => (m[4] || []).some((sl) => /^(daemonic )?allegiance$/i.test(sl[0])));
+  for (const u of CSM.units.filter((x) => (x.kw || []).includes("Character") && !DP.includes(x.n) && !ownAllegiance(x))) {
     assert.equal(C.markChoices(l, F, u), null, u.n);
     const ds = D.factions["chaos-space-marines"].units[u.n]; if (!ds || !C.hasLoadout(u)) continue;
     const lo = C.getLoadout(u, {}, (C.modelOptions(u, 1)[0] || { models: 1 }).models);
@@ -41,6 +44,28 @@ test("CSM characters: no mark picker, no mark stat changes; the Daemon Prince ke
   lo.p[key] = { Tzeentch: 1 };
   const mods = C.entryStatMods(F, { unit: dp, lo, entry: {} }, [], dds.wp.map((w) => w[0]));
   assert.ok(mods.some((m) => m.stat === "A" && /Tzeentch/.test(m.enh)), "DP Tzeentch +3 A");
+  // the Daemon Prince of Chaos ally: no Pactbound mark picker; its Allegiance pick only changes its own characteristic
+  for (const u of CSM.units.filter(ownAllegiance)) {
+    const pz = C.newList({ name: "p", faction: "chaos-space-marines", sub: "chaos-space-marines" }); pz.dets = ["Pactbound Zealots"];
+    assert.equal(C.markChoices(pz, F, u), null, u.n);
+    const ds = D.factions["chaos-space-marines"].units[u.n]; if (!ds) continue;
+    const l2 = C.getLoadout(u, {}, 1), k2 = Object.keys(l2.p).find((k) => /\|(Daemonic )?Allegiance$/i.test(k)); if (!k2) continue;
+    l2.p[k2] = { Nurgle: 1 };
+    const m2 = C.entryStatMods(F, { unit: u, lo: l2, entry: {} }, [], ds.wp.map((w) => w[0])).filter((m) => m.src === "gear");
+    assert.ok(m2.every((m) => /Nurgle/.test(m.enh)), `${u.n}: only the picked allegiance`);
+  }
+});
+
+test("Heretic Astartes Daemon Princes: the mark is one required pick of the four gods, published as 'Mark of Chaos' whatever the source calls it", () => {
+  for (const n of DP) {
+    const u = CSM.units.find((x) => x.n === n);
+    const sl = u.lo.m[0][4].filter((x) => /mark of chaos|allegiance/i.test(x[0]));
+    assert.deepEqual(sl.map((x) => x[0]), ["Mark of Chaos"], n);
+    assert.deepEqual(sl[0][1].map((o) => o[0]).sort(), ["Khorne", "Nurgle", "Slaanesh", "Tzeentch"], n);
+    assert.equal(sl[0][3], 1, `${n}: required`); assert.ok(!sl[0][5], `${n}: not optional`);
+    const lo = C.getLoadout(u, {}, 1); const picks = Object.values(lo.p[`${n}|Mark of Chaos`] || {}).reduce((a, b) => a + b, 0);
+    assert.equal(picks, 1, `${n}: one mark picked by default`);
+  }
 });
 
 /* Pactbound Zealots Marks of Chaos (GW app screenshot from James 18 Oct = 40k.app = Wahapedia 11e) */

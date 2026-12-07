@@ -55,6 +55,33 @@ def strip_dp_marks(ds_out, stats):
             keep = [a for a in d["wa"] if (a[0], a[1], a[2]) not in texts]
             if len(keep) != len(d["wa"]):
                 d["wa"] = keep; stats["dp_mark_cards_removed"] = stats.get("dp_mark_cards_removed", 0) + 1
+DP_MARK_SLOT = "Mark of Chaos"   # the app's loadout key ('<model>|Mark of Chaos'): saved lists keep their pick
+DP_MARK_GODS = ("Khorne", "Nurgle", "Slaanesh", "Tzeentch")
+_DP_MARK_SLOT_RE = re.compile(r"^(?:daemonic\s+)?allegiance$|^marks?\s+of\s+chaos$", re.I)
+
+
+def normalize_dp_mark_slot(lo, stats):
+    """Heretic Astartes Daemon Prince (with and without wings): the datasheet's 'Daemonic Allegiance' choice (GW app /
+    Wahapedia 11e: must select KHORNE, TZEENTCH, NURGLE or SLAANESH; each gives its characteristic modifier). The
+    secondary source has shipped it as 'Mark of Chaos' (optional, + Chaos Undivided; until 2026-12-03) and as
+    'Daemonic Allegiance' (one required, Khorne default; from 2026-12-04). Whatever the slot is called, publish it under
+    one stable name so the app's mark logic and saved lists ('<model>|Mark of Chaos' picks) keep working, as exactly one
+    required pick of the four gods (the datasheet rule); the option texts are kept as the source has them."""
+    for m in (lo or {}).get("m") or []:
+        for sl in m[4] or []:
+            names = {o[0] for o in sl[1] or []}
+            if not (_DP_MARK_SLOT_RE.match(sl[0] or "") or (names and names <= MARK_NAMES and len(names) >= 4)):
+                continue
+            if sl[0] != DP_MARK_SLOT:
+                stats["dp_mark_slot_renamed"] = stats.get("dp_mark_slot_renamed", 0) + 1
+                sl[0] = DP_MARK_SLOT
+            # the rule: 'you must select one of' KHORNE / TZEENTCH / NURGLE / SLAANESH (no Chaos Undivided, not optional)
+            gods = [o for o in sl[1] if o[0] in DP_MARK_GODS]
+            if len(gods) == len(DP_MARK_GODS) and (len(gods) != len(sl[1]) or sl[3] != 1 or sl[5]):
+                stats["dp_mark_slot_fixed"] = stats.get("dp_mark_slot_fixed", 0) + 1
+                sl[1] = gods; sl[2] = [d for d in (sl[2] or []) if d in DP_MARK_GODS][:1] or [gods[0][0]]; sl[3] = 1; sl[5] = 0
+
+
 NEW_CODEX_FACTIONS = {"adeptus-custodes"}   # MFM lists the full post-codex detachment list; secondary-only ones are obsolete
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
@@ -541,6 +568,7 @@ def merge(mfm, gs):
             # the mark is a keyword chosen under the Pactbound Zealots rule (entry.mark in the app). Cultists: no boons.
             for x in units:
                 lo = x.get("lo") or {}
+                if x["n"] in CSM_MARK_UNITS: normalize_dp_mark_slot(lo, stats)
                 for m in lo.get("m") or []:
                     keep = x["n"] in CSM_MARK_UNITS
                     m[4] = [sl for sl in m[4] if (sl[0] != "Mark of Chaos" or keep) and not (sl[0] == "Chaos Boons" and "Damned" in (x.get("kw") or []))]

@@ -1221,14 +1221,19 @@
       const auraBadge = `<span class="aura-badge">Aura</span>`;
       // wargear abilities: the datasheet's own plus unit abilities that are wargear (Tomb Blades Shieldvanes / Shadowloom / Nebuloscope)
       const waAll = C.wargearAbilities(u, ds);
-      const waFromAb = new Set(waAll.filter((a) => !(ds.wa || []).some((x) => x[1] === a[1])).map((a) => a[1]));
+      // an ability already shown as wargear is not repeated under the datasheet abilities (the source lists Shieldvanes,
+      // Null Rod, Storm Shield ... in both; names compared loosely: 'Shieldvane' / 'Shieldvanes', 'Nuncio-aquila' / 'Nuncio Aquila')
+      const sgN = (t) => C.norm(String(t || "").replace(/\s*\(aura\)\s*/i, " ")).replace(/s$/, "");
+      const waNames = new Set(waAll.flatMap((a) => [sgN(a[0]), sgN(a[1])]));
+      const waFromAb = new Set(waAll.filter((a) => !(ds.wa || []).some((x) => x[1] === a[1])).map((a) => a[1])
+        .concat((ds.ab || []).filter((a) => waNames.has(sgN(a[0]))).map((a) => a[0])));
       const waOn0 = (a) => !!eq && [a[0], a[1]].some((n) => eq.picks.has(C.norm(n)) || eq.w.has(C.norm(n)) || (eq.models && eq.models.has(C.norm(n))));
       const wa = waAll.filter((a) => (matchItem(a[0]) || matchItem(a[1])) && (!onlyEq || waOn0(a) || ![a[0], a[1]].some((n) => ref.gear.has(C.norm(n)))));
       const stripAura = (n) => C.norm(String(n || "").replace(/\s*\(aura\)\s*/i, " "));
       const waHidden = new Set(onlyEq ? waAll.filter((a) => !wa.includes(a)).map((a) => stripAura(a[1])) : []);
       const waOn = (a) => !!eq && [a[0], a[1]].some((n) => eq.picks.has(C.norm(n)) || eq.w.has(C.norm(n)) || (eq.models && eq.models.has(C.norm(n))));
       const waHtml = wa.map((a) => { const on = waOn(a); const aura = isAura([a[1], a[2]]);
-        return card(`${esc(a[1])}${C.norm(a[0]) !== C.norm(a[1]) ? ` <span class="muted">(${esc(a[0])})</span>` : ""}`, esc(clean(a[2])), `${eq ? (on ? "eq" : "uneq") : ""}${aura ? " aura" : ""}`, aura ? auraBadge : ""); }).join("");
+        return card(`${esc(a[1])}${sgN(a[0]) !== sgN(a[1]) ? ` <span class="muted">(${esc(a[0])})</span>` : ""}`, esc(clean(a[2])), `${eq ? (on ? "eq" : "uneq") : ""}${aura ? " aura" : ""}`, aura ? auraBadge : ""); }).join("");
       if (!filt) {
         const core = ds.cr.length ? `<div class="ab-card core"><div class="ab-chips">${ds.cr.map((n) => kwChip(n, "core", ds, "ab-chip")).join("")}</div></div>` : "";
         // Pactbound Zealots: the unit's Mark of Chaos and what it does

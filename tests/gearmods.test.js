@@ -35,7 +35,7 @@ for (const u of [DP, DPW]) {
     assert.equal(v.w("Infernal cannon", null, "S"), null);
     v = view(u, "Nurgle", null, []); assert.equal(v.s("T").v, String(+D.factions[CSM].units[u].s.T + 1));
     v = view(u, "Slaanesh", null, []); assert.match(v.s("M").v, u === DP ? /^10"/ : /^\d+"/);
-    v = view(u, "Chaos Undivided", null, []); assert.equal(v.mods.length, 0);
+    v = view(u, "Chaos Undivided", null, []); assert.ok(!v.mods.some((m) => m.src === "gear" && /Undivided/.test(m.enh)));   // not a Daemonic Allegiance choice
   });
   test(`${u} in Cabal of Chaos + Mark of Tzeentch + Conduit of Chaos: mark +3 A on the cannon (A6), Empyric Wellspring +2 S / +1 AP on melee (conditional, Dark Pact)`, () => {
     const v = view(u, "Tzeentch", { det: CABAL, name: "Conduit of Chaos" }, [CABAL]);
