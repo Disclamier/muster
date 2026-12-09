@@ -291,6 +291,45 @@ def gs_alt_keys(name):
     return [k for i, k in enumerate(out) if k and k not in out[:i]]
 
 
+INV_TEXT = [
+    # datasheet invulnerable-save wording that is a sentence instead of a value -> short value + condition, the form the
+    # Space Marines Judiciar already uses ("4+ (against melee attacks only)")
+    (re.compile(r"^(?:This (?:model|unit)|Models in this unit) (?:has|have) an? (\d\+) invulnerable save against (ranged|melee) attacks\.?$", re.I),
+     lambda m: f"{m.group(1)} (against {m.group(2).lower()} attacks only)"),
+    (re.compile(r"^(?:This (?:model|unit)|Models in this unit) (?:has|have) an? (\d\+) invulnerable save\.\s*This invulnerable save is improved to (\d\+) against\s+Psychic Attacks\.?$", re.I),
+     lambda m: f"{m.group(1)} ({m.group(2)} against Psychic Attacks)"),
+]
+
+
+def short_inv(v):
+    if not isinstance(v, str):
+        return v
+    for rx, fn in INV_TEXT:
+        m = rx.match(v.strip())
+        if m:
+            return fn(m)
+    return v
+
+
+def normalize_inv(datasheets, stats):
+    """Every faction: invulnerable saves written as a full sentence -> short value (datasheets + extra stat rows)."""
+    n = 0
+    for f in ((datasheets or {}).get("factions") or datasheets or {}).values():
+        if not isinstance(f, dict):
+            continue
+        for d in (f.get("units") or {}).values():
+            if "inv" in d:
+                nv = short_inv(d["inv"])
+                if nv != d["inv"]:
+                    d["inv"] = nv; n += 1
+            for x in d.get("sx") or []:
+                if len(x) > 2 and isinstance(x[2], str):
+                    nv = short_inv(x[2])
+                    if nv != x[2]:
+                        x[2] = nv; n += 1
+    stats["inv_text_shortened"] = stats.get("inv_text_shortened", 0) + n
+
+
 def apply_allies(factions, ds, stats):
     """Allied units from faction rules (overrides/allies.json): copy the source faction's units in as a group with a points cap."""
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides", "allies.json")
@@ -755,6 +794,7 @@ def main():
         gs = {"factions": []}
     factions, stats, unmatched = merge(mfm, gs)
     apply_allies(factions, merge.datasheets, stats)
+    normalize_inv(merge.datasheets, stats)
     ids = {f["id"]: f["name"] for f in factions}
     # faction artwork downloaded by fetch_images.py (optional)
     img_index = {}
