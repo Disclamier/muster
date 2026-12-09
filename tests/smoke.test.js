@@ -2141,7 +2141,9 @@ test("no 'GrimSlate' anywhere user-visible (editor, source-only detachments, pan
   assert.deepEqual(src.flat(), [], "only code comments may name it");
   const { w, d } = makeApp(); await until(() => d.querySelector(".lists-page"));
   const C = w.MusterCore, BT = POINTS.factions.find((f) => f.id === "black-templars");
-  const gs = (BT.dets || []).find((x) => x.src === "gs"); assert.ok(gs, "fixture: a detachment that's not in the MFM");
+  // fixture: a detachment that's not in the MFM (none left on Black Templars since MFM v1.7 - synthesize one)
+  let gs = (BT.dets || []).find((x) => x.src === "gs");
+  if (!gs) { gs = { ...JSON.parse(JSON.stringify(BT.dets[0])), n: "Source-only Fixture Detachment", src: "gs" }; BT.dets.push(gs); }
   const l = C.newList({ name: "BT", faction: "black-templars", sub: "black-templars", size: "strikeforce" }); l.dets = [gs.n];
   l.entries.push(C.newEntry(BT.units.find((u) => C.hasLoadout(u)) || BT.units[0])); w.Muster.S.lists.push(l);
   await go(w, "#/list/" + l.id); await until(() => d.querySelector(".editor"));
@@ -2153,6 +2155,7 @@ test("no 'GrimSlate' anywhere user-visible (editor, source-only detachments, pan
   await until(() => w.Muster.S.ds); noSrc(l);
   click(w, d.querySelector("[data-action=about]"));
   assert.doesNotMatch(d.body.innerHTML, /grimslate/i);
+  if (gs.n === "Source-only Fixture Detachment") BT.dets.splice(BT.dets.indexOf(gs), 1);
 });
 
 test("saved, imported, shared and synced lists are cleaned of the source name on load (clean copy re-saved)", async () => {
@@ -2841,7 +2844,7 @@ test("Daemonic Pact allies in the CSM catalog: cap + per-god ratio chips, would-
   for (const n of ["Legionaries", "Bloodletters", "Bloodcrushers"]) l.entries.push(C.newEntry(CF.units.find((u) => u.n === n)));
   w.Muster.S.lists.push(l); await go(w, "#/list/" + l.id); await until(() => d.querySelector(".catalog"));
   const sect = d.querySelector('.catalog [data-testid=ally-sect][data-ally="Daemonic Pact"]'); assert.ok(sect);
-  assert.match(sect.querySelector("[data-testid=ally-cap]").textContent, /205 \/ 500 pts/);
+  assert.match(sect.querySelector("[data-testid=ally-cap]").textContent, /195 \/ 500 pts/);   // Bloodletters 100 + Bloodcrushers 95 (MFM v1.7)
   assert.match(sect.querySelector("[data-testid=ally-ratio]").textContent, /Khorne 1\/1/);
   const fh = sect.querySelector('[data-testid=locked-unit][data-unit="Flesh Hounds"]'); assert.ok(fh, "Flesh Hounds greyed");
   assert.match(fh.textContent, /Add a KHORNE BATTLELINE unit first/);

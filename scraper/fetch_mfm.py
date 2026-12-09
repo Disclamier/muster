@@ -18,7 +18,9 @@ import argparse, datetime as dt, json, os, re, sys, time, urllib.request, urllib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rsc import parse_rows, resolve, is_el, text_of  # noqa: E402
 
-BASE = "https://mfm.warhammer-community.com"
+# Dec 9, 2026: GW moved the MFM to "Warhammer 40,000: Rules, Updates and Points" (mfm.* now redirects here)
+BASE = "https://40k-rules.warhammer-community.com"
+NON_FACTION_PAGES = {"core-rules", "update-log"}  # rules pages linked from the index next to the factions
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/126.0 Safari/537.36 w40k-list-tool/1.0")
 CARD_CLS = "print:break-inside-avoid-page"
@@ -63,7 +65,7 @@ def fetch_tree(path, lang):
     headers = {"Cookie": "isLegendsDisplayed=true"}
     try:
         body, _ = http_get(url, {**headers, "RSC": "1", "Accept": "text/x-component"})
-        if not re.match(r'^[0-9a-f]+:', body):
+        if not re.match(r'^#?[0-9a-f]+:', body):
             raise ValueError("not a flight payload")
     except Exception as e:
         print(f"  ! RSC fetch failed for {url} ({e}); falling back to HTML", file=sys.stderr)
@@ -373,7 +375,7 @@ def parse_index(tree):
             slug = href.strip("/").split("/")[-1]
             name = clean(text_of(el))
             # the site footer (since Oct 26, 2026) links legal pages that are not factions and often 500
-            legal = "#" in slug or re.search(r"terms|privacy|cookie|policy|legal", slug)
+            legal = "#" in slug or re.search(r"terms|privacy|cookie|policy|legal", slug) or slug in NON_FACTION_PAGES
             if slug and name and not legal and not any(f["id"] == slug for f in factions) and slug not in ("en",):
                 factions.append({"id": slug, "name": name})
         if el[2] and re.fullmatch(r"[0-9a-f-]{36}", str(el[2])) and "navigation-menu" in str(p.get("data-slot", "")):
@@ -430,7 +432,7 @@ def main():
     pretty = {}
     for slug, inner in re.findall(r'href="/%s/([a-z0-9-]+)"[^>]*>(.*?)</a>' % a.lang, home_html, flags=re.S):
         txt = clean(re.sub(r"<[^>]+>", " ", inner))
-        if txt and slug not in pretty:
+        if txt and slug not in pretty and slug not in NON_FACTION_PAGES:
             pretty[slug] = txt
     _, home_tree = fetch_tree("", a.lang)
     factions_idx, uuid_names = parse_index(home_tree)

@@ -29,7 +29,9 @@ test("codex-override Adeptus Astartes factions: no pre-codex GrimSlate-only deta
   // only a current codex detachment an MFM faction page omits survives as "not in current MFM" (Black Templars Gladius)
   for (const fid of ["space-marines", "black-templars", "blood-angels", "dark-angels", "deathwatch", "space-wolves"])
     assert.deepEqual(I.factions[fid].f.dets.filter((d) => d.src === "gs" && !d.cx).map((d) => d.n), [], fid);
-  assert.deepEqual(I.factions["black-templars"].f.dets.filter((d) => d.src === "gs").map((d) => d.n), ["Gladius Task Force"]);
+  // since MFM v1.7 the Black Templars page lists Gladius itself, so no source-only detachment is left
+  assert.deepEqual(I.factions["black-templars"].f.dets.filter((d) => d.src === "gs").map((d) => d.n), []);
+  assert.equal(I.factions["black-templars"].f.dets.find((d) => d.n === "Gladius Task Force").src, "mfm");
   for (const gone of ["Vanguard Spearhead", "Firestorm Assault Force", "Godhammer Assault Force"]) assert.equal(I.factions["black-templars"].dets[gone], undefined, gone);
 });
 
@@ -60,7 +62,7 @@ test("Saga of the Beastslayer: Legendary Slayers + 3 stratagems (was 'rules pend
   assert.equal(d.rule[0], "Legendary Slayers");
   assert.match(d.rule[1], /\[LETHAL HITS: CHARACTER\/MONSTER\/VEHICLE\]/);
   assert.deepEqual(d.st.map((s) => s[0]), ["Co-ordinated Strike", "Impetuosity", "Unbridled Ferocity"]);
-  assert.deepEqual(d.enh.map((e) => [ap(e[0]), e[1]]).sort(), [["Hunter's Guile", 20], ["Wolf-Touched", 15]]);
+  assert.deepEqual(d.enh.map((e) => [ap(e[0]), e[1]]).sort(), [["Hunter's Guile", 20], ["Wolf-Touched", 25]]);
 });
 
 test("Saga of the Great Wolf: Master of Wolves (combat doctrines) + 6 current stratagems", () => {

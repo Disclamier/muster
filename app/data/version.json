@@ -1,15 +1,15 @@
 {
  "v": 1,
- "fetched_at": "2026-12-09T00:51:48+00:00",
- "mfm_version": "v1.6",
- "gs_fetched_at": "2026-12-09T00:52:31+00:00",
- "hash": "832dc182d17c80b3",
- "built_at": "2026-12-09T00:56:02+00:00",
+ "fetched_at": "2026-12-09T11:24:06+00:00",
+ "mfm_version": "v1.7",
+ "gs_fetched_at": "2026-12-09T11:24:44+00:00",
+ "hash": "1ffd2348c64c5a96",
+ "built_at": "2026-12-09T11:42:58+00:00",
  "factions": 30,
- "units": 2966,
+ "units": 2967,
  "winrates_fetched_at": "2026-11-25T19:39:31Z",
  "winrates_range": "19 Nov - 24 Nov 2026",
  "winrates_hash": "5f5fceb453e4a685",
- "datasheets_hash": "d108fac854d00c85",
+ "datasheets_hash": "8484a99eb115cb16",
  "datasheets_version": "2026-12-08"
 }

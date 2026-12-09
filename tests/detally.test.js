@@ -10,17 +10,17 @@ const list = (dets, entries, size = "strikeforce") => ({ id: "t", name: "t", fac
 const msgs = (l) => C.calcList(l, I).errors.map((e) => e.msg || String(e));
 const F = Object.values(I.factions).find((f) => f.f.name === "Drukhari");
 const quins = () => [E("Archon", { warlord: true }), E("Troupe Master", { enh: { det: RW, name: "Reaper’s Cowl" } }), E("Solitaire"), E("Shadowseer"),
-  E("Voidweaver"), E("Voidweaver"), E("Voidweaver"), E("Skyweavers"), E("Skyweavers"), E("Troupe"), E("Troupe")];   // 950 pts of HARLEQUINS
+  E("Voidweaver"), E("Voidweaver"), E("Voidweaver"), E("Skyweavers"), E("Skyweavers"), E("Troupe"), E("Troupe")];   // 870 pts of HARLEQUINS (MFM v1.7)
 
 test("Reaper's Wager: up to 1000 pts of HARLEQUINS at Strike Force, enhancements allowed", () => {
   const l = list([RW], quins()); const c = C.calcList(l, I);
   const a = Object.values(c.allies)[0];
-  assert.equal(a.pts, 950); assert.equal(a.al.caps.strikeforce, 1000);
+  assert.equal(a.pts, 870); assert.equal(a.al.caps.strikeforce, 1000);
   assert.deepEqual(msgs(l).filter((m) => /HARLEQ|Harleq|Corsair|Troupe|Cowl/.test(m)), []);
 });
 test("Reaper's Wager: over 1000 pts is an error; caps follow battle size (500 / 1500)", () => {
-  assert.ok(msgs(list([RW], [...quins(), E("Death Jester")])).some((m) => /1015/.test(m) && /1000/.test(m)));
-  assert.ok(msgs(list([RW], quins(), "incursion")).some((m) => /950/.test(m) && /500/.test(m)));
+  assert.ok(msgs(list([RW], [...quins(), E("Death Jester"), E("Voidweaver")])).some((m) => /1035/.test(m) && /1000/.test(m)));
+  assert.ok(msgs(list([RW], quins(), "incursion")).some((m) => /870/.test(m) && /500/.test(m)));
   assert.equal(C.allyView(F.units["Troupe"], list([RW], []), F).ally.caps.onslaught, 1500);
 });
 test("Reaper's Wager: no Corsairs and Travelling Players (Anhrathe units blocked), Harlequin Warlord blocked", () => {

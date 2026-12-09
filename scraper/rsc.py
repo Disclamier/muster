@@ -3,6 +3,8 @@ import json, re
 
 def parse_rows(text):
     rows = {}
+    if text.startswith('#'):  # newer Next.js prefixes the payload with '#'
+        text = text[1:]
     i, n = 0, len(text)
     while i < n:
         m = re.compile(r'([0-9a-f]+):').match(text, i)
@@ -11,11 +13,16 @@ def parse_rows(text):
             if nl == -1: break
             i = nl + 1; continue
         rid = m.group(1); j = m.end()
-        if text.startswith('T', j):  # text chunk: T<hexlen>,<data>
-            comma = text.index(',', j)
-            ln = int(text[j+1:comma], 16)
+        lm = re.compile(r'([ToOb])([0-9a-f]+),').match(text, j) if text[j:j+1] in 'ToOb' else None
+        if lm:
+            # length-prefixed chunk: T<hexlen>,<text>; o/O/b/... <hexlen>,<bytes> = a nested byte-stream chunk
+            # (Next 16 embeds the segment-prefetch Flight stream inside a "$R" row as 'o' chunks; its row ids must
+            # not leak into the outer stream). Length is in UTF-8 bytes.
+            comma = lm.end() - 1
+            ln = int(lm.group(2), 16)
             data = text[comma+1:].encode('utf-8')[:ln].decode('utf-8', 'ignore')
-            rows[rid] = data
+            if lm.group(1) == 'T':
+                rows[rid] = data
             i = comma + 1 + len(data)
             continue
         nl = text.find('\n', j)
@@ -32,7 +39,8 @@ def parse_rows(text):
 def resolve(rows, node, depth=0, seen=None):
     if depth > 400: return None
     if isinstance(node, str):
-        m = re.fullmatch(r'\$L?([0-9a-f]+)', node)
+        # $L = lazy element, $Q = Map, $W = Set, $@ = promise (Next 16 nests the segment tree through $Q maps)
+        m = re.fullmatch(r'\$[LQW@]?([0-9a-f]+)', node)
         if m and m.group(1) in rows:
             return resolve(rows, rows[m.group(1)], depth+1)
         if node.startswith('$$'): return node[1:]

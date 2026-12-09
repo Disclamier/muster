@@ -1,0 +1,351 @@
+{
+ "note": "Official errata from the GW rules site Update Log (https://40k-rules.warhammer-community.com/en/update-log), applied by scraper/errata.py until the Warhammer 40,000 app export carries it. Text transcribed from the Update Log; bullets as ■.",
+ "versions": {
+  "v1.7": {
+   "adeptus-custodes": {
+    "dets": {
+     "Lions of the Emperor": {
+      "st": {
+       "Unleash the Lions": {
+        "find": "EFFECT: .*$",
+        "t": "EFFECT: One model remains in your unit (that model must be a CHARACTER model if your unit is an attached unit), and the remaining models in your unit are split into separate new units, each containing one model. These units (including your original unit) each have a starting strength of 1. Any 'once per battle' abilities your original unit has already used cannot be used again by the new units.\nThe new units do not have any of the persisting effects of your original unit (e.g. if your unit was selected as an enemy Blade Champion's mark, only your original unit is that unit's mark). Models from your original unit that had lost any wounds do not regain any lost wounds, models with enhancements still have those enhancements, and if one of those models was your WARLORD, that model is still your WARLORD."
+       }
+      }
+     }
+    }
+   },
+   "adeptus-mechanicus": {
+    "army_rules_add": [
+     [
+      "Strategic Commander",
+      "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+     ]
+    ],
+    "fa_add": {
+     "Strategic Commander": [
+      "Belisarius Cawl",
+      "Tech-Priest Dominus",
+      "Tech-Priest Manipulus",
+      "Thulia Ghuld"
+     ]
+    },
+    "dets": {
+     "Skitarii Hunter Cohort": {
+      "rule": {
+       "t": "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly SKITARII INFANTRY/SKITARII MOUNTED/IRONSTRIDER BALLISTARII units more than 12\" from that enemy unit have Stealth until that unit has shot."
+      }
+     }
+    }
+   },
+   "chaos-daemons": {
+    "army_rules_add": [
+     [
+      "Strategic Commander",
+      "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+     ]
+    ],
+    "fa_add": {
+     "Strategic Commander": [
+      "Be'lakor",
+      "Bloodthirster",
+      "Great Unclean One",
+      "Kairos Fateweaver",
+      "Keeper of Secrets",
+      "Lord of Change",
+      "Rotigus",
+      "Shalaxi Helbane",
+      "Skarbrand"
+     ]
+    },
+    "ab": {
+     "*": {
+      "Prince of Darkness": {
+       "t": "While a friendly LEGIONES DAEMONICA unit is within 6\" of this unit, that unit is shrouded:\n■ While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have Stealth until that unit has shot."
+      }
+     },
+     "Kairos Fateweaver": {
+      "One Head Looks Forward": {
+       "n": "Tactical Leader",
+       "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     }
+    },
+    "dets": {
+     "Shadow Legion": {
+      "rule": {
+       "find": "SHADOW LEGION TZEENTCH units only\\. This unit has Stealth\\. Each time a melee attack targets this unit, subtract 1 from the Hit roll\\.",
+       "t": "SHADOW LEGION TZEENTCH units only.\nIn your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly SHADOW LEGION TZEENTCH units more than 12\" from that enemy unit have Stealth until that unit has shot.\nMelee attacks that target this unit have -1 to hit rolls."
+      }
+     }
+    }
+   },
+   "death-guard": {
+    "army_rules_add": [
+     [
+      "Strategic Commander",
+      "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+     ]
+    ],
+    "fa_add": {
+     "Strategic Commander": [
+      "Daemon Prince of Nurgle",
+      "Daemon Prince of Nurgle with wings",
+      "Lord of Contagion",
+      "Lord of Poxes",
+      "Lord of Virulence",
+      "Mortarion",
+      "Typhus"
+     ]
+    },
+    "ab": {
+     "Daemon Prince of Nurgle": {
+      "Fevered Strategist": {
+       "n": "Tactical Leader",
+       "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     },
+     "*": {
+      "Unholy Resilience": {
+       "t": "(Once per battle, per unit) When a friendly model with this ability is destroyed, roll one D6 at the end of the phase. On a 2+, set that model back up on the battlefield, as close as possible to where it was destroyed, unengaged, with 3 wounds remaining."
+      }
+     }
+    },
+    "dets": {
+     "Shamblerot Vectorium": {
+      "st": {
+       "Shambling Wall": {
+        "find": "EFFECT: .*$",
+        "t": "EFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that DEATH GUARD unit and if your POXWALKERS unit is visible to the attacking unit, your opponent does the following:\n■ Select one wound.\n■ End the attack sequence for that wound.\n■ A number of models in your POXWALKERS unit equal to that attack's D are destroyed.\nYour opponent repeats these steps until there are no wounds to resolve, or until your POXWALKERS unit is destroyed (whichever happens first). When your POXWALKERS unit is destroyed, the attack sequence continues for any remaining attacks."
+       }
+      }
+     }
+    }
+   },
+   "world-eaters": {
+    "army_rules_add": [
+     [
+      "Strategic Commander",
+      "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+     ]
+    ],
+    "fa_add": {
+     "Strategic Commander": [
+      "Angron",
+      "Daemon Prince of Khorne",
+      "Daemon Prince of Khorne with wings",
+      "Lord Invocatus",
+      "Lord on Juggernaut"
+     ]
+    },
+    "ab": {
+     "Daemon Prince of Khorne": {
+      "Direct the Slaughter": {
+       "n": "Tactical Leader",
+       "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     },
+     "*": {
+      "Meet Any Challenge": {
+       "t": "In your opponent's Movement phase, when an enemy unit ends a move within 8\" of this model, units embarked within this model can make a disembark move using the rapid disembark mode."
+      },
+      "Unleash Wrath": {
+       "t": "At the end of your opponent's Movement phase, you can select one enemy unit that was set up on the battlefield within 12\" of this model this phase; this model can then either:\n■ Shoot at that unit, but only if it is an eligible target.\n■ Declare a charge. This unit must end that charge move engaged with the enemy unit you selected."
+      }
+     }
+    }
+   },
+   "leagues-of-votann": {
+    "army_rules_add": [
+     [
+      "Strategic Commander",
+      "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+     ]
+    ],
+    "fa_add": {
+     "Strategic Commander": [
+      "Berehk Stornbröw",
+      "Buri Aegnirssen",
+      "Kâhl",
+      "Ûthar the Destined"
+     ]
+    },
+    "ab": {
+     "Ûthar the Destined": {
+      "Grim Efficiency": {
+       "n": "Tactical Leader",
+       "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     }
+    },
+    "dets": {
+     "Hearthfyre Arsenal": {
+      "rule": {
+       "t": "At the end of your Command phase, you gain 1YP for each objective marker you control that is not within your deployment zone.\n■ Friendly BRÔKHYR/IRONKIN STEELJACKS/ARKANYST EVALUATOR units' attacks can re-roll hit rolls of 1.\n■ In your Shooting phase, when a friendly LEAGUES OF VOTANN unit is selected to shoot, you can spend 1YP. If you do, that unit's attacks can re-roll hit rolls of 1."
+      },
+      "st": {
+       "First Concern": {
+        "t": "WHEN: Your Shooting phase, when a friendly BRÔKHYR/IRONKIN STEELJACKS unit has shot.\nTARGET: That BRÔKHYR/IRONKIN STEELJACKS unit.\nEFFECT: \n■ If your unit is unengaged, your unit can make a normal move of up to 5\", and must end that move within range of an objective.\n■ Your unit is not eligible to declare a charge or embark within a TRANSPORT until the end of the turn."
+       },
+       "Unwavering Accuracy": {
+        "cp": 1,
+        "t": "WHEN: Your Shooting phase, when a friendly BRÔKHYR/IRONKIN STEELJACKS unit is selected to shoot.\nTARGET: That BRÔKHYR/IRONKIN STEELJACKS unit.\nEFFECT: Your unit's attacks can ignore modifiers to:\n■ BS.\n■ Hit rolls.\n■ If you spend 1YP, wound rolls."
+       }
+      },
+      "enh": {
+       "Graviton Vault": {
+        "t": "LEAGUES OF VOTANN model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:\n■ While a unit is suppressed, that unit has -1 to hit rolls."
+       },
+       "Mantle of Elders": {
+        "t": "IRON-MASTER/MEMNYR STRATEGIST model only. This unit's ranged attacks have [IGNORES COVER]."
+       }
+      }
+     },
+     "Persecution Prospect": {
+      "rule": {
+       "t": "Friendly HERNKYN units have the following ability:\nGuerrilla Adepts: In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:\n■ Friendly LEAGUES OF VOTANN units' ranged attacks that target an assailed enemy unit have [IGNORES COVER]."
+      },
+      "st": {
+       "Dispersed Formation": {
+        "phase": "Shooting phase",
+        "turn": "Your turn",
+        "t": "WHEN: Your Shooting phase, when a friendly LEAGUES OF VOTANN unit has shot.\nTARGET: That LEAGUES OF VOTANN unit.\nEFFECT: Those attacks do not prevent your unit from being eligible to start an action."
+       }
+      },
+      "enh": {
+       "Surgical Saboteur": {
+        "t": "LEAGUES OF VOTANN model only. In your Shooting phase, after the bearer's unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed."
+       },
+       "Writ of Acquisition": {
+        "t": "LEAGUES OF VOTANN model only. While your army is in Hostile Acquisition, this unit's ranged attacks have [ASSAULT]."
+       }
+      }
+     }
+    }
+   },
+   "drukhari": {
+    "army_rules_add": [
+     [
+      "Strategic Commander",
+      "Through experience, instinct or artifice, some leaders are capable of orchestrating exceptional strategic conquests.\nAt the start of the battle round, if a model with this ability is your WARLORD, gain 1CP."
+     ]
+    ],
+    "fa_add": {
+     "Strategic Commander": [
+      "Archon",
+      "Lady Malys"
+     ]
+    },
+    "ab": {
+     "Archon": {
+      "Devious Mastermind": {
+       "n": "Tactical Leader",
+       "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     }
+    },
+    "rules": {
+     "Power from Pain": {
+      "find": "you gain Pain\\s+tokens as follows:\\n",
+      "t": "you gain Pain tokens as follows:\n■ 2 Pain tokens at the start of the battle.\n"
+     }
+    },
+    "dets": {
+     "Kabalite Cartel": {
+      "st": {
+       "Double-Cross": {
+        "find": "EFFECT: .*$",
+        "t": "EFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that KABAL or BLADES FOR HIRE unit and if your DRUKHARI unit is engaged with the attacking unit, your opponent does the following:\n■ Select one wound.\n■ End the attack sequence for that wound.\n■ Your DRUKHARI unit suffers a number of mortal wounds equal to that attack's D.\nYour opponent repeats these steps until there are no wounds to resolve, or until your DRUKHARI unit is destroyed (whichever happens first). When your DRUKHARI unit is destroyed, the attack sequence continues for any remaining attacks."
+       }
+      }
+     },
+     "Exhibition of Slaughter": {
+      "rule": {
+       "find": "^Friendly WYCH CULT units' melee attacks have \\[LETHAL HITS: non-Monster/Vehicle\\]\\.",
+       "t": "Friendly WYCH CULT units' melee attacks have [LETHAL HITS: non-MONSTER/VEHICLE].\nIf a friendly WYCH CULT unit made a charge move this turn, that unit's melee attacks have +1 S."
+      },
+      "st": {
+       "Acrobatic Display": {
+        "n": "Archdisruptor Darts",
+        "cp": 1,
+        "phase": "Charge phase",
+        "turn": "Your turn",
+        "t": "WHEN: Your Charge phase, when a friendly WYCH CULT unit ends a charge move.\nTARGET: That WYCH CULT unit.\nEFFECT: Select one enemy MONSTER/VEHICLE unit engaged with your unit and roll six D6:\n■ For each 4+, that enemy unit suffers 1 mortal wound."
+       }
+      },
+      "enh": {
+       "Periapt of Torments": {
+        "n": "Prelude Performer",
+        "t": "SUCCUBUS model only. This unit has Scouts 8\"."
+       }
+      }
+     },
+     "Kabalite Agonysts": {
+      "rule": {
+       "find": "^Friendly BLADES FOR HIRE/KABAL units' ranged attacks have \\[SUSTAINED HITS 1: non-Monster/Vehicle\\]\\.",
+       "t": "Friendly BLADES FOR HIRE/KABAL units' ranged attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].\nIf a friendly BLADES FOR HIRE/KABAL unit made a charge move this turn, that unit's melee attacks have +1 S."
+      }
+     },
+     "Realspace Raiders": {
+      "enh": {
+       "Labyrinthine Cunning": {
+        "t": "ARCHON model only.\nThis unit's ranged attacks have [ASSAULT].\nWhen this unit is selected to make an advance/fall-back move, that advance/fall-back move does not prevent this unit from being:\n■ Eligible to shoot.\n■ Eligible to declare a charge.\n■ Eligible to start an action."
+       }
+      }
+     },
+     "Tools of Torment": {
+      "rule": {
+       "find": "^Attacks that target friendly CRONOS/TALOS units with a S greater than that unit's T have -1 to wound rolls\\.",
+       "t": "Friendly CRONOS/TALOS units have +2 T.\nIf a friendly HAEMONCULUS COVENS unit made a charge move this turn, that unit's melee attacks have +1 S."
+      },
+      "st": {
+       "Salting the Wound": {
+        "n": "Sacrificial Sloughskin",
+        "cp": 1,
+        "phase": "Shooting phase or Fight phase",
+        "turn": "Either player's turn",
+        "t": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly HAEMONCULUS COVENS unit.\nTARGET: That HAEMONCULUS COVENS unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
+       },
+       "Urgent Metamorphosis": {
+        "find": "EFFECT: .*$",
+        "t": "EFFECT: That move does not prevent your unit from being eligible to shoot and eligible to declare a charge."
+       }
+      }
+     }
+    }
+   },
+   "blood-angels": {
+    "ds_alias": {
+     "Blood Angels Chaplain with Jump Pack": "Chaplain with Jump Pack"
+    }
+   },
+   "tyranids": {
+    "dets": {
+     "Crusher Stampede": {
+      "st": {
+       "Massive Impact": {
+        "n": "Subdermal Cysts",
+        "cp": 2,
+        "phase": "Shooting phase or Fight phase",
+        "turn": "Either player's turn",
+        "t": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly TYRANIDS MONSTER unit.\nTARGET: That TYRANIDS MONSTER unit.\nEFFECT: Attacks that target your unit have -1 D until that enemy unit has attacked."
+       },
+       "Untrammelled Ferocity": {
+        "phase": "Movement phase or Charge phase",
+        "t": "WHEN: Your Movement/Charge phase, when a friendly TYRANIDS MONSTER unit is selected to move or declares a charge.\nTARGET: That TYRANIDS MONSTER unit.\nEFFECT: Your unit has MOBILE."
+       }
+      },
+      "enh": {
+       "Null Nodes": {
+        "n": "Enhanced Senses (Upgrade)",
+        "t": "CARNIFEXES unit only. This unit has +1 BS."
+       },
+       "Enraged Reserves": {
+        "t": "TYRANIDS MONSTER model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model's unit has finished making its attacks, and is then removed from play."
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

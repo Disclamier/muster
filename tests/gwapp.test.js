@@ -91,9 +91,9 @@ test("enhancement eligibility follows the app text", () => {
   assert.equal(ok("thousand-sons", "Rubricae Phalanx", "Stave Abominus", "Lord of Change"), false);
 });
 
-test("Black Templars Gladius (codex detachment the MFM page omits): MFM Space Marines enhancement costs", () => {
+test("Black Templars Gladius (on the Black Templars MFM page since v1.7, 3 DP): MFM Space Marines enhancement costs", () => {
   const g = det("black-templars", "Gladius Task Force");
-  assert.equal(g.src, "gs");
+  assert.equal(g.src, "mfm"); assert.equal(g.dp, 3);
   assert.deepEqual(g.enh.map((e) => [e[0], e[1]]).sort(), [["Adept of the Codex", 20], ["Artificer Armour", 15], ["Laurels of Triumph", 20], ["Standard of the Emperor Ascendant", 25]]);
 });
 

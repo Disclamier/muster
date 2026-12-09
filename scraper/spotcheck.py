@@ -3,7 +3,7 @@ and read unit costs as plain text, then compare with data/mfm.json."""
 import re, html, json, sys, urllib.request
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 def rendered_lines(slug):
-    req = urllib.request.Request(f"https://mfm.warhammer-community.com/en/{slug}",
+    req = urllib.request.Request(f"https://40k-rules.warhammer-community.com/en/{slug}",
                                  headers={"User-Agent": UA, "Cookie": "isLegendsDisplayed=true"})
     t = urllib.request.urlopen(req, timeout=30).read().decode()
     segs = {m.group(1): m.group(2) for m in re.finditer(

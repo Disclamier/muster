@@ -61,7 +61,7 @@
    "costs": [
     [
      3,
-     285
+     270
     ]
    ],
    "legend": false,
@@ -80,7 +80,7 @@
    "costs": [
     [
      3,
-     275
+     260
     ]
    ],
    "legend": false,
@@ -112,7 +112,7 @@
    "costs": [
     [
      1,
-     175
+     165
     ]
    ],
    "legend": false,
@@ -174,7 +174,7 @@
    "costs": [
     [
      1,
-     220
+     230
     ]
    ],
    "legend": false,
@@ -188,7 +188,7 @@
    "costs": [
     [
      1,
-     225
+     210
     ]
    ],
    "legend": false,
@@ -246,7 +246,7 @@
    "costs": [
     [
      3,
-     240
+     230
     ]
    ],
    "legend": false,
@@ -266,11 +266,11 @@
    "costs": [
     [
      2,
-     200
+     190
     ],
     [
      3,
-     295
+     285
     ]
    ],
    "legend": false,
@@ -286,7 +286,7 @@
    "costs": [
     [
      2,
-     260
+     250
     ]
    ],
    "legend": false,
@@ -335,7 +335,7 @@
    "costs": [
     [
      1,
-     135
+     125
     ]
    ],
    "legend": false,
@@ -406,7 +406,7 @@
    "costs": [
     [
      3,
-     240
+     230
     ]
    ],
    "legend": false,
@@ -421,7 +421,7 @@
    "costs": [
     [
      1,
-     185
+     175
     ]
    ],
    "legend": false,
@@ -466,7 +466,7 @@
    "costs": [
     [
      1,
-     280
+     290
     ]
    ],
    "legend": false,
@@ -483,7 +483,7 @@
    "costs": [
     [
      1,
-     265
+     280
     ]
    ],
    "legend": false,
@@ -512,7 +512,7 @@
    "costs": [
     [
      3,
-     255
+     230
     ]
    ],
    "legend": false,
@@ -678,7 +678,7 @@
     ],
     [
      "Superior Creation",
-     30
+     35
     ]
    ]
   },
@@ -786,7 +786,7 @@
    "enh": [
     [
      "Augury Uplink (one Per Army) (upgrade)",
-     30
+     40
     ],
     [
      "Memento Moritoi (one Per Army) (upgrade)",
@@ -833,5 +833,6 @@
     ]
    ]
   }
- ]
+ ],
+ "note_mfm_v17": "Costs updated to MFM v1.7 (Dec 9, 2026) where the balance update changed them; rules data is still app v995."
 }

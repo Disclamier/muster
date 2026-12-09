@@ -11,7 +11,7 @@ For each faction tile  <a href="/en/<slug>"> <img src="/_next/image?url=/faction
 import argparse, io, json, os, re, sys, time, urllib.request
 from PIL import Image
 
-BASE = "https://mfm.warhammer-community.com"
+BASE = "https://40k-rules.warhammer-community.com"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 w40k-list-tool/1.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 

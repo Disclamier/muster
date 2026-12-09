@@ -41,7 +41,7 @@ test("Daemonic Pact: per-god ratio non-BATTLELINE <= BATTLELINE", () => {
 test("Daemonic Pact: points cap, no Warlord, no Enhancements", () => {
   assert.equal(errs(list("chaos-space-marines", ["Legionaries", "Be'lakor", "Bloodletters", "Nurglings"]).c, /Daemonic Pact: \d+ \/ 500 pts/).length, 1);
   assert.equal(errs(list("chaos-space-marines", ["Legionaries", "Bloodletters"], "incursion").c, /Daemonic Pact/).length, 0);
-  assert.equal(errs(list("chaos-space-marines", ["Legionaries", "Bloodletters", "Pink Horrors"], "incursion").c, /Daemonic Pact: \d+ \/ 250 pts/).length, 1);
+  assert.equal(errs(list("chaos-space-marines", ["Legionaries", "Bloodletters", "Pink Horrors", "Nurglings"], "incursion").c, /Daemonic Pact: \d+ \/ 250 pts/).length, 1);
   const { l, F } = list("chaos-space-marines", ["Bloodthirster"]); l.entries[0].warlord = true;
   assert.equal(errs(C.calcList(l, I), /cannot be the Warlord \(Daemonic Pact\)/).length, 1);
   assert.equal(C.enhEligible(F.units["Bloodmaster"], F.dets[Object.keys(F.dets)[0]].enh[0] || ["x", 0, ""], F).ok, false);

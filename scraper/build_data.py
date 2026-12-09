@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gwapp_override  # noqa: E402  newest rules text (Warhammer 40,000 app detachments), applied last
 import wahapedia_options  # noqa: E402  wargear options the secondary loadout data misses (Wahapedia export)
 import gwapp_datasheets  # noqa: E402  Warhammer 40,000 app datasheets for chapter units the codex does not cover
+import errata  # noqa: E402  official Update Log errata not yet in any app export (overrides/errata.json), applied very last
 import curated  # noqa: E402  curated datasheets + two-source corrections (overrides/curated_datasheets.json), applied last
 import codex_override  # noqa: E402  committed codex override layer (Space Marines 11th-ed codex)
 
@@ -344,6 +345,7 @@ def merge(mfm, gs):
     ds_out = merge.datasheets = {}
     merge.codex_report = {}
     merge.gwapp_report = {}
+    merge.errata_report = []
     merge.gwapp_ds_report = {}
     sing = lambda n: n.replace("s", "")   # spelling variants: 'broodbrothersauxilia' ~ 'broodbrotherauxilia'
     for mf in mfm["factions"]:
@@ -556,6 +558,7 @@ def merge(mfm, gs):
         wahapedia_options.apply(mf["id"], units, stats)
         curated.apply(mf["id"], units, f_ds, stats)
         curated.apply_rules(mf["id"], f_rules, stats, app=(json.load(open(gwapp_datasheets.PATH, encoding="utf-8")).get("factions") or {}).get(mf["id"]))
+        merge.errata_report.extend(errata.apply(mf["id"], units, dets, f_ds, f_rules, stats))
         for u in units:   # roles of units whose keywords arrived late (GW-app-only datasheets) or that are still unsorted
             u.pop("_army_group", None)
             if u.pop("_rerole", None) or u.get("r") == "Other":
@@ -931,6 +934,8 @@ def main():
     json.dump(merge.codex_report, open(os.path.join(ROOT, "data", "codex_report.json"), "w"), indent=1, ensure_ascii=False)
     json.dump(merge.gwapp_ds_report, open(os.path.join(ROOT, "data", "gwapp_ds_report.json"), "w"), indent=1, ensure_ascii=False)
     json.dump(merge.gwapp_report, open(os.path.join(ROOT, "data", "gwapp_report.json"), "w"), indent=1, ensure_ascii=False)
+    if merge.errata_report:   # an errata entry that no longer matches anything (renamed upstream) - visible in the CI log
+        print("errata not applied:\n  " + "\n  ".join(merge.errata_report), file=sys.stderr)
     stats_path = os.path.join(ROOT, "data", "build_stats.json")
     json.dump({"stats": dict(s), "unmatched_mfm_detachments": unmatched}, open(stats_path, "w"), indent=1)
 

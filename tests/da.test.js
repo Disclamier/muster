@@ -15,7 +15,7 @@ test("Lion El'Jonson: 11th-ed app datasheet", () => {
   const ab = l.ab.map((a) => a[0]);
   for (const a of ["The Emperor's Shield", "Dark Angels Bodyguard", "Master Strategist", "Martial Exemplar", "No Hiding from the Watchers", "The Watchers"]) assert.ok(ab.includes(a), a);
   assert.match(l.ab.find((a) => a[0] === "Martial Exemplar")[1], /Re-roll hit rolls of 1\.\n■ Re-roll wound rolls of 1/);
-  assert.equal(P.units.find((u) => u.n === "Lion El'Jonson").t[0][2][0][1], 415);
+  assert.equal(P.units.find((u) => u.n === "Lion El'Jonson").t[0][2][0][1], 385);   // MFM v1.7 (Dec 9, 2026): 415 -> 385
 });
 
 test("DA chapter units no longer carry old T4/S4 profiles", () => {
@@ -23,7 +23,8 @@ test("DA chapter units no longer carry old T4/S4 profiles", () => {
   assert.equal(DS["Deathwing Knights"].s.T, "6");
   assert.equal(DS["Belial"].wp.find((w) => /storm bolter/i.test(w[0]))[2][0][4], "5");
   assert.ok(DS["Ravenwing Black Knights"].wp.some((w) => w[0] === "Grenade Launcher"));
-  for (const [n, d] of Object.entries(DS)) if (!(P.units.find((u) => u.n === n) || {}).af) for (const w of d.wp) for (const p of w[2]) assert.ok(!(p[7].includes("Pistol") && p[4] === "4" && /bolt/i.test(w[0])), `${n} ${w[0]}`);
+  // Damned Legionnaires: a Space Marines unit since MFM v1.7 (was an Imperial Agents Legends ally); its 11th-ed datasheet is not in any source yet
+  for (const [n, d] of Object.entries(DS)) if (!(P.units.find((u) => u.n === n) || {}).af && n !== "Damned Legionnaires") for (const w of d.wp) for (const p of w[2]) assert.ok(!(p[7].includes("Pistol") && p[4] === "4" && /bolt/i.test(w[0])), `${n} ${w[0]}`);
 });
 
 test("Deathwing Terminator chainfist strike profile has Hunter: Monster/Vehicle (app update)", () => {

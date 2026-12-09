@@ -10,7 +10,7 @@ import json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 
 import websocket  # pip install websocket-client
 
-BASE = "https://mfm.warhammer-community.com"
+BASE = "https://40k-rules.warhammer-community.com"  # was mfm.warhammer-community.com (redirects) until Dec 9, 2026
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36 muster-audit"
 
 
@@ -23,7 +23,7 @@ def chrome_bin():
 
 def slugs():
     html = urllib.request.urlopen(urllib.request.Request(BASE + "/en", headers={"User-Agent": UA}), timeout=60).read().decode()
-    out = sorted(set(re.findall(r'href="/en/([a-z0-9-]+)"', html)))
+    out = sorted(set(re.findall(r'href="/en/([a-z0-9-]+)"', html)) - {"core-rules", "update-log"})
     if len(out) < 25:
         sys.exit(f"audit: only {len(out)} faction links on the MFM index - site layout changed?")
     return out
