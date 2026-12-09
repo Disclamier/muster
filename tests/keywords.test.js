@@ -134,8 +134,8 @@ test("audit: weapon, core, unit, and faction keywords have an explanation", () =
   assert.ok(weaponBefore > 0, "legacy lookup should have missed some weapon keywords");
 });
 
-test("service worker cache is muster-shell-v75", () => {
-  assert.match(read("sw.js"), /muster-shell-v75/);
+test("service worker cache is muster-shell-v76", () => {
+  assert.match(read("sw.js"), /muster-shell-v76/);
 });
 
 const HTML = read("index.html").replace(/<script src="[^"]+"><\/script>/g, "");
