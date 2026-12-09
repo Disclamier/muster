@@ -89,6 +89,10 @@ test("Adeptus Astartes codex + chapter supplements", () => {
   assert.match(rule("dark-angels", "The Deathwing")[1], /TERMINATOR units \(excluding DEATHWATCH TERMINATOR SQUAD\)/);
   assert.ok(prof("deathwatch", "Deathwatch Veterans", "Combi-weapon", "Damnatus")[7].includes("Melta 2"));
   assert.ok(!prof("deathwatch", "Deathwatch Veterans", "Combi-weapon", "Purgatus")[7].includes("Melta 2"));
+  for (const fid of ["deathwatch", "space-marines", "imperial-agents"]) {   // the Kill Team copy (an ally copy in every army) carries the combi-weapon errata too
+    assert.ok(prof(fid, "Deathwatch Kill Team", "Combi-weapon", "Damnatus")[7].includes("Melta 2"), fid);
+    assert.ok(!prof(fid, "Deathwatch Kill Team", "Combi-weapon", "Purgatus")[7].includes("Melta 2"), fid);
+  }
   assert.deepEqual(wp("deathwatch", "Deathwatch Terminator Squad", "Plasma cannon").map((p) => p[4]), ["7", "8"]);
   const tk = unit("deathwatch", "Talonstrike Kill Team");
   assert.ok(tk.kw.includes("Tacticus") && tk.kw.includes("Gravis"));
@@ -144,6 +148,11 @@ test("Chaos: Knights, CSM, Thousand Sons, Emperor's Children", () => {
   assert.match(enh("chaos-space-marines", "Deceptors", "Soul Link")[2], /soul-linked/);
   assert.match(st("chaos-space-marines", "Fellhammer Siege-host", "Siegecraft")[5], /subtract 1 from the Charge roll/);
   assert.equal(wp("chaos-space-marines", "Nemesis Claw", "Close combat weapon")[0][4], "5");
+  // Close combat weapon S5 / Combi-weapon S5 AP-1 on every Codex: Chaos Space Marines datasheet carrying them (Legends and cultists too)
+  for (const u of ["Chaos Lord on Juggernaut", "Cultist Firebrand", "Dark Commune", "Cultist Mob with Firearms", "Traitor Guardsmen Squad", "Fellgor Beastmen", "Legionaries"])
+    assert.equal(wp("chaos-space-marines", u, "Close combat weapon")[0][4], "5", u);
+  for (const u of ["Chaos Lord on Bike", "Exalted Champion", "Sorcerer on Disc of Tzeentch", "Chaos Rhino", "Chosen"])
+    assert.deepEqual(wp("chaos-space-marines", u, "Combi-weapon")[0].slice(4, 6), ["5", "-1"], u);
   assert.match(ab("thousand-sons", "Daemon Prince of Tzeentch", "Glamour of Tzeentch (Aura, Psychic)"), /shrouded/);
   assert.match(ab("thousand-sons", "Defiler", "Destroyer of Futures"), /Fire Overwatch\/Counteroffensive/);
   assert.match(det("thousand-sons", "Hexwarp Thrallband").rule[1], /\(excluding VEHICLE models\) is wholly within/);

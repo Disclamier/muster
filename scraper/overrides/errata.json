@@ -1069,6 +1069,13 @@
          "ap": "-1"
         }
        }
+      },
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
       }
      },
      "Chaos Terminator Squad": {
@@ -1106,6 +1113,273 @@
        "prof": {
         "*": {
          "s": "5"
+        }
+       }
+      }
+     },
+     "Chaos Lord on Bike": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      },
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Lord on Disc of Tzeentch": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      },
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Lord on Juggernaut": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      },
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Lord on Palanquin of Nurgle": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      },
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Lord on Steed of Slaanesh": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      },
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Cultist Firebrand": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Dark Apostle": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Dark Commune": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Cultist Mob with Firearms": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Fellgor Beastmen": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Traitor Guardsmen Squad": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Havocs": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Raptors": {
+      "Close combat weapon": {
+       "prof": {
+        "*": {
+         "s": "5"
+        }
+       }
+      }
+     },
+     "Exalted Champion": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Sorcerer in Terminator Armour": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Sorcerer on Bike": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Sorcerer on Disc of Tzeentch": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Sorcerer on Palanquin of Nurgle": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Sorcerer on Steed of Slaanesh": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Rhino": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Land Raider": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Predator Annihilator": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Predator Destructor": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
+        }
+       }
+      }
+     },
+     "Chaos Vindicator": {
+      "Combi-weapon": {
+       "prof": {
+        "*": {
+         "s": "5",
+         "ap": "-1"
         }
        }
       }
