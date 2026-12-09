@@ -143,3 +143,75 @@ def apply(fid, units, dets, f_ds, f_rules, stats, report=None):
                     x[2], ok = _edit(x[2], e) if "t" in e else (x[2], True)
                 _bump(stats, rep, f"{dn}/{en}", ok, where)
     return rep
+
+
+# ---------------------------------------------------------------- Update Log card (every faction's official changes)
+LOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "update_log.json")
+SM_CHAPTERS = ["space-marines", "black-templars", "blood-angels", "dark-angels", "deathwatch", "space-wolves"]
+# Update Log faction headings -> Muster faction ids (a chapter also gets the Adeptus Astartes codex entries)
+LOG_GROUPS = {
+    "Adepta Sororitas": ["adepta-sororitas"], "Adeptus Astartes": SM_CHAPTERS, "Adeptus Custodes": ["adeptus-custodes"],
+    "Adeptus Mechanicus": ["adeptus-mechanicus"], "Adeptus Titanicus": ["titan-legions"], "Agents of the Imperium": ["imperial-agents"],
+    "Astra Militarum": ["astra-militarum"], "Asuryani": ["aeldari"], "Black Templars": ["black-templars"], "Blood Angels": ["blood-angels"],
+    "Chaos Knights": ["chaos-knights"], "Dark Angels": ["dark-angels"], "Death Guard": ["death-guard"], "Deathwatch": ["deathwatch"],
+    "Drukhari": ["drukhari"], "Emperor's Children": ["emperors-children"], "Genestealer Cults": ["genestealer-cults"],
+    "Grey Knights": ["grey-knights"], "Heretic Astartes": ["chaos-space-marines"], "Imperial Knights": ["imperial-knights"],
+    "Iron Hands": ["space-marines"], "Leagues of Votann": ["leagues-of-votann"], "Legiones Daemonica": ["chaos-daemons"],
+    "Necrons": ["necrons"], "Orks": ["orks"], "Raven Guard": ["space-marines"], "Space Wolves": ["space-wolves"],
+    "T'au Empire": ["tau-empire"], "Thousand Sons": ["thousand-sons"], "Titanicus Traitoris": ["chaos-titan-legions"],
+    "Tyranids": ["tyranids"], "Ultramarines": ["space-marines"], "World Eaters": ["world-eaters"],
+}
+_log = None
+
+
+def _load_log():
+    global _log
+    if _log is None:
+        try:
+            _log = json.load(open(LOG_PATH, encoding="utf-8"))
+        except Exception:
+            _log = {}
+    return _log
+
+
+def _md(h):
+    """Update Log body HTML (b/i/br) -> the rules-text markup Muster renders (**bold**, newlines)."""
+    t = re.sub(r"<b>(\s*)(.*?)(\s*)</b>", r"\1<b>\2</b>\3", h or "", flags=re.S)
+    t = re.sub(r"<br\s*/?>", "\n", t)
+    t = re.sub(r"</?b>", "**", t)
+    t = re.sub(r"</?i>", "", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = t.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"').replace("&#x27;", "'")
+    t = re.sub(r"\*\*(\s*)\*\*", r"\1", t)
+    t = re.sub(r"\n\s*\n(?=■)", "\n", t)
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n{3,}", "\n\n", t)).strip()
+
+
+def log_card(fid):
+    """[name, text] army-rules card with this faction's errata + FAQs from the newest Update Log, or None."""
+    U = _load_log()
+    items = [i for i in U.get("items") or [] if fid in LOG_GROUPS.get((i.get("group") or "").replace("’", "'"), [])]
+    if not items:
+        return None
+    parts = [f"Official changes from the Warhammer 40,000 rules site Update Log ({U.get('source', '')}). "
+             "Points are already applied; the rules text in this list builder may lag until the Warhammer 40,000 app update."]
+    for kind in ("Errata", "FAQs"):
+        xs = [i for i in items if i.get("kind") == kind]
+        if not xs:
+            continue
+        parts.append(f"**{kind.upper()}**")
+        for i in xs:
+            src = f" ({i['pub']})" if i.get("pub") and len(LOG_GROUPS.get((i.get('group') or '').replace('’', "'"), [])) > 1 else ""
+            if kind == "FAQs":
+                parts.append(f"**Q: {re.sub(r'^Q:\\s*', '', i.get('title') or '')}**\nA: {_md(i.get('html'))}")
+            else:
+                parts.append(f"**{i.get('title')}**{src}\n{_md(i.get('html'))}")
+    return [f"Update Log {U.get('latest', '')} ({U.get('date', '')})", "\n\n".join(parts)]
+
+
+def apply_log(fid, f_rules, stats):
+    card = log_card(fid)
+    if not card:
+        return
+    f_rules[:] = [r for r in f_rules if not str(r[0]).startswith("Update Log ")] + [card]
+    stats["update_log_cards"] = stats.get("update_log_cards", 0) + 1

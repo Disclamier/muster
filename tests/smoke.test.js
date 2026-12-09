@@ -2738,7 +2738,7 @@ test("Custodes army rules: Ka'tah cards in the Detachment panel (favoured one ma
   await until(() => w.Muster.S.ds); w.Muster.route();
   click(w, d.querySelector("[data-testid=det-details]"));
   const ar = d.querySelector(".panel [data-testid=army-rules]"); assert.ok(ar, "army rules block");
-  assert.deepEqual([...ar.querySelectorAll("[data-testid=army-rule]")].map((x) => x.dataset.rule), ["Martial Ka’tah", "Aegis of the Emperor", "Aquila Commander", "Daughters of the Abyss", "Anathema Psykana"]);
+  assert.deepEqual([...ar.querySelectorAll("[data-testid=army-rule]")].map((x) => x.dataset.rule).filter((n) => !/^Update Log /.test(n)), ["Martial Ka’tah", "Aegis of the Emperor", "Aquila Commander", "Daughters of the Abyss", "Anathema Psykana"]);
   const ka = [...ar.querySelectorAll("[data-testid=katah]")];
   assert.deepEqual(ka.map((x) => x.dataset.ka), ["CONSERVAI", "CALISTUS", "SALVUS", "DACATARAI", "KAPTARIS", "RENDAX"]);
   assert.deepEqual(ka.filter((x) => x.classList.contains("fav")).map((x) => x.dataset.ka), ["CALISTUS"]);

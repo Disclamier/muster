@@ -33,7 +33,7 @@ PYEOF
 }
 
 echo "== MFM (primary)"
-if "$PY" scraper/fetch_mfm.py --out "$TMP/mfm.json" && check "$TMP/mfm.json" "$MIN_FACTIONS" "$MIN_UNITS"; then
+if timeout 900 "$PY" scraper/fetch_mfm.py --out "$TMP/mfm.json" && check "$TMP/mfm.json" "$MIN_FACTIONS" "$MIN_UNITS"; then
   cp "$TMP/mfm.json" data/mfm.json
 else
   echo "!! MFM scrape failed or looks incomplete - keeping previous data, nothing rebuilt." >&2
@@ -80,7 +80,10 @@ fi
 
 echo "== Core Rules text (11th-ed Core Rules + Rules Appendix via Wahapedia, non-fatal; previous core_rules.json kept on failure)"
 # writes app/data/core_rules.json only when the content hash changed; a failed or incomplete scrape changes nothing
-"$PY" scraper/fetch_core_rules.py --out "$TMP/core_rules.json" --publish app/data/core_rules.json || \
+# official errata + FAQs from the GW rules site Update Log, laid over the Wahapedia text (non-fatal; previous copy kept)
+if "$PY" scraper/fetch_update_log.py --out "$TMP/update_log.json"; then cp "$TMP/update_log.json" data/update_log.json; else
+  echo "!! update log fetch failed - using the previous data/update_log.json (if any)" >&2; fi
+"$PY" scraper/fetch_core_rules.py --out "$TMP/core_rules.json" --publish app/data/core_rules.json --update-log data/update_log.json || \
   echo "!! core rules fetch failed or looks incomplete - keeping previous core_rules.json" >&2
 
 echo "== Build app/data"

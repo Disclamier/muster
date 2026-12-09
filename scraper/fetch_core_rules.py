@@ -280,6 +280,65 @@ def parse(pages):
     return out
 
 
+def overlay_update_log(secs, path):
+    """Official errata + FAQs from the GW rules site Update Log (scraper/fetch_update_log.py output), laid over the
+    Wahapedia text until Wahapedia carries them: each numbered core-rules erratum is added as an errata box to that rule's
+    section (or its nearest numbered parent), and a "Rules Update Log" chapter at the end of the Core Rules book lists
+    every core / Event Companion erratum and FAQ of the newest version. Returns the source credit, or None."""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        U = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        return None
+    items = [i for i in U.get("items") or [] if i.get("group") == "Core Rules"]
+    if not items:
+        return None
+    label = f"Update Log {U.get('latest', '')} ({U.get('date', '')})".strip()
+    by_n = {s["n"]: s for s in secs if s.get("n") and s["l"] > 0 and secs[0]["t"] == "Core Rules"}
+    book_end = next((i for i, s in enumerate(secs) if i > 0 and s["l"] == 0), len(secs))
+    by_n = {s["n"]: s for s in secs[:book_end] if s.get("n")}
+    errata_html, faq_html = [], []
+    for it in items:
+        title, body = esc(it.get("title") or ""), it.get("html") or ""
+        if it.get("kind") == "FAQs":
+            q = re.sub(r"^Q:\s*", "", title)
+            faq_html.append(f'<p class="q"><b>Q:</b> {q}</p><p class="a"><b>A:</b> {body}</p>')
+            continue
+        pub = esc(it.get("pub") or "")
+        errata_html.append(f"<p><b>{title}</b>{(' (' + pub + ')') if pub and pub != 'Core Rules' else ''}</p><p>{body}</p>")
+        m = re.match(r"(\d\d(?:\.\d\d)+)", it.get("title") or "")
+        n = m.group(1) if m else None
+        while n and n not in by_n and "." in n:
+            n = n.rsplit(".", 1)[0]
+        if n and n in by_n:
+            by_n[n]["h"] += f'<div class="faq"><div class="faq-h">Errata · {esc(label)}</div><p><b>{title}</b></p><p>{body}</p></div>'
+            by_n[n]["x"] = plain(by_n[n]["h"])
+    new = []
+    ch = {"id": "rules-update-log", "t": f"Rules {label}", "n": "", "l": 2, "p": 0,
+          "h": f'<p class="lead">Official errata and FAQs published by Games Workshop on the Warhammer 40,000 rules site '
+               f'({esc(U.get("source") or "")}). Errata to a numbered rule also appear in that rule\'s section.</p>'}
+    new.append(ch)
+    if errata_html:
+        new.append({"id": "rules-update-log-errata", "t": "Errata", "n": "", "l": 3, "p": None,
+                    "h": f'<div class="faq"><div class="faq-h">Errata · {esc(label)}</div>{"".join(errata_html)}</div>'})
+    if faq_html:
+        new.append({"id": "rules-update-log-faqs", "t": "FAQs", "n": "", "l": 3, "p": None,
+                    "h": f'<div class="faq"><div class="faq-h">FAQs · {esc(label)}</div>{"".join(faq_html)}</div>'})
+    for x in new:
+        x["x"] = plain(x["h"])
+    # insert at the end of the Core Rules book and shift parent indexes after it
+    k = len(new)
+    for s in secs:
+        if s["p"] is not None and s["p"] >= book_end:
+            s["p"] += k
+    for j, x in enumerate(new):
+        x["p"] = 0 if j == 0 else book_end
+    secs[book_end:book_end] = new
+    return {"url": U.get("source"), "version": U.get("latest"), "date": U.get("date"), "items": len(items),
+            "by": "Games Workshop Warhammer 40,000 rules site Update Log"}
+
+
 MUST = ["Lethal Hits", "Deep Strike", "Feel No Pain", "Fire Overwatch", "Battle-shock", "Strategic Reserves", "Devastating Wounds",
         "Sustained Hits", "Leader", "Benefit of Cover", "Engagement"]
 
@@ -305,6 +364,7 @@ def main():
             urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60).read().decode("utf-8")
         pages.append((book, url, txt))
     secs = parse(pages)
+    ulog = overlay_update_log(secs, a[a.index("--update-log") + 1] if "--update-log" in a else None)
     ok, miss = valid(secs)
     if not ok:
         sys.exit(f"core rules: {len(secs)} sections, missing {miss} - page layout changed? keeping previous data")
@@ -313,6 +373,8 @@ def main():
     upd = {x["t"]: x.get("upd", "") for x in secs if x["l"] == 0}
     doc = {"source": [{"book": b, "url": u, "updated": upd.get(b, ""), "by": "Wahapedia reproduction of the GW Warhammer 40,000 Core Rules (11th edition)"} for b, u in PAGES],
            "edition": "11th", "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sections": secs}
+    if ulog:
+        doc["errata_source"] = ulog
     doc["chars"] = sum(len(x.pop("_x")) for x in secs)
     doc["hash"] = content_hash(doc)
     json.dump(doc, open(out, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
