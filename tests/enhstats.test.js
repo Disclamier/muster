@@ -23,7 +23,7 @@ test("enhancement stat mods: unconditional characteristic + weapon changes (old 
   assert.deepEqual(sig(C.enhStatMods(enh("chaos-knights", "Infernal Lance", "Blasphemous Engine"))), ["m:W+2"]);
   assert.deepEqual(sig(C.enhStatMods(enh("adepta-sororitas", "Bringers of Flame", "Iron Surplice of Saint Istalela"))), ["m:SV=2+"]);
   assert.deepEqual(sig(C.enhStatMods(enh("space-wolves", "Champions of Fenris", "A Giant Amongst Giants"))), ["m:S+1/m", "m:W+2"]);
-  assert.deepEqual(sig(C.enhStatMods(enh("space-wolves", "Saga of the Beastslayer", "Wolf-Touched"))), ["u:M+2"]);
+  assert.deepEqual(sig(C.enhStatMods(enh("space-wolves", "Saga of the Beastslayer", "Wolf-Touched"))), ["m:M+2"]);   // Update Log v1.7: "This model has" (was "This unit has")
   assert.deepEqual(sig(C.enhStatMods(enh("drukhari", "Exhibition of Slaughter", "Hyperstimm Trafficker"))), ["u:T+1"]);
   assert.deepEqual(sig(C.enhStatMods(enh("black-templars", "Devastator Brethren", "Master-forged Firearms"))), ["m:A+1/r", "m:AP+1/r", "m:D+1/r", "m:S+1/r"]);
   assert.deepEqual(sig(C.enhStatMods(enh("genestealer-cults", "Purestrain Broodswarm", "Mark of the Star Children (Upgrade)"))), ["u:S+1/m", "u:SV=4+", "u:T+1"]);

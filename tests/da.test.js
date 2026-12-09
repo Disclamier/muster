@@ -8,12 +8,13 @@ const wp = (u, w) => DS[u].wp.find((x) => x[0] === w)[2];
 test("Lion El'Jonson: 11th-ed app datasheet", () => {
   const l = DS["Lion El'Jonson"];
   assert.deepEqual(l.s, { M: '8"', T: "10", SV: "2+", W: "16", LD: "5+", OC: "4" });
-  assert.equal(l.inv, "3+");
+  assert.equal(l.inv, "4+");   // Update Log v1.7 (was 3+)
   assert.deepEqual(wp("Lion El'Jonson", "Fealty").map((p) => [p[0], p[2], p[4], p[5], p[6], p[7]]),
     [["Strike", "8", "12", "-4", "4", ["Lethal Hits"]], ["Sweep", "12", "6", "-3", "2", ["Cleave 2", "Sustained Hits 1"]]]);
   assert.deepEqual(wp("Lion El'Jonson", "Arma Luminis").map((p) => [p[1], p[2], p[4], p[5], p[6]]), [['18"', "4", "6", "-2", "2"], ['18"', "2", "10", "-3", "3"]]);
   const ab = l.ab.map((a) => a[0]);
-  for (const a of ["The Emperor's Shield", "Dark Angels Bodyguard", "Master Strategist", "Martial Exemplar", "No Hiding from the Watchers", "The Watchers"]) assert.ok(ab.includes(a), a);
+  for (const a of ["The Emperor's Shield", "Dark Angels Bodyguard", "Master Strategist", "Martial Exemplar", "No Hiding from the Watchers"]) assert.ok(ab.includes(a), a);
+  assert.ok(!ab.includes("The Watchers"));   // removed by Update Log v1.7
   assert.match(l.ab.find((a) => a[0] === "Martial Exemplar")[1], /Re-roll hit rolls of 1\.\n■ Re-roll wound rolls of 1/);
   assert.equal(P.units.find((u) => u.n === "Lion El'Jonson").t[0][2][0][1], 385);   // MFM v1.7 (Dec 9, 2026): 415 -> 385
 });
