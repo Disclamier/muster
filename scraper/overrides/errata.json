@@ -1,5 +1,5 @@
 {
- "note": "Official errata from the GW rules site Update Log (https://40k-rules.warhammer-community.com/en/update-log), applied by scraper/errata.py until the Warhammer 40,000 app export carries it. Text transcribed from the Update Log; bullets as ■.",
+ "note": "Official errata from the GW rules site Update Log (https://40k-rules.warhammer-community.com/en/update-log), applied by scraper/errata.py until the Warhammer 40,000 app export carries it. Text transcribed from the Update Log; bullets as ■. Also corrects the Legends Sorcerer on Bike / on Disc of Tzeentch / on Steed of Slaanesh Combi-weapon BS to 4+ (secondary source had 2+; GW Legends datasheets = New Recruit wh40k-11e = Wahapedia 11e all print BS 4+, like every other Legends Chaos Lord/Sorcerer mount).",
  "versions": {
   "v1.7": {
    "adepta-sororitas": {
@@ -1298,6 +1298,7 @@
       "Combi-weapon": {
        "prof": {
         "*": {
+         "bs": "4+",
          "s": "5",
          "ap": "-1"
         }
@@ -1308,6 +1309,7 @@
       "Combi-weapon": {
        "prof": {
         "*": {
+         "bs": "4+",
          "s": "5",
          "ap": "-1"
         }
@@ -1328,6 +1330,7 @@
       "Combi-weapon": {
        "prof": {
         "*": {
+         "bs": "4+",
          "s": "5",
          "ap": "-1"
         }

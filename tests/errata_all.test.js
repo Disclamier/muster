@@ -153,6 +153,9 @@ test("Chaos: Knights, CSM, Thousand Sons, Emperor's Children", () => {
     assert.equal(wp("chaos-space-marines", u, "Close combat weapon")[0][4], "5", u);
   for (const u of ["Chaos Lord on Bike", "Exalted Champion", "Sorcerer on Disc of Tzeentch", "Chaos Rhino", "Chosen"])
     assert.deepEqual(wp("chaos-space-marines", u, "Combi-weapon")[0].slice(4, 6), ["5", "-1"], u);
+  // Legends mounted Lords/Sorcerers: Combi-weapon BS 4+ (GW Legends datasheets = New Recruit = Wahapedia 11e); the Sorcerer mounts were 2+ in the secondary source
+  for (const u of ["Sorcerer on Bike", "Sorcerer on Disc of Tzeentch", "Sorcerer on Steed of Slaanesh", "Sorcerer on Palanquin of Nurgle", "Chaos Lord on Bike", "Chaos Lord on Juggernaut"])
+    assert.equal(wp("chaos-space-marines", u, "Combi-weapon")[0][3], "4+", u);
   assert.match(ab("thousand-sons", "Daemon Prince of Tzeentch", "Glamour of Tzeentch (Aura, Psychic)"), /shrouded/);
   assert.match(ab("thousand-sons", "Defiler", "Destroyer of Futures"), /Fire Overwatch\/Counteroffensive/);
   assert.match(det("thousand-sons", "Hexwarp Thrallband").rule[1], /\(excluding VEHICLE models\) is wholly within/);
