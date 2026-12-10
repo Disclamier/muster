@@ -49,7 +49,7 @@ test("Champions of Fenris: current rule, enhancements and stratagems; MFM points
   assert.equal(d.rule[0], "The Great Wolf Watches");
   assert.match(d.rule[1], /ADEPTUS ASTARTES CHARACTER units/);
   assert.match(d.rule[1], /Heroic Intervention Stratagem, that use is -1CP/i);
-  assert.deepEqual(d.st.map((s) => [s[0], s[1]]), [["Champion's Guidance", 1], ["Birth of a Saga", 1], ["Heroic Resolve", 2]]);
+  assert.deepEqual(d.st.map((s) => [s[0], s[1]]).sort(), [["Birth of a Saga", 1], ["Champion's Guidance", 1], ["Heroic Resolve", 2]]);   // set, not page order (GW's app reorders stratagems)
   assert.match(strat("Champions of Fenris", "Heroic Resolve")[5], /-1 D until that enemy unit has attacked/);
   assert.equal(enh("Champions of Fenris", "Preyslayer")[1], 15);
   assert.match(enh("Champions of Fenris", "Preyslayer")[2], /re-roll charge rolls/);
@@ -61,7 +61,7 @@ test("Saga of the Beastslayer: Legendary Slayers + 3 stratagems (was 'rules pend
   assert.equal(d.dp, 1);
   assert.equal(d.rule[0], "Legendary Slayers");
   assert.match(d.rule[1], /\[LETHAL HITS: CHARACTER\/MONSTER\/VEHICLE\]/);
-  assert.deepEqual(d.st.map((s) => s[0]), ["Co-ordinated Strike", "Impetuosity", "Unbridled Ferocity"]);
+  assert.deepEqual(d.st.map((s) => s[0]).sort(), ["Co-ordinated Strike", "Impetuosity", "Unbridled Ferocity"]);
   assert.deepEqual(d.enh.map((e) => [ap(e[0]), e[1]]).sort(), [["Hunter's Guile", 20], ["Wolf-Touched", 25]]);
 });
 
@@ -88,7 +88,7 @@ test("Deathwatch Support: Mission Tactics + 4 stratagems in every chapter that l
     const d = I.factions[fid].dets["Deathwatch Support"];
     assert.ok(d, fid);
     assert.equal(d.rule[0], "Mission Tactics");
-    assert.deepEqual(d.st.map((s) => s[0]), ["Blackstar Extraction", "Kraken Rounds", "Dragonfire Rounds", "Hellfire Rounds"]);
+    assert.deepEqual(d.st.map((s) => s[0]).sort(), ["Blackstar Extraction", "Dragonfire Rounds", "Hellfire Rounds", "Kraken Rounds"]);
     assert.equal(d.enh[0][0], "Beacon Angelis");
     assert.equal(d.enh[0][1], 25);
   }

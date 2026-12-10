@@ -97,6 +97,11 @@ def _edit(text, e):
                 return text, "already"
             return text[:m.start(1)] + e[key] + text[m.end(1):], "applied"
     if "find" in e:
+        m = re.search(_rx(e["find"]), text, flags=re.S)
+        if m:   # the app export already carries part of the replacement outside the matched span: do not stack a second copy
+            rest = _k(text[:m.start()] + text[m.end():])
+            if any(len(_k(ln)) > 25 and _k(ln) in rest for ln in e["t"].split("\n")):
+                return text, "already"
         new, n = re.subn(_rx(e["find"]), lambda m: e["t"], text, count=1, flags=re.S)
         if n:
             return new, ("already" if _k(new) == _k(text) else "applied")

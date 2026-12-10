@@ -2224,12 +2224,284 @@
      "mn": 1,
      "mx": 1
     }
+   },
+   "Damned Legionnaires": {
+    "lo": {
+     "m": [
+      [
+       "Legionnaire w/ boltgun",
+       7,
+       9,
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ],
+       [],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Meltagun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Meltagun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire Sergeant",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee weapon",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Blazing blade",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 10,
+     "mx": 10
+    }
    }
   },
   "blood-angels": {
    "Death Company Dreadnought": {
     "s": {
      "M": "10\""
+    }
+   },
+   "Damned Legionnaires": {
+    "lo": {
+     "m": [
+      [
+       "Legionnaire w/ boltgun",
+       7,
+       9,
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ],
+       [],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Meltagun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Meltagun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire Sergeant",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee weapon",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Blazing blade",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 10,
+     "mx": 10
     }
    }
   },
@@ -4000,6 +4272,558 @@
      ],
      "mn": 3,
      "mx": 6
+    }
+   }
+  },
+  "space-marines": {
+   "Damned Legionnaires": {
+    "lo": {
+     "m": [
+      [
+       "Legionnaire w/ boltgun",
+       7,
+       9,
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ],
+       [],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Meltagun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Meltagun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire Sergeant",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee weapon",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Blazing blade",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 10,
+     "mx": 10
+    }
+   }
+  },
+  "black-templars": {
+   "Damned Legionnaires": {
+    "lo": {
+     "m": [
+      [
+       "Legionnaire w/ boltgun",
+       7,
+       9,
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ],
+       [],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Meltagun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Meltagun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire Sergeant",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee weapon",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Blazing blade",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 10,
+     "mx": 10
+    }
+   }
+  },
+  "dark-angels": {
+   "Damned Legionnaires": {
+    "lo": {
+     "m": [
+      [
+       "Legionnaire w/ boltgun",
+       7,
+       9,
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ],
+       [],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Meltagun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Meltagun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire Sergeant",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee weapon",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Blazing blade",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 10,
+     "mx": 10
+    }
+   }
+  },
+  "deathwatch": {
+   "Damned Legionnaires": {
+    "lo": {
+     "m": [
+      [
+       "Legionnaire w/ boltgun",
+       7,
+       9,
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ],
+       [],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       0,
+       1,
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Meltagun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Meltagun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Legionnaire w/ boltgun",
+       null,
+       0
+      ],
+      [
+       "Legionnaire Sergeant",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee weapon",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Blazing blade",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 10,
+     "mx": 10
     }
    }
   }

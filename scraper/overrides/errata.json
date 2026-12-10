@@ -40,16 +40,7 @@
     }
    },
    "adeptus-custodes": {
-    "dets": {
-     "Lions of the Emperor": {
-      "st": {
-       "Unleash the Lions": {
-        "find": "EFFECT: .*$",
-        "t": "EFFECT: One model remains in your unit (that model must be a CHARACTER model if your unit is an attached unit), and the remaining models in your unit are split into separate new units, each containing one model. These units (including your original unit) each have a starting strength of 1. Any 'once per battle' abilities your original unit has already used cannot be used again by the new units.\nThe new units do not have any of the persisting effects of your original unit (e.g. if your unit was selected as an enemy Blade Champion's mark, only your original unit is that unit's mark). Models from your original unit that had lost any wounds do not regain any lost wounds, models with enhancements still have those enhancements, and if one of those models was your WARLORD, that model is still your WARLORD."
-       }
-      }
-     }
-    }
+    "dets": {}
    },
    "adeptus-mechanicus": {
     "army_rules_add": [
@@ -66,13 +57,7 @@
       "Thulia Ghuld"
      ]
     },
-    "dets": {
-     "Skitarii Hunter Cohort": {
-      "rule": {
-       "t": "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly SKITARII INFANTRY/SKITARII MOUNTED/IRONSTRIDER BALLISTARII units more than 12\" from that enemy unit have Stealth until that unit has shot."
-      }
-     }
-    }
+    "dets": {}
    },
    "aeldari": {
     "army_rules_add": [
@@ -160,19 +145,7 @@
       ]
      ]
     },
-    "dets": {
-     "Devoted of Ynnead": {
-      "st": {
-       "Parting the Veil": {
-        "cp": 1
-       }
-      },
-      "rule": {
-       "find": "(Lethal Intent\\n)At the end of your opponent's Shooting phase.*?Normal move of up to D6\\+1\\\"\\.",
-       "t": "Lethal Intent\nAt the end of your opponent's Shooting phase, if one or more YNNARI units from your army were destroyed this phase, select one YNNARI INFANTRY or YNNARI MOUNTED unit from your army that was within 6\" of your destroyed unit. That unit can make a normal move of up to 7\"."
-      }
-     }
-    },
+    "dets": {},
     "wp": {
      "Wraithknight": {
       "Heavy Wraithcannon": {
@@ -324,17 +297,24 @@
        }
       }
      }
+    },
+    "kw": {
+     "Damned Legionnaires": {
+      "add": [
+       "Damned Legionnaires",
+       "Explosives",
+       "Redacted"
+      ],
+      "rm": [
+       "Damned Legionaires",
+       "Grenades",
+       "Retinue"
+      ]
+     }
     }
    },
    "astartes-dw-support": {
-    "dets": {
-     "Deathwatch Support": {
-      "rule": {
-       "find": "Deathwatch Allies:.*$",
-       "t": "Deathwatch Allies: You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
-      }
-     }
-    }
+    "dets": {}
    },
    "astra-militarum": {
     "army_rules_add": [
@@ -475,33 +455,11 @@
      }
     },
     "dets": {
-     "Abhuman Auxiliaries": {
-      "rule": {
-       "add": "Friendly COMMISSAR/RATLINGS units have the following ability:\nEnemy Position Identified (Once per phase, per army): In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly ASTRA MILITARUM units' ranged attacks that target that enemy unit have [IGNORES COVER]."
-      }
-     },
-     "Bridgehead Strike": {
-      "rule": {
-       "add": "Friendly MILITARUM TEMPESTUS COMMAND SQUAD units have the following ability:\nEnemy Position Identified (Once per phase, per army): In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly ASTRA MILITARUM units' ranged attacks that target that enemy unit have [IGNORES COVER]."
-      }
-     },
      "Combined Arms": {
       "enh": {
        "Drill Commander": {
         "t": "OFFICER model only. Add 1 to the number of Orders this OFFICER can issue and this OFFICER can issue Orders to:\n■ REGIMENT units.\n■ SQUADRON units.\n■ TITANIC units."
        }
-      }
-     },
-     "Designation Force": {
-      "rule": {
-       "find": "^.*?(?=\\nThis detachment has|$)",
-       "t": "Friendly SCOUT SENTINEL/ASTRA MILITARUM INFANTRY SMOKE units have the following abilities:\nSignal Flares: In your Shooting phase, this unit can select one visible enemy unit within 24\". That enemy unit is designated:\n■ While a unit is designated, that unit has +3\" detection range.\nEnemy Position Identified (Once per phase, per army): In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly ASTRA MILITARUM units' ranged attacks that target that enemy unit have [IGNORES COVER]."
-      }
-     },
-     "Recon Element": {
-      "rule": {
-       "find": "^.*?(?=\\nThis detachment has|$)",
-       "t": "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly ASTRA MILITARUM units (excluding TITANIC units) more than 12\" from that enemy unit have Stealth until that unit has shot."
       }
      }
     }
@@ -556,18 +514,7 @@
       }
      }
     },
-    "dets": {
-     "Angelic Inheritors": {
-      "rule": {
-       "sub": [
-        [
-         "Friendly BLOOD ANGELS CHARACTER",
-         "Friendly ADEPTUS ASTARTES CHARACTER"
-        ]
-       ]
-      }
-     }
-    }
+    "dets": {}
    },
    "chaos-daemons": {
     "army_rules_add": [
@@ -602,14 +549,7 @@
       }
      }
     },
-    "dets": {
-     "Shadow Legion": {
-      "rule": {
-       "find": "SHADOW LEGION TZEENTCH units only\\. This unit has Stealth\\. Each time a melee attack targets this unit, subtract 1 from the Hit roll\\.",
-       "t": "SHADOW LEGION TZEENTCH units only.\nIn your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly SHADOW LEGION TZEENTCH units more than 12\" from that enemy unit have Stealth until that unit has shot.\nMelee attacks that target this unit have -1 to hit rolls."
-      }
-     }
-    }
+    "dets": {}
    },
    "chaos-knights": {
     "army_rules_add": [
@@ -673,57 +613,14 @@
      ]
     },
     "dets": {
-     "Bastions of Tyranny": {
-      "rule": {
-       "t": "Friendly KNIGHT TYRANT units' attacks that target a unit below starting strength have +1 to hit rolls."
-      }
-     },
      "Helhunt Lance": {
       "rule": {
        "t": "If a TITANIC CHAOS KNIGHTS unit from your army has an Aura ability that affects friendly WAR DOG units, while one or more friendly WAR DOG models are within range of that TITANIC CHAOS KNIGHTS unit's Aura ability, that TITANIC CHAOS KNIGHTS unit is affected by that Aura ability as well.\nExample: One or more friendly WAR DOG models are within 9\" of a KNIGHT DESECRATOR when it is selected to shoot. As a result, the KNIGHT DESECRATOR Taskmaster ability also affects itself, even though it does not have the WAR DOG keyword, so each time that KNIGHT DESECRATOR makes a ranged attack, Hit rolls of 1 are re-rolled."
-      },
-      "enh": {
-       "Aspect of the Beast": {
-        "t": "CHAOS KNIGHTS model only. The bearer has the following ability:\nAspect of the Beast (Aura): While a friendly WAR DOG unit is within 9\" of this unit, that unit's attacks can re-roll wound rolls of 1."
-       }
-      },
-      "st": {
-       "Flush the Quarry": {
-        "target": "One TITANIC CHAOS KNIGHTS unit from your army and up to three friendly WAR DOG units within 9\" of that TITANIC CHAOS KNIGHTS unit.",
-        "effect": "Your WAR DOG units have MOBILE."
-       },
-       "Merciless Fusillade": {
-        "effect": "Select one enemy unit that is an eligible target for each of those CHAOS KNIGHTS units. Until the end of the phase, each time one of those CHAOS KNIGHTS units is selected to shoot or fight, attacks that target that enemy unit have [SUSTAINED HITS 1]."
-       }
       }
      },
      "Houndpack Lance": {
       "rule": {
        "t": "In your Command phase, select up to one enemy unit. That enemy unit is marked prey until the end of the turn:\n■ When a friendly WAR DOGS unit is selected to attack, that unit's attacks that target a marked prey unit have:\n  ■ [LETHAL HITS].\n  ■ Or: [SUSTAINED HITS 1].\nKeywords: While using the Houndpack Lance Detachment, the following rules apply:\n■ Your army must include three or more WAR DOG units.\n■ WAR DOG units from your army have the BATTLELINE keyword.\n■ When mustering your army, select three WAR DOG units from your army. Until the end of the battle, those units have the CHARACTER keyword and the Strategic Commander army rule.\nDesigner's Note: This means that the selected units can be given Enhancements and one of them can be selected as your WARLORD."
-      }
-     },
-     "Hunting Warpack": {
-      "rule": {
-       "find": "^.*?(?=\\nThis detachment has|$)",
-       "t": "Friendly WAR DOG units have the following ability:\nScenting Fear: In your Shooting phase, you can select one visible enemy unit within 24\" of this unit. That unit is scented:\n■ While a unit is scented, that unit has +3\" detection range."
-      }
-     },
-     "Lords of Dread": {
-      "st": {
-       "Claimed for the Dark Gods": {
-        "when": "End of your Movement phase.",
-        "phase": "Movement phase"
-       }
-      }
-     },
-     "Traitoris Lance": {
-      "rule": {
-       "t": "Instead of selecting Dread abilities as part of the Harbingers of Dread army rule, at the start of the first battle round, all Dread abilities are active for your army."
-      },
-      "enh": {
-       "Malevolent Heraldry": {
-        "t": "CHAOS KNIGHTS model only. While an enemy unit is within 9\" of this unit, that enemy unit has -1 Ld."
-       }
       }
      }
     },
@@ -1388,76 +1285,9 @@
       }
      }
     },
-    "dets": {
-     "Deceptors": {
-      "st": {
-       "Scrambled Coordinates": {
-        "when": "Start of your opponent's Movement phase."
-       }
-      },
-      "enh": {
-       "Soul Link": {
-        "t": "HERETIC ASTARTES INFANTRY model only. (Once per battle, per army) At the start of the first battle round, you can use this ability. If you do, select one other friendly HERETIC ASTARTES CHARACTER model: that model is soul-linked until the end of the battle. When this model is destroyed, if a friendly soul-linked model is on the battlefield, at the end of the phase, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining, and that friendly model is no longer soul-linked."
-       }
-      }
-     },
-     "Fellhammer Siege-host": {
-      "st": {
-       "Siegecraft": {
-        "effect": "Until the end of the phase, each time an enemy unit selects your unit as a target of a charge, subtract 1 from the Charge roll (this is not cumulative with any other negative modifiers to that Charge roll)."
-       }
-      }
-     }
-    }
+    "dets": {}
    },
    "dark-angels": {
-    "inv": {
-     "Lion El'Jonson": "4+"
-    },
-    "ab": {
-     "Lion El'Jonson": {
-      "The Emperor's Shield": {
-       "t": "■ Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls.\n■ (Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has 3+ InSv."
-      },
-      "The Watchers": {
-       "rm": true
-      },
-      "Dark Angels Bodyguard": {
-       "sub": [
-        [
-         "DARK ANGELS INFANTRY",
-         "ADEPTUS ASTARTES INFANTRY"
-        ]
-       ]
-      },
-      "Martial Exemplar": {
-       "sub": [
-        [
-         "friendly DARK ANGELS unit",
-         "friendly ADEPTUS ASTARTES unit"
-        ]
-       ]
-      },
-      "No Hiding from the Watchers": {
-       "sub": [
-        [
-         "friendly DARK ANGELS unit",
-         "friendly ADEPTUS ASTARTES unit"
-        ]
-       ]
-      }
-     },
-     "Ravenwing Darkshroud": {
-      "Icon of Old Caliban": {
-       "sub": [
-        [
-         "friendly DARK ANGELS unit",
-         "friendly ADEPTUS ASTARTES unit"
-        ]
-       ]
-      }
-     }
-    },
     "rules": {
      "The Deathwing": {
       "sub": [
@@ -1500,16 +1330,7 @@
       }
      }
     },
-    "dets": {
-     "Shamblerot Vectorium": {
-      "st": {
-       "Shambling Wall": {
-        "find": "EFFECT: .*$",
-        "t": "EFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that DEATH GUARD unit and if your POXWALKERS unit is visible to the attacking unit, your opponent does the following:\n■ Select one wound.\n■ End the attack sequence for that wound.\n■ A number of models in your POXWALKERS unit equal to that attack's D are destroyed.\nYour opponent repeats these steps until there are no wounds to resolve, or until your POXWALKERS unit is destroyed (whichever happens first). When your POXWALKERS unit is destroyed, the attack sequence continues for any remaining attacks."
-       }
-      }
-     }
-    }
+    "dets": {}
    },
    "deathwatch": {
     "wp": {
@@ -1611,19 +1432,7 @@
      }
     },
     "dets": {
-     "Kabalite Cartel": {
-      "st": {
-       "Double-Cross": {
-        "find": "EFFECT: .*$",
-        "t": "EFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that KABAL or BLADES FOR HIRE unit and if your DRUKHARI unit is engaged with the attacking unit, your opponent does the following:\n■ Select one wound.\n■ End the attack sequence for that wound.\n■ Your DRUKHARI unit suffers a number of mortal wounds equal to that attack's D.\nYour opponent repeats these steps until there are no wounds to resolve, or until your DRUKHARI unit is destroyed (whichever happens first). When your DRUKHARI unit is destroyed, the attack sequence continues for any remaining attacks."
-       }
-      }
-     },
      "Exhibition of Slaughter": {
-      "rule": {
-       "find": "^Friendly WYCH CULT units' melee attacks have \\[LETHAL HITS: non-Monster/Vehicle\\]\\.",
-       "t": "Friendly WYCH CULT units' melee attacks have [LETHAL HITS: non-MONSTER/VEHICLE].\nIf a friendly WYCH CULT unit made a charge move this turn, that unit's melee attacks have +1 S."
-      },
       "st": {
        "Acrobatic Display": {
         "n": "Archdisruptor Darts",
@@ -1632,43 +1441,12 @@
         "turn": "Your turn",
         "t": "WHEN: Your Charge phase, when a friendly WYCH CULT unit ends a charge move.\nTARGET: That WYCH CULT unit.\nEFFECT: Select one enemy MONSTER/VEHICLE unit engaged with your unit and roll six D6:\n■ For each 4+, that enemy unit suffers 1 mortal wound."
        }
-      },
-      "enh": {
-       "Periapt of Torments": {
-        "n": "Prelude Performer",
-        "t": "SUCCUBUS model only. This unit has Scouts 8\"."
-       }
-      }
-     },
-     "Kabalite Agonysts": {
-      "rule": {
-       "find": "^Friendly BLADES FOR HIRE/KABAL units' ranged attacks have \\[SUSTAINED HITS 1: non-Monster/Vehicle\\]\\.",
-       "t": "Friendly BLADES FOR HIRE/KABAL units' ranged attacks have [SUSTAINED HITS 1: non-MONSTER/VEHICLE].\nIf a friendly BLADES FOR HIRE/KABAL unit made a charge move this turn, that unit's melee attacks have +1 S."
       }
      },
      "Realspace Raiders": {
       "enh": {
        "Labyrinthine Cunning": {
         "t": "ARCHON model only.\nThis unit's ranged attacks have [ASSAULT].\nWhen this unit is selected to make an advance/fall-back move, that advance/fall-back move does not prevent this unit from being:\n■ Eligible to shoot.\n■ Eligible to declare a charge.\n■ Eligible to start an action."
-       }
-      }
-     },
-     "Tools of Torment": {
-      "rule": {
-       "find": "^Attacks that target friendly CRONOS/TALOS units with a S greater than that unit's T have -1 to wound rolls\\.",
-       "t": "Friendly CRONOS/TALOS units have +2 T.\nIf a friendly HAEMONCULUS COVENS unit made a charge move this turn, that unit's melee attacks have +1 S."
-      },
-      "st": {
-       "Salting the Wound": {
-        "n": "Sacrificial Sloughskin",
-        "cp": 1,
-        "phase": "Shooting phase or Fight phase",
-        "turn": "Either player's turn",
-        "t": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly HAEMONCULUS COVENS unit.\nTARGET: That HAEMONCULUS COVENS unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
-       },
-       "Urgent Metamorphosis": {
-        "find": "EFFECT: .*$",
-        "t": "EFFECT: That move does not prevent your unit from being eligible to shoot and eligible to declare a charge."
        }
       }
      }
@@ -1774,19 +1552,6 @@
      }
     },
     "dets": {
-     "Biosanctic Broodsurge": {
-      "rule": {
-       "t": "Add 1 to Charge rolls made for ABERRANTS, BIOPHAGUS and PURESTRAIN GENESTEALERS units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, that unit's melee attacks have [SUSTAINED HITS 1]."
-      }
-     },
-     "Host of Ascension": {
-      "st": {
-       "Primed and Readied": {
-        "cp": 1,
-        "t": "WHEN: Your Shooting phase or the Fight phase, when a friendly GENESTEALER CULTS unit is selected to attack.\nTARGET: That GENESTEALER CULTS unit.\nEFFECT: Your unit's attacks have +1 S."
-       }
-      }
-     },
      "Outlander Claw": {
       "st": {
        "Close-Range Shoot-Out": {
@@ -2436,9 +2201,6 @@
       "enh": {
        "Graviton Vault": {
         "t": "LEAGUES OF VOTANN model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:\n■ While a unit is suppressed, that unit has -1 to hit rolls."
-       },
-       "Mantle of Elders": {
-        "t": "IRON-MASTER/MEMNYR STRATEGIST model only. This unit's ranged attacks have [IGNORES COVER]."
        }
       }
      },
@@ -2451,14 +2213,6 @@
         "phase": "Shooting phase",
         "turn": "Your turn",
         "t": "WHEN: Your Shooting phase, when a friendly LEAGUES OF VOTANN unit has shot.\nTARGET: That LEAGUES OF VOTANN unit.\nEFFECT: Those attacks do not prevent your unit from being eligible to start an action."
-       }
-      },
-      "enh": {
-       "Surgical Saboteur": {
-        "t": "LEAGUES OF VOTANN model only. In your Shooting phase, after the bearer's unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed."
-       },
-       "Writ of Acquisition": {
-        "t": "LEAGUES OF VOTANN model only. While your army is in Hostile Acquisition, this unit's ranged attacks have [ASSAULT]."
        }
       }
      }
@@ -2511,36 +2265,10 @@
       }
      }
     },
-    "dets": {
-     "Annihilation Legion": {
-      "rule": {
-       "add": "Friendly NEKROSOR AMMENTAR models have Strategic Commander."
-      }
-     },
-     "Cursed Legion": {
-      "rule": {
-       "add": "Friendly NEKROSOR AMMENTAR models have Strategic Commander."
-      }
-     }
-    }
+    "dets": {}
    },
    "orks": {
-    "dets": {
-     "Runt Swarm": {
-      "st": {
-       "Grot Shields": {
-        "effect": "When an enemy unit is making attacks, at the end of the Hit Rolls step, if those attacks target that ORKS INFANTRY unit, your opponent does the following:\n■ Select one hit.\n■ End the attack sequence for that hit.\n■ Your GRETCHIN unit suffers one mortal wound.\nYour opponent repeats these steps until there are no hits to resolve, or until your GRETCHIN unit is destroyed (whichever happens first). When your GRETCHIN unit is destroyed, the attack sequence continues for any remaining hits."
-       }
-      }
-     },
-     "Wreckas": {
-      "st": {
-       "Grab It": {
-        "effect": "■ Your unit can make a normal move of up to 6\", and must end that move within range of an objective.\n■ Your unit is not eligible to declare a charge or embark within a Transport until the end of the turn."
-       }
-      }
-     }
-    }
+    "dets": {}
    },
    "space-marines": {
     "kw": {
@@ -2560,28 +2288,7 @@
       ]
      }
     },
-    "dets": {
-     "Medusa's Wrath": {
-      "rule": {
-       "add": "Restrictions: Your army can include IRON HANDS units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
-      },
-      "st": {
-       "Methodical Brutality": {
-        "effect": "Your unit's attacks have [SUSTAINED HITS 1]."
-       }
-      }
-     },
-     "Shadowmark Talon": {
-      "rule": {
-       "t": "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly ADEPTUS ASTARTES units more than 12\" from that enemy unit have Stealth until that unit has shot.\nFriendly PHOBOS/SCOUT SQUAD units have -3\" detection range.\nFriendly AETHON SHAAN units have the following ability:\nUnparalleled Tactician: (Once per battle round, per army) When you use the Into Darkness stratagem, that use is -1CP.\nRestrictions: Your army can include RAVEN GUARD units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
-      }
-     },
-     "Blade of Ultramar": {
-      "rule": {
-       "add": "Restrictions: Your army can include ULTRAMARINES units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
-      }
-     }
-    }
+    "dets": {}
    },
    "space-wolves": {
     "ab": {
@@ -2640,18 +2347,10 @@
     },
     "dets": {
      "Saga of the Beastslayer": {
-      "rule": {
-       "add": "Restrictions: Your army can include SPACE WOLVES units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
-      },
       "enh": {
        "Wolf-Touched": {
         "t": "ADEPTUS ASTARTES INFANTRY model only. This model has:\n■ WULFEN.\n■ +2\" M."
        }
-      }
-     },
-     "Champions of Fenris": {
-      "rule": {
-       "add": "Restrictions: Your army can include SPACE WOLVES units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       }
      }
     },
@@ -2706,21 +2405,6 @@
      "Auxiliary Cadre": {
       "rule": {
        "t": "Friendly KROOT/VESPID STINGWINGS units have the following ability:\nHarnessed Alien Instincts: In your Shooting phase, this unit can select one visible enemy unit within 24\". That enemy unit is prey-marked:\n■ While a unit is prey-marked, that unit has +3\" detection range.\nFriendly GHOSTKEEL BATTLESUIT/PATHFINDER TEAM/STEALTH BATTLESUITS units have the following ability:\nLocalised Stealth Projectors (Aura): When a friendly KROOT/VESPID STINGWINGS unit within 9\" of this unit has shot, those attacks do not prevent that unit from being hidden.\nThis detachment has the AUXILIARIES tag and cannot be taken with another AUXILIARIES detachment."
-      },
-      "st": {
-       "Alien Expertise": {
-        "when": "Your Movement phase, when a friendly KROOT/VESPID STINGWINGS unit ends an advance move."
-       },
-       "Experimental Modifications": {
-        "effect": "Your unit's attacks have +1 AP and S."
-       }
-      }
-     },
-     "Kauyon": {
-      "st": {
-       "Photon Grenades": {
-        "effect": "That enemy unit must immediately take a Battle-shock test, and until the end of the phase, subtract 1 from Charge rolls made for that enemy unit."
-       }
       }
      }
     }
@@ -2756,12 +2440,6 @@
      }
     },
     "dets": {
-     "Hexwarp Thrallband": {
-      "rule": {
-       "find": "Each time a THOUSAND SONS model from your army makes a Psychic Attack, re-roll a Wound roll of 1\\..*$",
-       "t": "Each time a THOUSAND SONS model from your army makes a Psychic Attack, re-roll a Wound roll of 1. If a THOUSAND SONS model (excluding VEHICLE models) is wholly within your army's Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead."
-      }
-     },
      "Grand Coven": {
       "enh": {
        "Umbralefic Crystal": {
@@ -2772,32 +2450,7 @@
     }
    },
    "tyranids": {
-    "dets": {
-     "Crusher Stampede": {
-      "st": {
-       "Massive Impact": {
-        "n": "Subdermal Cysts",
-        "cp": 2,
-        "phase": "Shooting phase or Fight phase",
-        "turn": "Either player's turn",
-        "t": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly TYRANIDS MONSTER unit.\nTARGET: That TYRANIDS MONSTER unit.\nEFFECT: Attacks that target your unit have -1 D until that enemy unit has attacked."
-       },
-       "Untrammelled Ferocity": {
-        "phase": "Movement phase or Charge phase",
-        "t": "WHEN: Your Movement/Charge phase, when a friendly TYRANIDS MONSTER unit is selected to move or declares a charge.\nTARGET: That TYRANIDS MONSTER unit.\nEFFECT: Your unit has MOBILE."
-       }
-      },
-      "enh": {
-       "Null Nodes": {
-        "n": "Enhanced Senses (Upgrade)",
-        "t": "CARNIFEXES unit only. This unit has +1 BS."
-       },
-       "Enraged Reserves": {
-        "t": "TYRANIDS MONSTER model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model's unit has finished making its attacks, and is then removed from play."
-       }
-      }
-     }
-    },
+    "dets": {},
     "army_rules_add": [
      [
       "Strategic Commander",

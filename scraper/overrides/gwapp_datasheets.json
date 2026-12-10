@@ -3,7 +3,7 @@
  "factions": {
   "dark-angels": {
    "source": "Warhammer 40,000 app via https://www.40k.app/factions/dark-angels",
-   "version": "972",
+   "version": "995.1",
    "units": {
     "Asmodai": {
      "s": {
@@ -542,13 +542,7 @@
        "This unit's attacks can ignore modifiers to:\n■ BS and WS.\n■ Hit rolls."
       ]
      ],
-     "wa": [
-      [
-       "Watcher in the Dark",
-       "Watcher in the Dark",
-       "Once per battle, in any phase, just after a mortal wound is allocated to an ADEPTUS ASTARTES model in this unit, this unit can summon a Watcher in the Dark. When it does, until the end of the phase, models in this unit have the Feel No Pain 4+ ability against mortal wounds."
-      ]
-     ],
+     "wa": [],
      "wo": [
       "Any number of Deathwing Terminator models can each have their Power Fist replaced with 1 Chainfist.",
       "For every 5 models in this unit, 1 Deathwing Terminator model can have their Storm Bolter replaced with one of the following: 1 Assault Cannon, 1 Heavy Flamer, 1 Plasma Cannon, 1 Storm Bolter and 1 Cyclone Missile Launcher (that model’s Storm Bolter cannot be replaced)",
@@ -1006,7 +1000,7 @@
        ]
       ]
      ],
-     "inv": "3+",
+     "inv": "4+",
      "cr": [
       "Deep Strike",
       "Fights First"
@@ -1018,11 +1012,11 @@
      "ab": [
       [
        "The Emperor's Shield",
-       "Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls."
+       "Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls.\n(Once per battle, per army) When attacks are allocated to this model, you can use this ability. If you do, this model has 3+ InSv."
       ],
       [
        "Dark Angels Bodyguard",
-       "While this unit is within 3\" of a friendly DARK ANGELS INFANTRY unit, this unit has Lone Operative."
+       "While this unit is within 3\" of a friendly ADEPTUS ASTARTES INFANTRY unit, this unit has Lone Operative."
       ],
       [
        "Master Strategist",
@@ -1038,15 +1032,11 @@
       ],
       [
        "Martial Exemplar",
-       "While a friendly DARK ANGELS unit is within 6\" of this unit, that unit's melee attacks can:\n■ Re-roll hit rolls of 1.\n■ Re-roll wound rolls of 1."
+       "While a friendly ADEPTUS ASTARTES unit is within 6\" of this unit, that unit's melee attacks can:\n■ Re-roll hit rolls of 1.\n■ Re-roll wound rolls of 1."
       ],
       [
        "No Hiding from the Watchers",
-       "While a friendly DARK ANGELS unit is within 6\" of this unit, that unit has Feel No Pain 5+ against psychic attacks and mortal wounds."
-      ],
-      [
-       "The Watchers",
-       "This unit has Feel No Pain 4+ against psychic attacks and mortal wounds."
+       "While a friendly ADEPTUS ASTARTES unit is within 6\" of this unit, that unit has Feel No Pain 5+ against psychic attacks and mortal wounds."
       ],
       [
        "Supreme Commander",
@@ -1606,7 +1596,7 @@
      "ab": [
       [
        "Icon of Old Caliban",
-       "While a friendly DARK ANGELS unit is within 6\" of this unit, that unit has Stealth."
+       "While a friendly ADEPTUS ASTARTES unit is within 6\" of this unit, that unit has Stealth."
       ]
      ],
      "wa": [],
@@ -1718,12 +1708,285 @@
      ],
      "wa": [],
      "wo": []
+    },
+    "Damned Legionnaires": {
+     "s": {
+      "M": "6\"",
+      "T": "5",
+      "SV": "3+",
+      "W": "2",
+      "LD": "6+",
+      "OC": "1"
+     },
+     "wp": [
+      [
+       "Bolt pistol",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma pistol",
+       "r",
+       [
+        [
+         "standard",
+         "12\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ],
+        [
+         "supercharge",
+         "12\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Close-quarters",
+          "Hazardous",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Boltgun",
+       "r",
+       [
+        [
+         null,
+         "24\"",
+         "2",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Heavy flamer",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "3",
+         "N/A",
+         "5",
+         "-1",
+         "1",
+         [
+          "Blast 2",
+          "Torrent"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Meltagun",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "9",
+         "-3",
+         "D3+2",
+         [
+          "Ignores Cover",
+          "Melta 2"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma gun",
+       "r",
+       [
+        [
+         "standard",
+         "24\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ],
+        [
+         "supercharge",
+         "24\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Hazardous",
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Blazing blade",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "4",
+         "3+",
+         "6",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Chainsword",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "5",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Spectral weapon",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "3",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ]
+     ],
+     "inv": "4+",
+     "cr": [
+      "Deep Strike"
+     ],
+     "fa": [],
+     "ab": [
+      [
+       "Combat Squads",
+       "In the Declare Battle Formations step, you can split this unit into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units)."
+      ],
+      [
+       "Vengeful Spectres",
+       "In your Shooting phase or the Fight phase, when this unit has attacked, select one enemy unit (excluding MONSTER/VEHICLE units) hit by those attacks. That unit makes a battle-shock roll, with -1 to that battle-shock roll."
+      ],
+      [
+       "Aid Unlooked For",
+       "This unit cannot be given an enhancement, unless otherwise stated."
+      ]
+     ],
+     "wa": [
+      [
+       "Legionnaire Banner",
+       "Legionnaire Banner",
+       "At the end of your Movement phase, if this unit is controlling an objective, that objective is secured."
+      ]
+     ],
+     "wo": [
+      "1 Legionnaire model equipped with 1 boltgun can be equipped with 1 Legionnaire Banner.",
+      "The Legionnaire Sergeant can have their chainsword replaced with 1 blazing blade.",
+      "1 Legionnaire model can have their boltgun replaced with 1 heavy flamer.",
+      "1 Legionnaire model can have their boltgun replaced with one of the following: 1 meltagun, 1 plasma gun.",
+      "The Legionnaire Sergeant can have their bolt pistol replaced with 1 plasma pistol."
+     ],
+     "kw": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Redacted"
+     ],
+     "ml": [
+      [
+       "Legionnaire w/ boltgun",
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire Sergeant",
+       [
+        "Bolt pistol",
+        "Chainsword"
+       ]
+      ]
+     ]
     }
    }
   },
   "adeptus-custodes": {
    "source": "Warhammer 40,000 app via https://www.40k.app/factions/adeptus-custodes",
-   "version": "995",
+   "version": "995.1",
    "units": {
     "Aleya": {
      "s": {
@@ -3052,7 +3315,7 @@
      "ab": [
       [
        "Impenetrable Defence",
-       "This unit’s attacks have [SUSTAINED HITS 1: non[‑Monster/Vehicle]](#kw) if any of the following apply:\n■ This unit is within range of an objective.\n■ The target of those attacks is within range of an objective."
+       "This unit’s attacks have [SUSTAINED HITS 1: NON‑MONSTER/VEHICLE] if any of the following apply:\n■ This unit is within range of an objective.\n■ The target of those attacks is within range of an objective."
       ]
      ],
      "wa": [
@@ -3817,7 +4080,7 @@
      "ab": [
       [
        "Stand Vigil",
-       "This unit’s attacks have [LETHAL HITS: non[‑Monster/Vehicle]](#kw) if any of the following apply:\n■ This unit is within range of an objective.\n■ The target of those attacks is within range of an objective."
+       "This unit’s attacks have [LETHAL HITS: NON‑MONSTER/VEHICLE] if any of the following apply:\n■ This unit is within range of an objective.\n■ The target of those attacks is within range of an objective."
       ]
      ],
      "wa": [
@@ -5163,6 +5426,1401 @@
       "Anathema Psykana",
       "Imperium",
       "Infantry"
+     ]
+    }
+   }
+  },
+  "space-marines": {
+   "source": "Warhammer 40,000 app via https://www.40k.app/factions/space-marines",
+   "version": "995.1",
+   "units": {
+    "Damned Legionnaires": {
+     "s": {
+      "M": "6\"",
+      "T": "5",
+      "SV": "3+",
+      "W": "2",
+      "LD": "6+",
+      "OC": "1"
+     },
+     "wp": [
+      [
+       "Bolt pistol",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma pistol",
+       "r",
+       [
+        [
+         "standard",
+         "12\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ],
+        [
+         "supercharge",
+         "12\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Close-quarters",
+          "Hazardous",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Boltgun",
+       "r",
+       [
+        [
+         null,
+         "24\"",
+         "2",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Heavy flamer",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "3",
+         "N/A",
+         "5",
+         "-1",
+         "1",
+         [
+          "Blast 2",
+          "Torrent"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Meltagun",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "9",
+         "-3",
+         "D3+2",
+         [
+          "Ignores Cover",
+          "Melta 2"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma gun",
+       "r",
+       [
+        [
+         "standard",
+         "24\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ],
+        [
+         "supercharge",
+         "24\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Hazardous",
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Blazing blade",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "4",
+         "3+",
+         "6",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Chainsword",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "5",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Spectral weapon",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "3",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ]
+     ],
+     "inv": "4+",
+     "cr": [
+      "Deep Strike"
+     ],
+     "fa": [],
+     "ab": [
+      [
+       "Combat Squads",
+       "In the Declare Battle Formations step, you can split this unit into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units)."
+      ],
+      [
+       "Vengeful Spectres",
+       "In your Shooting phase or the Fight phase, when this unit has attacked, select one enemy unit (excluding MONSTER/VEHICLE units) hit by those attacks. That unit makes a battle-shock roll, with -1 to that battle-shock roll."
+      ],
+      [
+       "Aid Unlooked For",
+       "This unit cannot be given an enhancement, unless otherwise stated."
+      ]
+     ],
+     "wa": [
+      [
+       "Legionnaire Banner",
+       "Legionnaire Banner",
+       "At the end of your Movement phase, if this unit is controlling an objective, that objective is secured."
+      ]
+     ],
+     "wo": [
+      "1 Legionnaire model equipped with 1 boltgun can be equipped with 1 Legionnaire Banner.",
+      "The Legionnaire Sergeant can have their chainsword replaced with 1 blazing blade.",
+      "1 Legionnaire model can have their boltgun replaced with 1 heavy flamer.",
+      "1 Legionnaire model can have their boltgun replaced with one of the following: 1 meltagun, 1 plasma gun.",
+      "The Legionnaire Sergeant can have their bolt pistol replaced with 1 plasma pistol."
+     ],
+     "kw": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Redacted"
+     ],
+     "ml": [
+      [
+       "Legionnaire w/ boltgun",
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire Sergeant",
+       [
+        "Bolt pistol",
+        "Chainsword"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "black-templars": {
+   "source": "Warhammer 40,000 app via https://www.40k.app/factions/black-templars",
+   "version": "995.1",
+   "units": {
+    "Damned Legionnaires": {
+     "s": {
+      "M": "6\"",
+      "T": "5",
+      "SV": "3+",
+      "W": "2",
+      "LD": "6+",
+      "OC": "1"
+     },
+     "wp": [
+      [
+       "Bolt pistol",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma pistol",
+       "r",
+       [
+        [
+         "standard",
+         "12\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ],
+        [
+         "supercharge",
+         "12\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Close-quarters",
+          "Hazardous",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Boltgun",
+       "r",
+       [
+        [
+         null,
+         "24\"",
+         "2",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Heavy flamer",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "3",
+         "N/A",
+         "5",
+         "-1",
+         "1",
+         [
+          "Blast 2",
+          "Torrent"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Meltagun",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "9",
+         "-3",
+         "D3+2",
+         [
+          "Ignores Cover",
+          "Melta 2"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma gun",
+       "r",
+       [
+        [
+         "standard",
+         "24\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ],
+        [
+         "supercharge",
+         "24\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Hazardous",
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Blazing blade",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "4",
+         "3+",
+         "6",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Chainsword",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "5",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Spectral weapon",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "3",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ]
+     ],
+     "inv": "4+",
+     "cr": [
+      "Deep Strike"
+     ],
+     "fa": [],
+     "ab": [
+      [
+       "Combat Squads",
+       "In the Declare Battle Formations step, you can split this unit into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units)."
+      ],
+      [
+       "Vengeful Spectres",
+       "In your Shooting phase or the Fight phase, when this unit has attacked, select one enemy unit (excluding MONSTER/VEHICLE units) hit by those attacks. That unit makes a battle-shock roll, with -1 to that battle-shock roll."
+      ],
+      [
+       "Aid Unlooked For",
+       "This unit cannot be given an enhancement, unless otherwise stated."
+      ]
+     ],
+     "wa": [
+      [
+       "Legionnaire Banner",
+       "Legionnaire Banner",
+       "At the end of your Movement phase, if this unit is controlling an objective, that objective is secured."
+      ]
+     ],
+     "wo": [
+      "1 Legionnaire model equipped with 1 boltgun can be equipped with 1 Legionnaire Banner.",
+      "The Legionnaire Sergeant can have their chainsword replaced with 1 blazing blade.",
+      "1 Legionnaire model can have their boltgun replaced with 1 heavy flamer.",
+      "1 Legionnaire model can have their boltgun replaced with one of the following: 1 meltagun, 1 plasma gun.",
+      "The Legionnaire Sergeant can have their bolt pistol replaced with 1 plasma pistol."
+     ],
+     "kw": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Redacted"
+     ],
+     "ml": [
+      [
+       "Legionnaire w/ boltgun",
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire Sergeant",
+       [
+        "Bolt pistol",
+        "Chainsword"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "blood-angels": {
+   "source": "Warhammer 40,000 app via https://www.40k.app/factions/blood-angels",
+   "version": "995.1",
+   "units": {
+    "Damned Legionnaires": {
+     "s": {
+      "M": "6\"",
+      "T": "5",
+      "SV": "3+",
+      "W": "2",
+      "LD": "6+",
+      "OC": "1"
+     },
+     "wp": [
+      [
+       "Bolt pistol",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma pistol",
+       "r",
+       [
+        [
+         "standard",
+         "12\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ],
+        [
+         "supercharge",
+         "12\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Close-quarters",
+          "Hazardous",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Boltgun",
+       "r",
+       [
+        [
+         null,
+         "24\"",
+         "2",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Heavy flamer",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "3",
+         "N/A",
+         "5",
+         "-1",
+         "1",
+         [
+          "Blast 2",
+          "Torrent"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Meltagun",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "9",
+         "-3",
+         "D3+2",
+         [
+          "Ignores Cover",
+          "Melta 2"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma gun",
+       "r",
+       [
+        [
+         "standard",
+         "24\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ],
+        [
+         "supercharge",
+         "24\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Hazardous",
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Blazing blade",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "4",
+         "3+",
+         "6",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Chainsword",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "5",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Spectral weapon",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "3",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ]
+     ],
+     "inv": "4+",
+     "cr": [
+      "Deep Strike"
+     ],
+     "fa": [],
+     "ab": [
+      [
+       "Combat Squads",
+       "In the Declare Battle Formations step, you can split this unit into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units)."
+      ],
+      [
+       "Vengeful Spectres",
+       "In your Shooting phase or the Fight phase, when this unit has attacked, select one enemy unit (excluding MONSTER/VEHICLE units) hit by those attacks. That unit makes a battle-shock roll, with -1 to that battle-shock roll."
+      ],
+      [
+       "Aid Unlooked For",
+       "This unit cannot be given an enhancement, unless otherwise stated."
+      ]
+     ],
+     "wa": [
+      [
+       "Legionnaire Banner",
+       "Legionnaire Banner",
+       "At the end of your Movement phase, if this unit is controlling an objective, that objective is secured."
+      ]
+     ],
+     "wo": [
+      "1 Legionnaire model equipped with 1 boltgun can be equipped with 1 Legionnaire Banner.",
+      "The Legionnaire Sergeant can have their chainsword replaced with 1 blazing blade.",
+      "1 Legionnaire model can have their boltgun replaced with 1 heavy flamer.",
+      "1 Legionnaire model can have their boltgun replaced with one of the following: 1 meltagun, 1 plasma gun.",
+      "The Legionnaire Sergeant can have their bolt pistol replaced with 1 plasma pistol."
+     ],
+     "kw": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Redacted"
+     ],
+     "ml": [
+      [
+       "Legionnaire w/ boltgun",
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire Sergeant",
+       [
+        "Bolt pistol",
+        "Chainsword"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "deathwatch": {
+   "source": "Warhammer 40,000 app via https://www.40k.app/factions/deathwatch",
+   "version": "995.1",
+   "units": {
+    "Damned Legionnaires": {
+     "s": {
+      "M": "6\"",
+      "T": "5",
+      "SV": "3+",
+      "W": "2",
+      "LD": "6+",
+      "OC": "1"
+     },
+     "wp": [
+      [
+       "Bolt pistol",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma pistol",
+       "r",
+       [
+        [
+         "standard",
+         "12\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ],
+        [
+         "supercharge",
+         "12\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Close-quarters",
+          "Hazardous",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Boltgun",
+       "r",
+       [
+        [
+         null,
+         "24\"",
+         "2",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Heavy flamer",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "3",
+         "N/A",
+         "5",
+         "-1",
+         "1",
+         [
+          "Blast 2",
+          "Torrent"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Meltagun",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "9",
+         "-3",
+         "D3+2",
+         [
+          "Ignores Cover",
+          "Melta 2"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma gun",
+       "r",
+       [
+        [
+         "standard",
+         "24\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ],
+        [
+         "supercharge",
+         "24\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Hazardous",
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Blazing blade",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "4",
+         "3+",
+         "6",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Chainsword",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "5",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Spectral weapon",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "3",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ]
+     ],
+     "inv": "4+",
+     "cr": [
+      "Deep Strike"
+     ],
+     "fa": [],
+     "ab": [
+      [
+       "Combat Squads",
+       "In the Declare Battle Formations step, you can split this unit into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units)."
+      ],
+      [
+       "Vengeful Spectres",
+       "In your Shooting phase or the Fight phase, when this unit has attacked, select one enemy unit (excluding MONSTER/VEHICLE units) hit by those attacks. That unit makes a battle-shock roll, with -1 to that battle-shock roll."
+      ],
+      [
+       "Aid Unlooked For",
+       "This unit cannot be given an enhancement, unless otherwise stated."
+      ]
+     ],
+     "wa": [
+      [
+       "Legionnaire Banner",
+       "Legionnaire Banner",
+       "At the end of your Movement phase, if this unit is controlling an objective, that objective is secured."
+      ]
+     ],
+     "wo": [
+      "1 Legionnaire model equipped with 1 boltgun can be equipped with 1 Legionnaire Banner.",
+      "The Legionnaire Sergeant can have their chainsword replaced with 1 blazing blade.",
+      "1 Legionnaire model can have their boltgun replaced with 1 heavy flamer.",
+      "1 Legionnaire model can have their boltgun replaced with one of the following: 1 meltagun, 1 plasma gun.",
+      "The Legionnaire Sergeant can have their bolt pistol replaced with 1 plasma pistol."
+     ],
+     "kw": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Redacted"
+     ],
+     "ml": [
+      [
+       "Legionnaire w/ boltgun",
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire Sergeant",
+       [
+        "Bolt pistol",
+        "Chainsword"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  "space-wolves": {
+   "source": "Warhammer 40,000 app via https://www.40k.app/factions/space-wolves",
+   "version": "995.1",
+   "units": {
+    "Damned Legionnaires": {
+     "s": {
+      "M": "6\"",
+      "T": "5",
+      "SV": "3+",
+      "W": "2",
+      "LD": "6+",
+      "OC": "1"
+     },
+     "wp": [
+      [
+       "Bolt pistol",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma pistol",
+       "r",
+       [
+        [
+         "standard",
+         "12\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Close-quarters",
+          "Ignores Cover"
+         ]
+        ],
+        [
+         "supercharge",
+         "12\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Close-quarters",
+          "Hazardous",
+          "Ignores Cover"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Boltgun",
+       "r",
+       [
+        [
+         null,
+         "24\"",
+         "2",
+         "3+",
+         "5",
+         "-1",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Heavy flamer",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "3",
+         "N/A",
+         "5",
+         "-1",
+         "1",
+         [
+          "Blast 2",
+          "Torrent"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Meltagun",
+       "r",
+       [
+        [
+         null,
+         "12\"",
+         "1",
+         "3+",
+         "9",
+         "-3",
+         "D3+2",
+         [
+          "Ignores Cover",
+          "Melta 2"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Plasma gun",
+       "r",
+       [
+        [
+         "standard",
+         "24\"",
+         "1",
+         "3+",
+         "7",
+         "-2",
+         "1",
+         [
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ],
+        [
+         "supercharge",
+         "24\"",
+         "1",
+         "3+",
+         "8",
+         "-3",
+         "2",
+         [
+          "Hazardous",
+          "Ignores Cover",
+          "Rapid Fire 1"
+         ]
+        ]
+       ]
+      ],
+      [
+       "Blazing blade",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "4",
+         "3+",
+         "6",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Chainsword",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "5",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ],
+      [
+       "Spectral weapon",
+       "m",
+       [
+        [
+         null,
+         "Melee",
+         "3",
+         "3+",
+         "5",
+         "-3",
+         "1",
+         []
+        ]
+       ]
+      ]
+     ],
+     "inv": "4+",
+     "cr": [
+      "Deep Strike"
+     ],
+     "fa": [],
+     "ab": [
+      [
+       "Combat Squads",
+       "In the Declare Battle Formations step, you can split this unit into two units, each containing as equal a number of models as possible (when splitting a unit in this way, make a note of which models form each of the two new units)."
+      ],
+      [
+       "Vengeful Spectres",
+       "In your Shooting phase or the Fight phase, when this unit has attacked, select one enemy unit (excluding MONSTER/VEHICLE units) hit by those attacks. That unit makes a battle-shock roll, with -1 to that battle-shock roll."
+      ],
+      [
+       "Aid Unlooked For",
+       "This unit cannot be given an enhancement, unless otherwise stated."
+      ]
+     ],
+     "wa": [
+      [
+       "Legionnaire Banner",
+       "Legionnaire Banner",
+       "At the end of your Movement phase, if this unit is controlling an objective, that objective is secured."
+      ]
+     ],
+     "wo": [
+      "1 Legionnaire model equipped with 1 boltgun can be equipped with 1 Legionnaire Banner.",
+      "The Legionnaire Sergeant can have their chainsword replaced with 1 blazing blade.",
+      "1 Legionnaire model can have their boltgun replaced with 1 heavy flamer.",
+      "1 Legionnaire model can have their boltgun replaced with one of the following: 1 meltagun, 1 plasma gun.",
+      "The Legionnaire Sergeant can have their bolt pistol replaced with 1 plasma pistol."
+     ],
+     "kw": [
+      "Explosives",
+      "Imperium",
+      "Infantry",
+      "Redacted"
+     ],
+     "ml": [
+      [
+       "Legionnaire w/ boltgun",
+       [
+        "Bolt pistol",
+        "Boltgun",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ heavy flamer",
+       [
+        "Bolt pistol",
+        "Heavy flamer",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire w/ special weapon",
+       [
+        "Bolt pistol",
+        "Spectral weapon"
+       ]
+      ],
+      [
+       "Legionnaire Sergeant",
+       [
+        "Bolt pistol",
+        "Chainsword"
+       ]
+      ]
      ]
     }
    }

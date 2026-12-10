@@ -1,7 +1,7 @@
 {
  "source": "Warhammer 40,000 app data (via 40k.app)",
- "app_version": "995",
- "released": "2026-10-16",
+ "app_version": "995.1",
+ "released": "2026-12-09",
  "factions": {
   "adepta-sororitas": [
    {
@@ -247,7 +247,7 @@
      },
      {
       "name": "Symphonic Payload (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "EXORCIST unit only. This unit can re-roll rolls to determine the A of a weapon."
      }
     ],
@@ -568,7 +568,7 @@
      },
      {
       "name": "Superior Creation",
-      "pts": 30,
+      "pts": 35,
       "text": "ADEPTUS CUSTODES INFANTRY model only. (Once per battle, per army) At the end of a phase in which this model is destroyed, roll one D6:\nOn a 2+, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining."
      }
     ],
@@ -613,12 +613,6 @@
     ],
     "stratagems": [
      {
-      "name": "Lightning Wrath",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Fight phase, when a friendly ADEPTUS CUSTODES unit is selected to make a pile-in move.\nTARGET: That ADEPTUS CUSTODES unit.\nEFFECT: When making that pile-in move, your unit can move up to D3+3\"."
-     },
-     {
       "name": "Golden Light of the Moiraides",
       "cp": 2,
       "category": null,
@@ -629,6 +623,12 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Movement phase, when a friendly ADEPTUS CUSTODES unit ends an advance move.\nTARGET: That ADEPTUS CUSTODES unit.\nEFFECT: That advance move does not prevent your unit from being eligible to declare a charge."
+     },
+     {
+      "name": "Lightning Wrath",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Fight phase, when a friendly ADEPTUS CUSTODES unit is selected to make a pile-in move.\nTARGET: That ADEPTUS CUSTODES unit.\nEFFECT: When making that pile-in move, your unit can move up to D3+3\"."
      }
     ]
    },
@@ -920,7 +920,7 @@
       "name": "Unleash the Lions",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS CUSTODES TERMINATOR unit that has 2+ models.\nEFFECT: Your unit is split into separate units, each containing one model. These new units each have a starting strength of 1."
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS CUSTODES TERMINATOR unit that has 2+ models.\nEFFECT: One model remains in your unit (that model must be a CHARACTER model if your unit is an attached unit), and the remaining models in your unit are split into separate new units, each containing one model. These units (including your original unit) each have a starting strength of 1. Any 'once per battle' abilities your original unit has already used cannot be used again by the new units. The new units do not have any of the persisting effects of your original unit (e.g. if your unit was selected as an enemy Blade Champion's mark, only your original unit is that unit's mark). Models from your original unit that had lost any wounds do not regain any lost wounds, models with enhancements still have those enhancements, and if one of those models was your WARLORD, that model is still your WARLORD."
      },
      {
       "name": "Fury of the Emperor",
@@ -945,7 +945,7 @@
     "enhancements": [
      {
       "name": "Augury Uplink (one Per Army) (upgrade)",
-      "pts": 30,
+      "pts": 40,
       "text": "ADEPTUS CUSTODES DREADNOUGHT model only. This model has Feel No Pain 5+."
      },
      {
@@ -956,16 +956,16 @@
     ],
     "stratagems": [
      {
-      "name": "Honoured Interred",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase or the Fight phase.\nTARGET: One friendly ADEPTUS CUSTODES DREADNOUGHT unit.\nEFFECT: Your unit has the following ability: Honoured Interred (Aura): Friendly ADEPTUS CUSTODES units within 6\" of this unit can re-roll hit rolls of 1."
-     },
-     {
       "name": "Unceasing Onslaught",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Movement phase, when a friendly ADEPTUS CUSTODES DREADNOUGHT unit ends an advance move.\nTARGET: That ADEPTUS CUSTODES DREADNOUGHT unit.\nEFFECT: Your unit's ranged attacks have [ASSAULT] until the end of the turn.\nThat move does not prevent your unit from being eligible to declare a charge."
+     },
+     {
+      "name": "Honoured Interred",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase or the Fight phase.\nTARGET: One friendly ADEPTUS CUSTODES DREADNOUGHT unit.\nEFFECT: Your unit has the following ability: Honoured Interred (Aura): Friendly ADEPTUS CUSTODES units within 6\" of this unit can re-roll hit rolls of 1."
      },
      {
       "name": "Unstoppable Momentum",
@@ -1187,7 +1187,7 @@
      },
      {
       "name": "Necromechanic",
-      "pts": 20,
+      "pts": 40,
       "text": "TECH-PRIEST model only. Once per battle round, when a saving throw made for a friendly LEGIO CYBERNETICA or ADEPTUS MECHANICUS VEHICLE model within 12\" of the bearer is failed, the bearer can use this Enhancement. If they do, change the Damage characteristic of that attack to 0."
      }
     ],
@@ -1729,7 +1729,7 @@
      "blocks": [
       [
        "Stealth Optimisation",
-       "Friendly SKITARII INFANTRY, SKITARII MOUNTED and IRONSTRIDER BALLISTARII units have Stealth."
+       "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly SKITARII INFANTRY/SKITARII MOUNTED/IRONSTRIDER BALLISTARII units more than 12\" from that enemy unit have Stealth until that unit has shot."
       ]
      ]
     },
@@ -2740,7 +2740,7 @@
      "blocks": [
       [
        "Absolutist Principles",
-       "Friendly BULLGRYN SQUAD/OGRYN SQUAD/RATLINGS units have ABHUMAN.\nFriendly COMMISSAR models can:\nIssue the Take Aim! Order.\nIssue 1 Order to a friendly ABHUMAN unit.\nThis detachment has the ABHUMAN tag and cannot be taken with another ABHUMAN detachment."
+       "Friendly BULLGRYN SQUAD/OGRYN SQUAD/RATLINGS units have ABHUMAN.\nFriendly COMMISSAR models can:\nIssue the Take Aim! Order.\nIssue 1 Order to a friendly ABHUMAN unit.\nThis detachment has the ABHUMAN tag and cannot be taken with another ABHUMAN detachment.\nFriendly COMMISSAR/RATLINGS units have the following ability:\nEnemy Position Identified (Once per phase, per army): In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly ASTRA MILITARUM units' ranged attacks that target that enemy unit have [IGNORES COVER]."
       ]
      ]
     },
@@ -2870,7 +2870,7 @@
      "blocks": [
       [
        "Fire Zone Purge",
-       "If a friendly MILITARUM TEMPESTUS OFFICER model is your WARLORD, friendly TEMPESTUS SCIONS units have:\nBATTLELINE.\n+1 OC.\nWhen a friendly MILITARUM TEMPESTUS unit is selected to shoot, if that unit was set up this turn, that unit's ranged attacks have +1 to hit rolls."
+       "If a friendly MILITARUM TEMPESTUS OFFICER model is your WARLORD, friendly TEMPESTUS SCIONS units have:\nBATTLELINE.\n+1 OC.\nWhen a friendly MILITARUM TEMPESTUS unit is selected to shoot, if that unit was set up this turn, that unit's ranged attacks have +1 to hit rolls.\nFriendly MILITARUM TEMPESTUS COMMAND SQUAD units have the following ability:\nEnemy Position Identified (Once per phase, per army): In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly ASTRA MILITARUM units' ranged attacks that target that enemy unit have [IGNORES COVER]."
       ]
      ]
     },
@@ -2928,7 +2928,7 @@
      {
       "name": "Drill Commander",
       "pts": 20,
-      "text": "OFFICER model only. While the bearer is leading a unit, each time a model in that unit makes a ranged attack, if that unit Remained Stationary this turn, a Critical Hit is scored on a successful unmodified Hit roll of 5+."
+      "text": "OFFICER model only. Add 1 to the number of Orders this OFFICER can issue and this OFFICER can issue Orders to:\nREGIMENT units.\nSQUADRON units.\nTITANIC units."
      },
      {
       "name": "Grand Strategist",
@@ -2988,7 +2988,7 @@
      "blocks": [
       [
        "Designated Targets",
-       "Friendly SCOUT SENTINEL/ASTRA MILITARUM INFANTRY SMOKE units have the following ability:\nSignal Flares: In your Shooting phase, this unit can select one visible enemy unit within 12\". That enemy unit is designated:\nWhile a unit is designated, that unit has +3\" detection range.\nThis detachment has the RECON tag and cannot be taken with another RECON detachment."
+       "Friendly SCOUT SENTINEL/ASTRA MILITARUM INFANTRY SMOKE units have the following abilities:\nSignal Flares: In your Shooting phase, this unit can select one visible enemy unit within 24\". That enemy unit is designated:\nWhile a unit is designated, that unit has +3\" detection range.\nEnemy Position Identified (Once per phase, per army): In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly ASTRA MILITARUM units' ranged attacks that target that enemy unit have [IGNORES COVER]."
       ]
      ]
     },
@@ -3252,7 +3252,7 @@
      "blocks": [
       [
        "Masters of Camouflage",
-       "Friendly ASTRA MILITARUM units (excluding TITANIC units) have Stealth."
+       "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly ASTRA MILITARUM units (excluding TITANIC units) more than 12\" from that enemy unit have Stealth until that unit has shot."
       ]
      ]
     },
@@ -3484,12 +3484,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -3526,7 +3526,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -3539,18 +3539,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -3561,6 +3549,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -3635,12 +3635,6 @@
     ],
     "stratagems": [
      {
-      "name": "Doctrinal Flexibility",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly CRUSADER SQUAD unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
-     },
-     {
       "name": "Angels Defiant",
       "cp": 1,
       "category": null,
@@ -3651,6 +3645,12 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: The Fight phase, when a friendly CRUSADER SQUAD unit is selected to fight.\nTARGET: That CRUSADER SQUAD unit.\nEFFECT: Your unit's melee attacks:\nHave [LETHAL HITS].\nOr: Have [SUSTAINED HITS 1]."
+     },
+     {
+      "name": "Doctrinal Flexibility",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly CRUSADER SQUAD unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
      }
     ]
    },
@@ -3978,6 +3978,12 @@
     ],
     "stratagems": [
      {
+      "name": "Blade of Detestation",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Charge phase, when a friendly SWORD BRETHREN SQUAD unit ends a charge move.\nTARGET: That SWORD BRETHREN SQUAD.\nEFFECT: Select one enemy unit engaged with your unit. Roll one D6 for each model in your unit engaged with that enemy unit:\nFor each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
+     },
+     {
       "name": "Slayers of Abominations",
       "cp": 1,
       "category": null,
@@ -3988,12 +3994,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your opponent's Movement phase, when a unit is selected to make a fall-back move, if that unit is engaged with a friendly SWORD BRETHREN SQUAD unit.\nTARGET: That SWORD BRETHREN SQUAD unit.\nEFFECT: When an enemy unit engaged with your unit is selected to make a fall-back move , that enemy unit must use the desperate escape mode, with -1 to those hazard rolls if that enemy unit is battle-shocked."
-     },
-     {
-      "name": "Blade of Detestation",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Charge phase, when a friendly SWORD BRETHREN SQUAD unit ends a charge move.\nTARGET: That SWORD BRETHREN SQUAD.\nEFFECT: Select one enemy unit engaged with your unit. Roll one D6 for each model in your unit engaged with that enemy unit:\nFor each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds)."
      }
     ]
    },
@@ -4113,6 +4113,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -4123,12 +4129,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -4248,16 +4248,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -4348,16 +4348,10 @@
     ],
     "stratagems": [
      {
-      "name": "Dread Crusaders",
+      "name": "Pious Enmity",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your opponent's Charge phase, when an enemy unit selects charge targets.\nTARGET: One ADEPTUS ASTARTES INFANTRY unit that was selected as a charge target by that enemy unit this phase.\nEFFECT: That enemy unit must make a battle-shock roll, with -1 to that battle-shock roll."
-     },
-     {
-      "name": "For the Emperor's Honour!",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: The Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit's melee attacks have [PRECISION]."
+      "text": "WHEN: Fight phase, when a friendly CHAPLAIN/JUDICIAR unit is selected to fight.\nTARGET: That CHAPLAIN/JUDICIAR unit.\nEFFECT: Your unit's melee attacks can re-roll hit rolls of 1.\nOr: Your unit's melee attacks that target a MONSTER/VEHICLE unit can re-roll hit rolls of 1 and wound rolls of 1."
      },
      {
       "name": "Heresy Begets Retribution",
@@ -4366,22 +4360,28 @@
       "text": "WHEN: Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly ADEPTUS ASTARTES INFANTRY unit.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit can make a surge move of up to D6\"."
      },
      {
-      "name": "Spoor of the Unholy",
+      "name": "For the Emperor's Honour!",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit can ignore modifiers to your unit's:\nBS and WS.\nHit rolls."
+      "text": "WHEN: The Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit's melee attacks have [PRECISION]."
      },
      {
-      "name": "Pious Enmity",
+      "name": "Dread Crusaders",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Fight phase, when a friendly CHAPLAIN/JUDICIAR unit is selected to fight.\nTARGET: That CHAPLAIN/JUDICIAR unit.\nEFFECT: Your unit's melee attacks can re-roll hit rolls of 1.\nOr: Your unit's melee attacks that target a MONSTER/VEHICLE unit can re-roll hit rolls of 1 and wound rolls of 1."
+      "text": "WHEN: Your opponent's Charge phase, when an enemy unit selects charge targets.\nTARGET: One ADEPTUS ASTARTES INFANTRY unit that was selected as a charge target by that enemy unit this phase.\nEFFECT: That enemy unit must make a battle-shock roll, with -1 to that battle-shock roll."
      },
      {
       "name": "Devout Push",
       "cp": 1,
       "category": null,
       "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to make a pile-in/consolidation move.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: When making that pile-in/consolidation move, your unit can move up to D3+3\"."
+     },
+     {
+      "name": "Spoor of the Unholy",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit can ignore modifiers to your unit's:\nBS and WS.\nHit rolls."
      }
     ]
    }
@@ -4395,7 +4395,7 @@
      "blocks": [
       [
        "Legacy of the Angel",
-       "Friendly BLOOD ANGELS CHARACTER units:\nCan re-roll hit rolls of 1.\nCan re-roll wound rolls of 1.\nRestrictions: Your army can include BLOOD ANGELS units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
+       "Friendly ADEPTUS ASTARTES CHARACTER units:\nCan re-roll hit rolls of 1.\nCan re-roll wound rolls of 1.\nRestrictions: Your army can include BLOOD ANGELS units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       ]
      ]
     },
@@ -4423,6 +4423,18 @@
     ],
     "stratagems": [
      {
+      "name": "Focused Fury",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks:\nHave [LETHAL HITS].\nOr: If your unit is a CHARACTER unit, have [LETHAL HITS], [LANCE]."
+     },
+     {
+      "name": "Instant of Grace",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit has CHARACTER until the start of your next Command phase."
+     },
+     {
       "name": "Unto the Burning Skies",
       "cp": 1,
       "category": null,
@@ -4439,18 +4451,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's ranged attacks have [SUSTAINED HITS 1]."
-     },
-     {
-      "name": "Instant of Grace",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit has CHARACTER until the start of your next Command phase."
-     },
-     {
-      "name": "Focused Fury",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks:\nHave [LETHAL HITS].\nOr: If your unit is a CHARACTER unit, have [LETHAL HITS], [LANCE]."
      },
      {
       "name": "Measured Strategist",
@@ -4475,12 +4475,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -4517,7 +4517,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -4530,18 +4530,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -4552,6 +4540,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -4626,16 +4626,16 @@
     ],
     "stratagems": [
      {
-      "name": "Inexorable Valour",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Movement phase, when an enemy unit that was engaged with a friendly SANGUINARY GUARD unit ends a fall-back move, if that SANGUINARY GUARD unit is unengaged.\nTARGET: That SANGUINARY GUARD unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
-     },
-     {
       "name": "Judgement of the Golden Host",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Charge phase, when a friendly SANGUINARY GUARD unit form your army ends a charge move.\nTARGET: That SANGUINARY GUARD unit.\nEFFECT: Select one enemy unit engaged with your unit. Roll one D6 for each model in your unit engaged with that enemy unit:\nFor each 3+, that enemy unit suffers 1 mortal wound."
+     },
+     {
+      "name": "Inexorable Valour",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Movement phase, when an enemy unit that was engaged with a friendly SANGUINARY GUARD unit ends a fall-back move, if that SANGUINARY GUARD unit is unengaged.\nTARGET: That SANGUINARY GUARD unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
      },
      {
       "name": "Blinding Blurs of Vengeance",
@@ -5059,6 +5059,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -5069,12 +5075,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -5194,16 +5194,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -5290,16 +5290,16 @@
       "text": "WHEN: Your Movement or your Charge phase, when a friendly DEATH COMPANY DREADNOUGHT unit is selected to make a normal/advance/charge move.\nTARGET: That DEATH COMPANY DREADNOUGHT unit.\nEFFECT: Your unit has MOBILE."
      },
      {
-      "name": "Death Begets Vengeance",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Any phase, when a friendly DEATH COMPANY unit is destroyed by an enemy unit.\nTARGET: That enemy unit.\nEFFECT: That enemy unit is hated until the end of the battle:\nWhile a unit is hated, friendly DEATH COMPANY units' attacks that target that unit have +1 to wound rolls."
-     },
-     {
       "name": "Rage-Fuelled Response",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged DEATH COMPANY unit has shot.\nTARGET: That DEATH COMPANY unit.\nEFFECT: Your unit can make a surge move of up to D6\"."
+     },
+     {
+      "name": "Death Begets Vengeance",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Any phase, when a friendly DEATH COMPANY unit is destroyed by an enemy unit.\nTARGET: That enemy unit.\nEFFECT: That enemy unit is hated until the end of the battle:\nWhile a unit is hated, friendly DEATH COMPANY units' attacks that target that unit have +1 to wound rolls."
      }
     ]
    }
@@ -5930,12 +5930,6 @@
     ],
     "stratagems": [
      {
-      "name": "From Beyond the Veil",
-      "cp": 2,
-      "category": null,
-      "text": "WHEN: End of the Movement phase, from the start of the battle.\nTARGET: One friendly LEGIONES DAEMONICA MOUNTED unit in strategic reserves.\nEFFECT: Your unit can make an ingress move."
-     },
-     {
       "name": "Inescapable Manifestations",
       "cp": 1,
       "category": null,
@@ -5946,6 +5940,12 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Movement phase, when a friendly LEGIONES DAEMONICA MOUNTED unit is selected to move.\nTARGET: That LEGIONES DAEMONICA MOUNTED unit.\nEFFECT: Your unit has MOBILE."
+     },
+     {
+      "name": "From Beyond the Veil",
+      "cp": 2,
+      "category": null,
+      "text": "WHEN: End of the Movement phase, from the start of the battle.\nTARGET: One friendly LEGIONES DAEMONICA MOUNTED unit in strategic reserves.\nEFFECT: Your unit can make an ingress move."
      }
     ]
    },
@@ -6367,7 +6367,7 @@
       ],
       [
        "First Prince of Chaos",
-       "Units from your army have the relevant abilities presented below.\nMurderer's Cowl\nThe most murderous seek not to hide in the Dark Master's pall. The shadows extend before them, offering a rapid route to slaughter.\nSHADOW LEGION KHORNE units only. This unit is eligible to shoot and declare a charge in a turn in which it Advanced.\nPenumbral Puppetry\nMutative agents of change, touched by the Dark Master's umbral aura, summon llusory magicks to confound and confuse their desperate foes.\nSHADOW LEGION TZEENTCH units only. This unit has Stealth. Each time a melee attack targets this unit, subtract 1 from the Hit roll.\nGloam Rot\nBorne upon the gloaming wisp of Be'lakor's shadow, this debilitating curse atrophies muscle and withers flesh, greatly weakening its victims.\nSHADOW LEGION NURGLE units only. Each time an attack targets this unit, if the Strength characteristic of that attack is greater than this unit's Toughness characteristic, subtract 1 from the Wound roll.\nShadow's Caress\nThe Dark Master's shadow falls across his thralls, masking their approach.\nSHADOW LEGION SLAANESH units only. Enemy units cannot target this unit with snap shooting attacks.\nDisciples of Be'lakor\nBe'lakor's immortal ego draws into his orbit those as yet unclaimed by any one Chaos God. Their hate-filled pacts are made to the entire fell pantheon, and the dangerous boons they receive see them plunged along paths of perpetual night straight into the enemy's midst.\nSHADOW LEGION UNDIVIDED units only.\nThis unit has the Dark Pacts army rule, and can use it as described in Codex: Chaos Space Marines, even though your Army Faction is not HERETIC ASTARTES. If this unit is BE'LAKOR, it automatically passes the Leadership test required for Dark Pacts.\nSHADOW LEGION HERETIC ASTARTES models in this unit have the Deep Strike ability."
+       "Units from your army have the relevant abilities presented below.\nMurderer's Cowl\nThe most murderous seek not to hide in the Dark Master's pall. The shadows extend before them, offering a rapid route to slaughter.\nSHADOW LEGION KHORNE units only. This unit is eligible to shoot and declare a charge in a turn in which it Advanced.\nPenumbral Puppetry\nMutative agents of change, touched by the Dark Master's umbral aura, summon llusory magicks to confound and confuse their desperate foes.\nSHADOW LEGION TZEENTCH units only.\nIn your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly SHADOW LEGION TZEENTCH units more than 12\" from that enemy unit have Stealth until that unit has shot.\nMelee attacks that target this unit have -1 to hit rolls.\nGloam Rot\nBorne upon the gloaming wisp of Be'lakor's shadow, this debilitating curse atrophies muscle and withers flesh, greatly weakening its victims.\nSHADOW LEGION NURGLE units only. Each time an attack targets this unit, if the Strength characteristic of that attack is greater than this unit's Toughness characteristic, subtract 1 from the Wound roll.\nShadow's Caress\nThe Dark Master's shadow falls across his thralls, masking their approach.\nSHADOW LEGION SLAANESH units only. Enemy units cannot target this unit with snap shooting attacks.\nDisciples of Be'lakor\nBe'lakor's immortal ego draws into his orbit those as yet unclaimed by any one Chaos God. Their hate-filled pacts are made to the entire fell pantheon, and the dangerous boons they receive see them plunged along paths of perpetual night straight into the enemy's midst.\nSHADOW LEGION UNDIVIDED units only.\nThis unit has the Dark Pacts army rule, and can use it as described in Codex: Chaos Space Marines, even though your Army Faction is not HERETIC ASTARTES. If this unit is BE'LAKOR, it automatically passes the Leadership test required for Dark Pacts.\nSHADOW LEGION HERETIC ASTARTES models in this unit have the Deep Strike ability."
       ]
      ]
     },
@@ -6487,7 +6487,7 @@
      "blocks": [
       [
        "Annihilate the Unworthy",
-       "Friendly KNIGHT TYRANT units' attacks that target a battle-shocked unit have +1 to the hit roll."
+       "Friendly KNIGHT TYRANT units' attacks that target a unit below starting strength have +1 to hit rolls."
       ]
      ]
     },
@@ -6532,7 +6532,7 @@
      "blocks": [
       [
        "Masters of the Pack",
-       "If a TITANIC CHAOS KNIGHTS unit from your army has an Aura ability that affects friendly WAR DOG units, while two or more friendly WAR DOG models are within range of that TITANIC CHAOS KNIGHTS unit's Aura ability, that TITANIC CHAOS KNIGHTS unit is affected by that Aura ability as well.\nExample: Two friendly War Dog models are within 9\" of a Knight Desecrator when it is selected to shoot. As a result, the Knight Desecrator's Taskmaster ability also affects itself, even though it does not have the War Dog keyword, so each time that Knight Desecrator makes a ranged attack, Hit rolls of 1 are re-rolled."
+       "f a TITANIC CHAOS KNIGHTS unit from your army has an Aura ability that affects friendly WAR DOG units, while one or more friendly WAR DOG models are within range of that TITANIC CHAOS KNIGHTS unit's Aura ability, that TITANIC CHAOS KNIGHTS unit is affected by that Aura ability as well.\nExample: One or more friendly WAR DOG models are within 9\" of a KNIGHT DESECRATOR when it is selected to shoot. As a result, the KNIGHT DESECRATOR Taskmaster ability also affects itself, even though it does not have the WAR DOG keyword, so each time that KNIGHT DESECRATOR makes a ranged attack, Hit rolls of 1 are re-rolled."
       ]
      ]
     },
@@ -6540,7 +6540,7 @@
      {
       "name": "Aspect of the Beast",
       "pts": 30,
-      "text": "CHAOS KNIGHTS model only. At the start of your Command phase, select one Dread ability to be active for the bearer until the start of your next Command phase, in addition to the Dread abilities active for your army."
+      "text": "CHAOS KNIGHTS model only. The bearer has the following ability:\nAspect of the Beast (Aura): While a friendly WAR DOG unit is within 9\" of this unit, that unit's attacks can re-roll wound rolls of 1."
      },
      {
       "name": "Hunter's Helm",
@@ -6569,7 +6569,7 @@
       "name": "Merciless Fusillade",
       "cp": 1,
       "category": "Battle Tactic",
-      "text": "WHEN: Start of your Shooting phase or the start of the Fight phase.\nTARGET: One TITANIC CHAOS KNIGHTS unit from your army, and up to two friendly WAR DOG units, that have not been selected to shoot or fight this phase.\nEFFECT: Select one enemy unit that is an eligible target for each of those CHAOS KNIGHTS units. Until the end of the phase, each time one of those CHAOS KNIGHTS units is selected to shoot or fight, if that enemy unit is an eligible target, you can only select that enemy unit as the target for all of those attacks and those attacks have the [SUSTAINED HITS 1] ability."
+      "text": "WHEN: Start of your Shooting phase or the start of the Fight phase.\nTARGET: One TITANIC CHAOS KNIGHTS unit from your army, and up to two friendly WAR DOG units, that have not been selected to shoot or fight this phase.\nEFFECT: Select one enemy unit that is an eligible target for each of those CHAOS KNIGHTS units. Until the end of the phase, each time one of those CHAOS KNIGHTS units is selected to shoot or fight, attacks that target that enemy unit have [SUSTAINED HITS 1]."
      },
      {
       "name": "Beasthide Manifestation",
@@ -6581,7 +6581,7 @@
       "name": "Flush the Quarry",
       "cp": 1,
       "category": "Battle Tactic",
-      "text": "WHEN: Start of your Movement phase.\nTARGET: One TITANIC CHAOS KNIGHTS unit from your army and up to three friendly WAR DOG units within 6\" of that TITANIC CHAOS KNIGHTS unit.\nEFFECT: Until the end of the phase, each time one of those WAR DOG units makes a Normal, Advance or Fall Back move, its models can move through models and terrain features. When doing so, they can move within Engagement Range of such models but cannot end that move within Engagement Range of them, and any Desperate Escape test is automatically passed."
+      "text": "WHEN: Start of your Movement phase.\nTARGET: One TITANIC CHAOS KNIGHTS unit from your army and up to three friendly WAR DOG units within 9\" of that TITANIC CHAOS KNIGHTS unit.\nEFFECT: Your WAR DOG units have MOBILE."
      },
      {
       "name": "Contemptuous Volleys",
@@ -6605,11 +6605,11 @@
      "blocks": [
       [
        "Keywords",
-       "While using the Houndpack Lance Detachment, the following rules apply:\nYour army must include three or more WAR DOG units.\nWAR DOG units from your army have the BATTLELINE keyword.\nWhen mustering your army, select three WAR DOG units from your army. Until the end of the battle, those units have the CHARACTER keyword.*\n*Designer's Note: This means that the selected units can be given Enhancements and one of them can be selected as your WARLORD."
+       "While using the Houndpack Lance Detachment, the following rules apply:\nYour army must include three or more WAR DOG units.\nWAR DOG units from your army have the BATTLELINE keyword.\nWhen mustering your army, select three WAR DOG units from your army. Until the end of the battle, those units have the CHARACTER keyword and the Strategic Commander army rule.*\nDesigner's Note: This means that the selected units can be given Enhancements and one of them can be selected as your WARLORD."
       ],
       [
        "Marked Prey",
-       "At the start of your Command phase, select one unit from your opponent's army. Until the start of your next Command phase, each time a WAR DOG model from your army makes an attack that targets that enemy unit, if that unit is visible to the attacking model, that attack has the [SUSTAINED HITS 1] ability."
+       "In your Command phase, select up to one enemy unit. That enemy unit is marked prey until the end of the turn:\nWhen a friendly WAR DOGS unit is selected to attack, that unit's attacks that target a marked prey unit have:\n[LETHAL HITS].\nOr: [SUSTAINED HITS 1]."
       ]
      ]
     },
@@ -6682,7 +6682,7 @@
      "blocks": [
       [
        "Scenting Fear",
-       "(Once per battle round, per army) In your Shooting phase, you can select one visible enemy unit within 12\" of a friendly WAR DOG unit. That enemy unit has +6\" detection range.\nThis detachment has the WAR DOGS tag and cannot be taken with another WAR DOGS detachment."
+       "Friendly WAR DOG units have the following ability:\nScenting Fear: In your Shooting phase, you can select one visible enemy unit within 24\" of this unit. That unit is scented:\nWhile a unit is scented, that unit has +3\" detection range."
       ]
      ]
     },
@@ -6784,7 +6784,7 @@
      },
      {
       "name": "Blasphemous Engine",
-      "pts": 35,
+      "pts": 25,
       "text": "CHAOS KNIGHTS model only. Add 2 to the bearer's Wounds characteristic. Each time the bearer's unit makes a Malefic Surge, you can re-roll the Leadership test taken to see if it suffers any mortal wounds."
      },
      {
@@ -6852,12 +6852,12 @@
     "enhancements": [
      {
       "name": "Blade of Celerity",
-      "pts": 35,
+      "pts": 25,
       "text": "CHAOS KNIGHTS model only. The bearer's ranged weapons have the [ASSAULT] ability. In addition, once per battle, in the Fight phase, the bearer can use this Enhancement. If it does, until the end of the phase, models in the bearer's unit have the Fights First ability."
      },
      {
       "name": "Blessing of the Dark Master",
-      "pts": 20,
+      "pts": 30,
       "text": "CHAOS KNIGHTS model only. The bearer has the Stealth ability. In addition, once per battle, after you make a saving throw for the bearer, you can change the Damage characteristic of that attack to 0."
      },
      {
@@ -6886,7 +6886,7 @@
       "name": "Claimed for the Dark Gods",
       "cp": 1,
       "category": "Epic Deed",
-      "text": "WHEN: Start of your Command phase.\nTARGET: One CHAOS KNIGHTS CHARACTER unit from your army that is within range of one or more objective markers you control.\nEFFECT: Select one of those objective markers. That objective marker remains under your control, with a Level of Control of 5 (unless it would otherwise be higher), until your opponent's Level of Control over that objective marker is greater than yours at the end of a phase."
+      "text": "WHEN: End of your Movement phase.\nTARGET: One CHAOS KNIGHTS CHARACTER unit from your army that is within range of one or more objective markers you control.\nEFFECT: Select one of those objective markers. That objective marker remains under your control, with a Level of Control of 5 (unless it would otherwise be higher), until your opponent's Level of Control over that objective marker is greater than yours at the end of a phase."
      },
      {
       "name": "Spiteful Demise",
@@ -6928,15 +6928,15 @@
      "blocks": [
       [
        "Paragons of Terror",
-       "At the start of the first battle round, after selecting one or more Dread abilities to be active for your army, you can select one additional Dread ability to be active for your army (this additional Dread ability cannot be randomly selected)."
+       "Instead of selecting Dread abilities as part of the Harbingers of Dread army rule, at the start of the first battle round, all Dread abilities are active for your army."
       ]
      ]
     },
     "enhancements": [
      {
       "name": "Malevolent Heraldry",
-      "pts": 30,
-      "text": "CHAOS KNIGHTS model only. Each time you roll dice to randomly select which Dread abilities are active for your army, if the bearer is on the battlefield, you can re-roll one or both results rolled."
+      "pts": 20,
+      "text": "CHAOS KNIGHTS model only. While an enemy unit is within 9\" of this unit, that enemy unit has -1 Ld."
      },
      {
       "name": "Nightmare's Master",
@@ -7119,7 +7119,7 @@
    },
    {
     "name": "Creations of Bile",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/chaos-space-marines/detachments/creations-of-bile",
     "rule": {
      "blocks": [
@@ -7294,7 +7294,7 @@
      {
       "name": "Soul Link",
       "pts": 5,
-      "text": "HERETIC ASTARTES INFANTRY model only. At the start of your Command phase, you can select one other HERETIC ASTARTES INFANTRY CHARACTER model from your army (excluding EPIC HEROES). Until the start of your next Command phase, the bearer gains the PSYKER keyword, and replace the bearer's datasheet abilities with the datasheet abilities of the CHARACTER you selected."
+      "text": "HERETIC ASTARTES INFANTRY model only. (Once per battle, per army) At the start of the first battle round, you can use this ability. If you do, select one other friendly HERETIC ASTARTES CHARACTER model: that model is soul-linked until the end of the battle. When this model is destroyed, if a friendly soul-linked model is on the battlefield, at the end of the phase, set this model back up on the battlefield as close as possible to where it was destroyed, unengaged, with 3 wounds remaining, and that friendly model is no longer soul-linked."
      }
     ],
     "stratagems": [
@@ -7332,7 +7332,7 @@
       "name": "Scrambled Coordinates",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Start of the Reinforcements step of your opponent's Movement phase.\nTARGET: One HERETIC ASTARTES unit from your army.\nEFFECT: Until the end of the phase, enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" horizontally of your unit."
+      "text": "WHEN: Start of your opponent's Movement phase.\nTARGET: One HERETIC ASTARTES unit from your army.\nEFFECT: Until the end of the phase, enemy units that are set up on the battlefield from Reserves cannot be set up within 12\" horizontally of your unit."
      }
     ]
    },
@@ -7523,13 +7523,13 @@
       "name": "Siegecraft",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Start of your opponent's Charge phase.\nTARGET: One HERETIC ASTARTES unit from your army.\nEFFECT: Until the end of the phase, each time an enemy unit selects your unit as a target of a charge, subtract 2 from the Charge roll (this is not cumulative with any other negative modifiers to that Charge roll)."
+      "text": "WHEN: Start of your opponent's Charge phase.\nTARGET: One HERETIC ASTARTES unit from your army.\nEFFECT: Until the end of the phase, each time an enemy unit selects your unit as a target of a charge, subtract 1 from the Charge roll (this is not cumulative with any other negative modifiers to that Charge roll)."
      }
     ]
    },
    {
     "name": "Huron's Marauders",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/chaos-space-marines/detachments/hurons-marauders",
     "rule": {
      "blocks": [
@@ -7813,7 +7813,7 @@
    },
    {
     "name": "Renegade Raiders",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/chaos-space-marines/detachments/renegade-raiders",
     "rule": {
      "blocks": [
@@ -8201,12 +8201,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -8257,6 +8257,12 @@
     ],
     "stratagems": [
      {
+      "name": "Wings of Shadow",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly RAVENWING FLY/MOUNTED unit.\nTARGET: That RAVENWING FLY/MOUNTED unit.\nEFFECT: Your unit has Stealth."
+     },
+     {
       "name": "Skyborne Surveillance",
       "cp": 1,
       "category": null,
@@ -8267,12 +8273,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged RAVENWING FLY unit has shot.\nTARGET: That RAVENWING FLY unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
-     },
-     {
-      "name": "Wings of Shadow",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly RAVENWING FLY/MOUNTED unit.\nTARGET: That RAVENWING FLY/MOUNTED unit.\nEFFECT: Your unit has Stealth."
      }
     ]
    },
@@ -8288,7 +8288,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -8301,18 +8301,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -8323,6 +8311,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -8605,16 +8605,16 @@
     ],
     "stratagems": [
      {
-      "name": "Relic Teleportarium",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly DEATHWING unit with the Deep Strike ability is selected to make an ingress move.\nTARGET: That DEATHWING unit.\nEFFECT: Your unit can be set up more than 6\" horizontally from all enemy units (instead of more than 8\").\nYour unit is not eligible to declare a charge until the end of this turn."
-     },
-     {
       "name": "Duty unto Death",
       "cp": 1,
       "category": null,
       "text": "WHEN: Fight phase, when an enemy unit targets a friendly DEATHWING unit.\nTARGET: That DEATHWING unit.\nEFFECT: When a model in your unit is destroyed, if your unit has not been selected to fight this phase, roll one D6, with +1 to that roll if your unit is engaged with an enemy unit within range of your vowed objective:\nOn a 4+, do not remove that model from the battlefield. When your unit has fought, or at the end of the phase (whichever comes first), that model is removed from the battlefield."
+     },
+     {
+      "name": "Relic Teleportarium",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly DEATHWING unit with the Deep Strike ability is selected to make an ingress move.\nTARGET: That DEATHWING unit.\nEFFECT: Your unit can be set up more than 6\" horizontally from all enemy units (instead of more than 8\").\nYour unit is not eligible to declare a charge until the end of this turn."
      },
      {
       "name": "Wrath of the Lion",
@@ -8830,6 +8830,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -8840,12 +8846,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -8965,16 +8965,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -9065,30 +9065,6 @@
     ],
     "stratagems": [
      {
-      "name": "In Sacrifice, Victory",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Any phase, when a friendly DEATHWING/RAVENWING unit within range of an objective is destroyed.\nTARGET: That DEATHWING/RAVENWING unit. You can target that unit with this stratagem even though it is destroyed.\nEFFECT: Select one objective:\nThat no enemy units (excluding AIRCRAFT units) are within range of.\nThat your unit was controlling at the end of the previous phase.\nThat objective is secured."
-     },
-     {
-      "name": "Lion's Will",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
-     },
-     {
-      "name": "Inescapable Justice",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: The Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks have [PRECISION]."
-     },
-     {
-      "name": "Tactical Mastery",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly DEATHWING/RAVENWING unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
-     },
-     {
       "name": "Knights of Iron",
       "cp": 1,
       "category": null,
@@ -9099,6 +9075,30 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to shoot.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit's ranged attacks have +2 S."
+     },
+     {
+      "name": "Inescapable Justice",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: The Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks have [PRECISION]."
+     },
+     {
+      "name": "Lion's Will",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Tactical Mastery",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly DEATHWING/RAVENWING unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
+     },
+     {
+      "name": "In Sacrifice, Victory",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Any phase, when a friendly DEATHWING/RAVENWING unit within range of an objective is destroyed.\nTARGET: That DEATHWING/RAVENWING unit. You can target that unit with this stratagem even though it is destroyed.\nEFFECT: Select one objective:\nThat no enemy units (excluding AIRCRAFT units) are within range of.\nThat your unit was controlling at the end of the previous phase.\nThat objective is secured."
      }
     ]
    }
@@ -9119,7 +9119,7 @@
     "enhancements": [
      {
       "name": "Cornucophagus",
-      "pts": 35,
+      "pts": 20,
       "text": "LORD OF POXES only. In the Declare Battle Formations step select one Plague. Until the end of the battle, while an enemy unit is within Contagion Range of the bearer, that enemy unit has the effect of that Plague in addition to any other."
      },
      {
@@ -9428,22 +9428,16 @@
     "enhancements": [
      {
       "name": "Host of the Hybridised Pox",
-      "pts": 40,
+      "pts": 25,
       "text": "DEATH GUARD INFANTRY model only. (Once per battle, per army) In your Command phase, you can use this ability. If you do, select one of the Plagues listed in Nurgle's Gift (see Codex: Death Guard). Enemy units within Contagion Range of this unit also have the effect of that Plague in addition to your army's chosen Plague until the end of the battle."
      },
      {
       "name": "Rejuvenating Swarm",
-      "pts": 20,
+      "pts": 30,
       "text": "DEATH GUARD INFANTRY model only (excluding TERMINATOR models). Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls."
      }
     ],
     "stratagems": [
-     {
-      "name": "Aggravus Spasms",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Start of your Shooting Phase.\nTARGET: One friendly DEATH GUARD CHARACTER unit.\nEFFECT: Select one visible enemy unit within Contagion Range of your unit. That enemy unit has +6\" detection range."
-     },
      {
       "name": "Territorial Infection",
       "cp": 1,
@@ -9455,6 +9449,12 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase, when a friendly DEATH GUARD CHARACTER unit starts an action.\nTARGET: That DEATH GUARD CHARACTER unit.\nEFFECT: That action does not prevent your unit from being eligible to shoot."
+     },
+     {
+      "name": "Aggravus Spasms",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Start of your Shooting Phase.\nTARGET: One friendly DEATH GUARD CHARACTER unit.\nEFFECT: Select one visible enemy unit within Contagion Range of your unit. That enemy unit has +6\" detection range."
      }
     ]
    },
@@ -9531,7 +9531,7 @@
       "name": "Shambling Wall",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Your opponent's Shooting phase.just after an enemy unit has selected its targets.\nTARGET: One DEATH GUARD unit from your army that was selected as the target of one or more of the attacking unit's attacks, and one friendly POXWALKERS unit within 3\" of your unit and visible to both your unit and the attacking unit.\nEFFECT: Until the end of the phase, each time you would allocate an attack to a model in your DEATH GUARD unit, if your POXWALKERS unit is visible to the attacking model and is an eligible target for that attack, no saving throw is made for that attack; instead a number of POXWALKERS from your POXWALKERS unit equal to the Damage characteristic of that attack are destroyed."
+      "text": "WHEN: Your opponent's Shooting phase.just after an enemy unit has selected its targets.\nTARGET: One DEATH GUARD unit from your army that was selected as the target of one or more of the attacking unit's attacks, and one friendly POXWALKERS unit within 3\" of your unit and visible to both your unit and the attacking unit.\nEFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that DEATH GUARD unit and if your POXWALKERS unit is visible to the attacking unit, your opponent does the following:\nSelect one wound.\nEnd the attack sequence for that wound.\nA number of models in your POXWALKERS unit equal to that attack's D are destroyed.\nYour opponent repeats these steps until there are no wounds to resolve, or until your POXWALKERS unit is destroyed (whichever happens first). When your POXWALKERS unit is destroyed, the attack sequence continues for any remaining attacks."
      }
     ]
    },
@@ -9625,12 +9625,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -9691,22 +9691,10 @@
     ],
     "stratagems": [
      {
-      "name": "Kraken Rounds",
+      "name": "Armour of Contempt",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks:\nHave +6\" R.\nHave +1 S."
-     },
-     {
-      "name": "Hellfire Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
-     },
-     {
-      "name": "Dragonfire Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks:\nCan re-roll wound rolls of 1.\nHave [IGNORES COVER]."
+      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
      },
      {
       "name": "Adaptive Tactics",
@@ -9715,16 +9703,28 @@
       "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
      },
      {
+      "name": "Hellfire Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks:\nHave +6\" R.\nHave +1 S."
+     },
+     {
+      "name": "Dragonfire Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks:\nCan re-roll wound rolls of 1.\nHave [IGNORES COVER]."
+     },
+     {
       "name": "Site-To-Site Teleportation",
       "cp": 1,
       "category": null,
       "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Place your unit in strategic reserves.\nIf your unit has KILL TEAM, your unit has DEEP STRIKE until the end of your next Movement phase."
-     },
-     {
-      "name": "Armour of Contempt",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
      }
     ]
    },
@@ -9740,7 +9740,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -9753,18 +9753,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -9775,6 +9763,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -10237,6 +10237,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -10247,12 +10253,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -10372,16 +10372,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -10519,7 +10519,7 @@
      "blocks": [
       [
        "Exacting Cruelty",
-       "Friendly WYCH CULT units' melee attacks have [LETHAL HITS: non-Monster/Vehicle].\nThis detachment has the WYCH CULT tag and cannot be taken with another WYCH CULT detachment."
+       "Friendly WYCH CULT units' melee attacks have [LETHAL HITS: non-Monster/Vehicle].\nIf a friendly WYCH CULT unit made a charge move this turn, that unit's melee attacks have +1 S."
       ]
      ]
     },
@@ -10530,9 +10530,9 @@
       "text": "SUCCUBUS model only. This unit has +1 T."
      },
      {
-      "name": "Periapt of Torments",
+      "name": "Prelude Performer",
       "pts": 20,
-      "text": "SUCCUBUS model only. Enemy units cannot target this unit with snap shooting attacks."
+      "text": "SUCCUBUS model only. This unit has Scouts 8\"."
      }
     ],
     "stratagems": [
@@ -10543,10 +10543,10 @@
       "text": "WHEN: Fight phase, when a friendly WYCH CULT unit is selected to fight.\nTARGET: That WYCH CULT unit.\nEFFECT: Your unit's melee attacks have [LETHAL HITS]."
      },
      {
-      "name": "Acrobatic Display",
+      "name": "Archdisruptor Darts",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly WYCH CULT unit.\nTARGET: That WYCH CULT unit.\nEFFECT: Your unit has 5+ InSv."
+      "text": "WHEN: Your Charge phase, when a friendly WYCH CULT unit ends a charge move.\nTARGET: That WYCH CULT unit.\nEFFECT: Select one enemy MONSTER/VEHICLE unit engaged with your unit and roll six D6:\nFor each 4+, that enemy unit suffers 1 mortal wound."
      },
      {
       "name": "Sculpting the Stage",
@@ -10564,7 +10564,7 @@
      "blocks": [
       [
        "Contracted Harvest",
-       "Friendly BLADES FOR HIRE/KABAL units' ranged attacks have [SUSTAINED HITS 1: non-Monster/Vehicle].\nThis detachment has the KABAL tag and cannot be taken with another KABAL detachment."
+       "Friendly BLADES FOR HIRE/KABAL units' ranged attacks have [SUSTAINED HITS 1: non-Monster/Vehicle].\nIf a friendly BLADES FOR HIRE/KABAL unit made a charge move this turn, that unit's melee attacks have +1 S."
       ]
      ]
     },
@@ -10652,7 +10652,7 @@
       "name": "Double-Cross",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Fight phase, just after an enemy unit has selected its targets.\nTARGET: One KABAL or BLADES FOR HIRE unit from your army that was selected as the target of one or more of the attacking unit's attacks, and one friendly DRUKHARI unit (excluding VEHICLES).\nEFFECT: Until the end of the phase, each time you would allocate an attack to a model in your KABAL or BLADES FOR HIRE unit, if your DRUKHARI unit is within Engagement Range of the attacking model, no saving throw is made for that attack; instead, your DRUKHARI unit suffers a number of mortal wounds equal to the Damage characteristic of that attack."
+      "text": "WHEN: Fight phase, just after an enemy unit has selected its targets.\nTARGET: One KABAL or BLADES FOR HIRE unit from your army that was selected as the target of one or more of the attacking unit's attacks, and one friendly DRUKHARI unit (excluding VEHICLES).\nEFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that KABAL or BLADES FOR HIRE unit and if your DRUKHARI unit is engaged with the attacking unit, your opponent does the following:\nSelect one wound.\nEnd the attack sequence for that wound.\nYour DRUKHARI unit suffers a number of mortal wounds equal to that attack's D.\nYour opponent repeats these steps until there are no wounds to resolve, or until your DRUKHARI unit is destroyed (whichever happens first). When your DRUKHARI unit is destroyed, the attack sequence continues for any remaining attacks."
      },
      {
       "name": "Taken Alive",
@@ -10717,7 +10717,7 @@
      {
       "name": "Labyrinthine Cunning",
       "pts": 25,
-      "text": "ARCHON model only. At the start of your Command phase, if the bearer is on the battlefield, you can do one of the following:\nSpend 1 Pain token and gain 1CP.\nRoll one D6: on a 4+, you gain 1CP."
+      "text": "ARCHON model only. This unit's ranged attacks have [ASSAULT]. When this unit is selected to make an advance/fall-back move, that advance/fall-back move does not prevent this unit from being:\nEligible to shoot.\nEligible to declare a charge.\nEligible to start an action."
      }
     ],
     "stratagems": [
@@ -10761,7 +10761,7 @@
    },
    {
     "name": "Reaper's Wager",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/drukhari/detachments/reapers-wager",
     "rule": {
      "blocks": [
@@ -11014,7 +11014,7 @@
      "blocks": [
       [
        "Darkest Artifice",
-       "Attacks that target friendly CRONOS/TALOS units with a S greater than that unit's T have -1 to wound rolls.\nThis detachment has the COVENS tag and cannot be taken with another COVENS detachment."
+       "Friendly CRONOS/TALOS units have +2 T.\nIf a friendly HAEMONCULUS COVENS unit made a charge move this turn, that unit's melee attacks have +1 S."
       ]
      ]
     },
@@ -11035,13 +11035,13 @@
       "name": "Urgent Metamorphosis",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly HAEMONCULUS COVENS unit is selected to make a fall-back move.\nTARGET: That HAEMONCULUS COVENS unit.\nEFFECT: That move does not prevent your unit from being eligible to declare a charge."
+      "text": "WHEN: Your Movement phase, when a friendly HAEMONCULUS COVENS unit is selected to make a fall-back move.\nTARGET: That HAEMONCULUS COVENS unit.\nEFFECT: That move does not prevent your unit from being eligible to shoot and eligible to declare a charge."
      },
      {
-      "name": "Salting the Wound",
+      "name": "Sacrificial Sloughskin",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Fight phase, when a friendly CRONOS/TALOS unit is selected to fight.\nTARGET: That CRONOS/TALOS unit.\nEFFECT: Your unit's attacks that target a battle-shocked unit have [DEVASTATING WOUNDS]."
+      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly HAEMONCULUS COVENS unit.\nTARGET: That HAEMONCULUS COVENS unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
      },
      {
       "name": "Dividends of Agony",
@@ -11274,16 +11274,16 @@
     ],
     "stratagems": [
      {
-      "name": "Agonised Cacophony",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Start of your Shooting phase.\nTARGET: One friendly EMPEROR'S CHILDREN BATTLELINE unit.\nEFFECT: Select one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range."
-     },
-     {
       "name": "Absolute Sensory Overload",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase, when a friendly EMPEROR'S CHILDREN BATTLELINE unit is selected to shoot.\nTARGET: That EMPEROR'S CHILDREN BATTLELINE unit.\nEFFECT: Those ranged attacks do not prevent your unit from being hidden."
+     },
+     {
+      "name": "Agonised Cacophony",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Start of your Shooting phase.\nTARGET: One friendly EMPEROR'S CHILDREN BATTLELINE unit.\nEFFECT: Select one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range."
      },
      {
       "name": "Possessive Mania",
@@ -11648,7 +11648,7 @@
      "blocks": [
       [
        "Hypermorphic Fury",
-       "Add 1 to Charge rolls made for ABERRANTS, BIOPHAGUS and PURESTRAIN GENESTEALERS units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, add 1 to the Attacks characteristic of melee weapons equipped by models in that unit."
+       "Add 1 to Charge rolls made for ABERRANTS, BIOPHAGUS and PURESTRAIN GENESTEALERS units from your army. In addition, each time such a unit is selected to fight, if it made a Charge move this turn, until the end of the phase, that unit's melee attacks have [SUSTAINED HITS 1]."
       ]
      ]
     },
@@ -11955,9 +11955,9 @@
      },
      {
       "name": "Primed and Readied",
-      "cp": 2,
+      "cp": 1,
       "category": "Battle Tactic",
-      "text": "WHEN: Your Shooting phase or the Fight phase.\nTARGET: One GENESTEALER CULTS units from your army that has not been selected to shoot or fight this phase.\nEFFECT: Until the end of the phase, each time a model in your unit makes an attack, a Critical Hit is scored on an unmodified Hit roll of 5+, instead of only a 6."
+      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly GENESTEALER CULTS unit is selected to attack.\nTARGET: That GENESTEALER CULTS unit.\nEFFECT: Your unit's attacks have +1 S."
      },
      {
       "name": "Tunnel Crawlers",
@@ -12036,7 +12036,7 @@
       "name": "Close-Range Shoot-Out",
       "cp": 1,
       "category": "Battle Tactic",
-      "text": "WHEN: Your Shooting phase.\nTARGET: One GENESTEALER CULTS MOUNTED or GENESTEALER CULTS VEHICLE unit from your army that has not been selected to shoot this phase.\nEFFECT: Until the end of the phase, ranged weapons equipped by models in your unit have the [LETHAL HITS] ability while targeting an enemy unit within 18\"."
+      "text": "WHEN: Your Shooting phase, when a friendly GENESTEALER CULTS MOUNTED/VEHICLE unit is selected to shoot.\nTARGET: That GENESTEALER CULTS MOUNTED/VEHICLE unit.\nEFFECT: Your unit's ranged attacks that target an enemy unit within 18\" have:\n[LETHAL HITS].\n[SUSTAINED HITS 1]."
      },
      {
       "name": "Rapid Feint",
@@ -12079,7 +12079,7 @@
      {
       "name": "Talons of the Sire",
       "pts": 15,
-      "text": "PATRIARCH model only. This unit's attacks can re-roll wound rolls of 1."
+      "text": "PATRIARCH model only. This unit's attacks can:\nRe-roll hit rolls of 1.\nRe-roll wound rolls of 1."
      }
     ],
     "stratagems": [
@@ -14140,12 +14140,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -14206,6 +14206,18 @@
     ],
     "stratagems": [
      {
+      "name": "Augmented Targeting",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's attacks have:\n[LETHAL HITS].\nOr: [SUSTAINED HITS 1].\nOr: If your unit is entrenched, [LETHAL HITS] and [SUSTAINED HITS 1]."
+     },
+     {
+      "name": "Evasive Repositioning",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit has shot.\nTARGET: One friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED unit that lost a wound as a result of those attacks.\nEFFECT: Your unit can make a normal move of up to D6\".\nOr: If your unit is entrenched, your unit can make a normal move of up to D3+3\".\nYour unit is not able to embark within a TRANSPORT until the end of the turn."
+     },
+     {
       "name": "Unyielding Might",
       "cp": 1,
       "category": null,
@@ -14218,12 +14230,6 @@
       "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit (excluding MONSTER/VEHICLE units).\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit with a S greater than your unit's T have -1 to wound rolls.\nOr: If your unit is entrenched, attacks that target your unit have -1 to wound rolls."
      },
      {
-      "name": "Augmented Targeting",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's attacks have:\n[LETHAL HITS].\nOr: [SUSTAINED HITS 1].\nOr: If your unit is entrenched, [LETHAL HITS] and [SUSTAINED HITS 1]."
-     },
-     {
       "name": "Establish Supremacy",
       "cp": 1,
       "category": null,
@@ -14234,12 +14240,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit's attacks that target a MONSTER/VEHICLE unit, have +1 to wound rolls."
-     },
-     {
-      "name": "Evasive Repositioning",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit has shot.\nTARGET: One friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED unit that lost a wound as a result of those attacks.\nEFFECT: Your unit can make a normal move of up to D6\".\nOr: If your unit is entrenched, your unit can make a normal move of up to D3+3\".\nYour unit is not able to embark within a TRANSPORT until the end of the turn."
      }
     ]
    },
@@ -14255,7 +14255,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -14268,18 +14268,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -14290,6 +14278,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -14752,6 +14752,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -14762,12 +14768,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -14887,16 +14887,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -15191,7 +15191,7 @@
    },
    {
     "name": "Questoris Companions",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/imperial-knights/detachments/questoris-companions",
     "rule": {
      "blocks": [
@@ -15478,12 +15478,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -15520,7 +15520,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -15533,18 +15533,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -15555,6 +15543,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -15909,7 +15909,7 @@
      "blocks": [
       [
        "Armoured Wrath",
-       "Each time a friendly ADEPTUS ASTARTES unit is selected to shoot or selected to fight apply one of the following when resolving those attacks:\nIf that unit is within 6\" of a friendly CANNOK VAR/IRON FATHER FEIRROS unit you can:\nRe-roll one hit roll.\nRe-roll one wound roll.\nRe-roll one damage roll.\nOtherwise you can:\nRe-roll one hit roll.\nOr: Re-roll one wound roll.\nOr: Re-roll one damage roll."
+       "Each time a friendly ADEPTUS ASTARTES unit is selected to shoot or selected to fight apply one of the following when resolving those attacks:\nIf that unit is within 6\" of a friendly CANNOK VAR/IRON FATHER FEIRROS unit you can:\nRe-roll one hit roll.\nRe-roll one wound roll.\nRe-roll one damage roll.\nOtherwise you can:\nRe-roll one hit roll.\nOr: Re-roll one wound roll.\nOr: Re-roll one damage roll.\nRestrictions: Your army can include IRON HANDS units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       ]
      ]
     },
@@ -15937,10 +15937,10 @@
     ],
     "stratagems": [
      {
-      "name": "Unbowed Conviction",
+      "name": "Methodical Brutality",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit that is below starting strength.\nEFFECT: Until the start of your next Command phase, your unit can ignore modifiers to your unit's:\nBS and WS.\nHit rolls and Wound rolls."
+      "text": "WHEN: Your Shooting phase or the Fight phase when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's attacks have [SUSTAINED HITS 1]."
      },
      {
       "name": "Spirits of Iron",
@@ -15949,16 +15949,16 @@
       "text": "WHEN: Any phase, when a friendly ADEPTUS ASTARTES unit suffers a mortal wound.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit has Feel no pain 5+ against mortal wounds."
      },
      {
+      "name": "Unbowed Conviction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit that is below starting strength.\nEFFECT: Until the start of your next Command phase, your unit can ignore modifiers to your unit's:\nBS and WS.\nHit rolls and Wound rolls."
+     },
+     {
       "name": "Vengeful Animus",
       "cp": 1,
       "category": null,
       "text": "WHEN: Any phase, when a friendly ADEPTUS ASTARTES VEHICLE unit is destroyed, before rolling for deadly demise.\nTARGET: That friendly ADEPTUS ASTARTES VEHICLE unit.\nEFFECT: Change any deadly demise rolls made for this unit to an unmodified 6."
-     },
-     {
-      "name": "Methodical Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase or the Fight phase when a friendly ADEPTUS ASTARTES unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's attacks have [SUSTAINED HITS 1].\nIf your unit is a VEHICLE unit, have +1 to wound rolls."
      },
      {
       "name": "Ancient Fury",
@@ -16090,6 +16090,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -16100,12 +16106,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -16225,16 +16225,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -16612,7 +16612,7 @@
      "blocks": [
       [
        "Optimal Application",
-       "At the end of your Command phase, you gain 1YP for each objective marker you control that is not within your deployment zone and has one or more IRON-MASTER and/or MEMNYR STRATEGIST models from your army within range of it (to a maximum of 2YP gained from this Detachment rule per turn).\nIn your Shooting phase, each time a BRÔKHYR, IRONKIN STEELJACKS or ARKANYST EVALUATOR unit from your army is selected to shoot, you can spend 1YP. If you do, until the end of the phase, each time a model in that unit makes an attack, re-roll a Hit roll of 1."
+       "At the end of your Command phase, you gain 1YP for each objective marker you control that is not within your deployment zone.\nFriendly BRÔKHYR/IRONKIN STEELJACKS/ARKANYST EVALUATOR units' attacks can re-roll hit rolls of 1.\nIn your Shooting phase, when a friendly LEAGUES OF VOTANN unit is selected to shoot, you can spend 1YP. If you do, that unit's attacks can re-roll hit rolls of 1."
       ]
      ]
     },
@@ -16629,27 +16629,27 @@
      },
      {
       "name": "Graviton Vault",
-      "pts": 5,
-      "text": "IRON-MASTER model only. In your Shooting phase, after the bearer has shot, and in the Fight phase, after the bearer has fought, select one enemy MONSTER or VEHICLE unit hit by one or more of those attacks. Until the start of your next turn, that enemy unit is suppressed. While a unit is suppressed, each time a model in that unit makes an attack, subtract 1 from the Hit roll."
+      "pts": 10,
+      "text": "LEAGUES OF VOTANN model only. In any phase, when this unit has attacked, you can select one enemy unit hit by those attacks. That enemy unit is suppressed until the start of your next Command phase:\nWhile a unit is suppressed, that unit has -1 to hit rolls."
      },
      {
       "name": "Mantle of Elders",
-      "pts": 10,
-      "text": "MEMNYR STRATEGIST model only. Each time the bearer's unit is selected to shoot, if you spend YP using the Optimal Application Detachment rule when doing so, you can roll one D6: on a 2+, you gain 1YP."
+      "pts": 15,
+      "text": "IRON-MASTER/MEMNYR STRATEGIST model only. This unit's ranged attacks have [IGNORES COVER]."
      }
     ],
     "stratagems": [
      {
       "name": "Unwavering Accuracy",
-      "cp": 2,
+      "cp": 1,
       "category": "Battle Tactic",
-      "text": "WHEN: Your Shooting phase.\nTARGET: One BRÔKHYR THUNDERKYN unit from your army that has not been selected to shoot this phase.\nEFFECT: Until the end of the phase, each time a model in your unit makes an attack, you can ignore any or all modifiers to the following: that attack's Ballistic Skill characteristic; the Hit roll; the Wound roll; that attack's Armour Penetration characteristic."
+      "text": "WHEN: Your Shooting phase, when a friendly BRÔKHYR/IRONKIN STEELJACKS unit is selected to shoot.\nTARGET: That BRÔKHYR/IRONKIN STEELJACKS unit.\nEFFECT: Your unit's attacks can ignore modifiers to:\nBS.\nHit rolls.\nIf you spend 1YP, wound rolls."
      },
      {
       "name": "First Concern",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Your Shooting phase, just after a BRÔKHYR, IRONKIN STEELJACKS or ARKANYST EVALUATOR unit from your army has shot.\nTARGET: That BRÔKHYR, IRONKIN STEELJACKS or ARKANYST EVALUATOR unit.\nEFFECT: If your unit Remained Stationary in your Movement phase this turn, it can make a Normal move."
+      "text": "WHEN: Your Shooting phase, when a friendly BRÔKHYR/IRONKIN STEELJACKS unit has shot.\nTARGET: That BRÔKHYR/IRONKIN STEELJACKS unit.\nEFFECT: If your unit is unengaged, your unit can make a normal move of up to 5\", and must end that move within range of an objective.\nYour unit is not eligible to declare a charge or embark within a TRANSPORT until the end of the turn."
      },
      {
       "name": "Delayed-Fire Rounds",
@@ -16876,7 +16876,7 @@
      "blocks": [
       [
        "Assailed from Every Angle",
-       "LEAGUES OF VOTANN units from your army have the following ability:\nGuerrilla Adepts: In your Shooting phase, just after this unit is selected to shoot, this unit can use this ability. If it does, select one enemy unit (excluding MONSTERS and VEHICLES). Until the end of the phase, attacks made by models in this unit can only target that enemy unit (and only if it is an eligible target) and, after resolving those attacks, if one or more of those attacks hit that enemy unit, until the start of your next Shooting phase, that enemy unit is assailed (this simply labels that unit for the purposes of this ability and some Enhancements and Stratagems). If that unit is already assailed, until the start of your next Shooting phase, it is also pinned. While a unit is pinned, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it."
+       "Friendly HERNKYN units have the following ability:\nGuerrilla Adepts: In your Shooting phase, when this unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed:\nFriendly LEAGUES OF VOTANN units' ranged attacks that target an assailed enemy unit have [IGNORES COVER]."
       ]
      ]
     },
@@ -16894,12 +16894,12 @@
      {
       "name": "Surgical Saboteur",
       "pts": 10,
-      "text": "LEAGUES OF VOTANN model only. In your Shooting phase, after the bearer's unit has shot, select one MONSTER or VEHICLE unit hit by one or more of those attacks; until the start of your next Shooting phase, that unit is pinned."
+      "text": "LEAGUES OF VOTANN model only. In your Shooting phase, after the bearer's unit has shot, select one enemy unit hit by those attacks. That enemy unit is assailed."
      },
      {
       "name": "Writ of Acquisition",
-      "pts": 10,
-      "text": "LEAGUES OF VOTANN model only. In your Shooting phase, after the bearer's unit has shot, you gain 1YP for each assailed enemy unit hit by one or more of those attacks (to a maximum of 3YP)."
+      "pts": 20,
+      "text": "LEAGUES OF VOTANN model only. While your army is in Hostile Acquisition, this unit's ranged attacks have [ASSAULT]."
      }
     ],
     "stratagems": [
@@ -16937,7 +16937,7 @@
       "name": "Dispersed Formation",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Your opponent's Shooting phase, just after an enemy unit has selected its targets.\nTARGET: One LEAGUES OF VOTANN INFANTRY or LEAGUES OF VOTANN MOUNTED unit from your army that was selected as the target of one or more of the attacking unit's attacks.\nEFFECT: Until the end of the phase, your unit has the Stealth ability and each time a ranged attack targets your unit, models in your unit have the Benefit of Cover against that attack."
+      "text": "WHEN: Your Shooting phase,when a friendly LEAGUES OF VOTANN unit has shot.\nTARGET: That LEAGUES OF VOTANN unit.\nEFFECT: Those attacks do not prevent your unit from being eligible to start an action."
      }
     ]
    }
@@ -17241,16 +17241,16 @@
     ],
     "stratagems": [
      {
-      "name": "Agonised Cacophony",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Start of your Shooting phase.\nTARGET: One friendly EMPEROR'S CHILDREN BATTLELINE unit.\nEFFECT: Select one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range."
-     },
-     {
       "name": "Absolute Sensory Overload",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase, when a friendly EMPEROR'S CHILDREN BATTLELINE unit is selected to shoot.\nTARGET: That EMPEROR'S CHILDREN BATTLELINE unit.\nEFFECT: Those ranged attacks do not prevent your unit from being hidden."
+     },
+     {
+      "name": "Agonised Cacophony",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Start of your Shooting phase.\nTARGET: One friendly EMPEROR'S CHILDREN BATTLELINE unit.\nEFFECT: Select one visible enemy unit within 12\" of your unit. That enemy unit has +6\" detection range."
      },
      {
       "name": "Possessive Mania",
@@ -17615,7 +17615,7 @@
      "blocks": [
       [
        "Annihilation Protocol",
-       "Each time a DESTROYER CULT or FLAYED ONES unit from your army declares a charge, you can re-roll the Charge roll. If one or more targets of that charge are Below Half-strength, add 1 to the Charge roll as well.\nEach time a DESTROYER CULT unit from your army makes a ranged attack that targets the closest eligible target, add 1 to the Armour Penetration characteristic of that attack."
+       "Each time a DESTROYER CULT or FLAYED ONES unit from your army declares a charge, you can re-roll the Charge roll. If one or more targets of that charge are Below Half-strength, add 1 to the Charge roll as well.\nEach time a DESTROYER CULT unit from your army makes a ranged attack that targets the closest eligible target, add 1 to the Armour Penetration characteristic of that attack.\nFriendly NEKROSOR AMMENTAR models have Strategic Commander."
       ]
      ]
     },
@@ -17907,7 +17907,7 @@
      "blocks": [
       [
        "Cold Fervour",
-       "Add 2 to the Strength characteristic of weapons equipped by DESTROYER CULT models from your army.\nThe first time each turn that a DESTROYER CULT unit from your army makes attacks that destroy a unit or cause it to become Below Half-strength, after that unit has finished resolving its attacks, until the end of the turn, add 2 to the Strength characteristic of weapons equipped by friendly NECRONS models (excluding DESTROYER CULT, MONSTER and TITANIC models)."
+       "Add 2 to the Strength characteristic of weapons equipped by DESTROYER CULT models from your army.\nThe first time each turn that a DESTROYER CULT unit from your army makes attacks that destroy a unit or cause it to become Below Half-strength, after that unit has finished resolving its attacks, until the end of the turn, add 2 to the Strength characteristic of weapons equipped by friendly NECRONS models (excluding DESTROYER CULT, MONSTER and TITANIC models).\nFriendly NEKROSOR AMMENTAR models have Strategic Commander."
       ]
      ]
     },
@@ -18429,7 +18429,7 @@
      },
      {
       "name": "Targetin' Gizmos (upgrade)",
-      "pts": 25,
+      "pts": 35,
       "text": "WAGON unit only. While a BIG MEK model is embarked within this unit:\nThis unit's ranged attacks have [IGNORES COVER].\nIf this unit is riled up, this unit's ranged attacks have [SUSTAINED HITS 1]."
      }
     ],
@@ -18852,16 +18852,16 @@
       "text": "WHEN: Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged GRETCHIN unit.\nTARGET: That GRETCHIN unit.\nEFFECT: Your unit can make a normal move of:\nUp to D6\".\nOr: Up to 6\" instead if your unit is an attached unit."
      },
      {
+      "name": "Grot Shields",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly ORKS INFANTRY unit (excluding GRETCHIN units).\nTARGET: One friendly GRETCHIN unit within 3\" of that ORKS INFANTRY unit.\nEFFECT: When an enemy unit is making attacks, at the end of the Hit Rolls step, if those attacks target that ORKS INFANTRY unit, your opponent does the following:\nSelect one hit.\nEnd the attack sequence for that hit.\nYour GRETCHIN unit suffers one mortal wound.\nYour opponent repeats these steps until there are no hits to resolve, or until your GRETCHIN unit is destroyed (whichever happens first). When your GRETCHIN unit is destroyed, the attack sequence continues for any remaining hits."
+     },
+     {
       "name": "Infested War Zone",
       "cp": 2,
       "category": null,
       "text": "WHEN: Any phase, when an enemy unit has attacked.\nTARGET: One friendly GRETCHIN unit that was just destroyed. You can target that unit with this stratagem even though that unit was just destroyed.\nEFFECT: Add a new GRETCHIN unit to your army identical to your destroyed unit, in strategic reserves, at its starting strength, with its full wounds remaining."
-     },
-     {
-      "name": "Grot Shields",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly ORKS INFANTRY unit (excluding GRETCHIN units).\nTARGET: One friendly GRETCHIN unit within 3\" of that ORKS INFANTRY unit.\nEFFECT: When a hit roll for that enemy unit's ranged attacks that target that ORKS unit results in a hit, if a model in your GRETCHIN unit is on the battlefield, end the attack sequence for that attack and your GRETCHIN unit suffers 1 mortal wound."
      }
     ]
    },
@@ -19043,7 +19043,7 @@
     "enhancements": [
      {
       "name": "Kaptin's Hat",
-      "pts": 25,
+      "pts": 35,
       "text": "BIG MEK/WARBOSS INFANTRY model only. When both players have deployed their armies, you can redeploy up to three friendly ORKS INFANTRY units. When doing so, you can set those units up in strategic reserves, regardless of how many units are already in strategic reserves."
      },
      {
@@ -19063,7 +19063,7 @@
       "name": "Grab It",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly unengaged BREAKA BOYZ/FLASH GITZ/TANKBUSTAS unit has shot.\nTARGET: That BREAKA BOYZ/FLASH GITZ/TANKBUSTAS unit.\nEFFECT: Your unit can make a normal move of up to 6\", and must end that move within range of an objective.\nYour unit is not eligible to declare a charge until the end of the turn."
+      "text": "WHEN: Your Shooting phase, when a friendly unengaged BREAKA BOYZ/FLASH GITZ/TANKBUSTAS unit has shot.\nTARGET: That BREAKA BOYZ/FLASH GITZ/TANKBUSTAS unit.\nEFFECT: Your unit can make a normal move of up to 6\", and must end that move within range of an objective.\nYour unit is not eligible to declare a charge or embark within a TRANSPORT until the end of the turn."
      },
      {
       "name": "Gun-Crazy Show-Offs",
@@ -19121,7 +19121,7 @@
     "enhancements": [
      {
       "name": "Cornucophagus",
-      "pts": 35,
+      "pts": 20,
       "text": "LORD OF POXES only. In the Declare Battle Formations step select one Plague. Until the end of the battle, while an enemy unit is within Contagion Range of the bearer, that enemy unit has the effect of that Plague in addition to any other."
      },
      {
@@ -19430,22 +19430,16 @@
     "enhancements": [
      {
       "name": "Host of the Hybridised Pox",
-      "pts": 40,
+      "pts": 25,
       "text": "DEATH GUARD INFANTRY model only. (Once per battle, per army) In your Command phase, you can use this ability. If you do, select one of the Plagues listed in Nurgle's Gift (see Codex: Death Guard). Enemy units within Contagion Range of this unit also have the effect of that Plague in addition to your army's chosen Plague until the end of the battle."
      },
      {
       "name": "Rejuvenating Swarm",
-      "pts": 20,
+      "pts": 30,
       "text": "DEATH GUARD INFANTRY model only (excluding TERMINATOR models). Attacks that target this unit with a S greater than this unit's T have -1 to wound rolls."
      }
     ],
     "stratagems": [
-     {
-      "name": "Aggravus Spasms",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Start of your Shooting Phase.\nTARGET: One friendly DEATH GUARD CHARACTER unit.\nEFFECT: Select one visible enemy unit within Contagion Range of your unit. That enemy unit has +6\" detection range."
-     },
      {
       "name": "Territorial Infection",
       "cp": 1,
@@ -19457,6 +19451,12 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase, when a friendly DEATH GUARD CHARACTER unit starts an action.\nTARGET: That DEATH GUARD CHARACTER unit.\nEFFECT: That action does not prevent your unit from being eligible to shoot."
+     },
+     {
+      "name": "Aggravus Spasms",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Start of your Shooting Phase.\nTARGET: One friendly DEATH GUARD CHARACTER unit.\nEFFECT: Select one visible enemy unit within Contagion Range of your unit. That enemy unit has +6\" detection range."
      }
     ]
    },
@@ -19533,7 +19533,7 @@
       "name": "Shambling Wall",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Your opponent's Shooting phase.just after an enemy unit has selected its targets.\nTARGET: One DEATH GUARD unit from your army that was selected as the target of one or more of the attacking unit's attacks, and one friendly POXWALKERS unit within 3\" of your unit and visible to both your unit and the attacking unit.\nEFFECT: Until the end of the phase, each time you would allocate an attack to a model in your DEATH GUARD unit, if your POXWALKERS unit is visible to the attacking model and is an eligible target for that attack, no saving throw is made for that attack; instead a number of POXWALKERS from your POXWALKERS unit equal to the Damage characteristic of that attack are destroyed."
+      "text": "WHEN: Your opponent's Shooting phase.just after an enemy unit has selected its targets.\nTARGET: One DEATH GUARD unit from your army that was selected as the target of one or more of the attacking unit's attacks, and one friendly POXWALKERS unit within 3\" of your unit and visible to both your unit and the attacking unit.\nEFFECT: When an enemy unit is making attacks, at the end of the Wound Rolls step, if those attacks target that DEATH GUARD unit and if your POXWALKERS unit is visible to the attacking unit, your opponent does the following:\nSelect one wound.\nEnd the attack sequence for that wound.\nA number of models in your POXWALKERS unit equal to that attack's D are destroyed.\nYour opponent repeats these steps until there are no wounds to resolve, or until your POXWALKERS unit is destroyed (whichever happens first). When your POXWALKERS unit is destroyed, the attack sequence continues for any remaining attacks."
      }
     ]
    },
@@ -19704,12 +19704,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -19746,7 +19746,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -19759,18 +19759,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -19781,6 +19769,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -20225,7 +20225,7 @@
      "blocks": [
       [
        "Shadow Tactics",
-       "Friendly ADEPTUS ASTARTES units have Stealth.\nFriendly PHOBOS/SCOUT SQUAD units have -3\" detection range.\nFriendly AETHON SHAAN units have the following ability:\nUnparalleled Tactician: (Once per battle round, per army) When you use the Into Darkness stratagem, that use is -1CP."
+       "In your opponent's Shooting phase, when an enemy unit is selected to shoot, friendly ADEPTUS ASTARTES units more than 12\" from that enemy unit have Stealth until that unit has shot.\nFriendly PHOBOS/SCOUT SQUAD units have -3\" detection range.\nFriendly AETHON SHAAN units have the following ability:\nUnparalleled Tactician: (Once per battle round, per army) When you use the Into Darkness stratagem, that use is -1CP.\nRestrictions: Your army can include RAVEN GUARD units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       ]
      ]
     },
@@ -20259,16 +20259,16 @@
       "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One unengaged ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Place your unit in strategic reserves."
      },
      {
-      "name": "Raptorial Vigilance",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged ADEPTUS ASTARTES INFANTRY unit.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit can make a normal move of:\nUp to D6\".\nOr: If your unit is a PHOBOS/SCOUT SQUAD unit, up to 6\"."
-     },
-     {
       "name": "Murderous Fusillade",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit that made an ingress move this turn is selected to shoot.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit's ranged attacks have:\n+1BS.\n+1AP."
+     },
+     {
+      "name": "Lay Low the Tyrants",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES INFANTRY.\nEFFECT: Your unit's melee attacks have [PRECISION]."
      },
      {
       "name": "Suppressed Weapons",
@@ -20277,16 +20277,16 @@
       "text": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit has shot.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Those attacks do not prevent your unit from being hidden."
      },
      {
+      "name": "Raptorial Vigilance",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged ADEPTUS ASTARTES INFANTRY unit.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit can make a normal move of:\nUp to D6\".\nOr: If your unit is a PHOBOS/SCOUT SQUAD unit, up to 6\"."
+     },
+     {
       "name": "Feint and Thrust",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: The tactical doctrine is active for your unit in addition to any other combat doctrine, until the start of your next Command phase."
-     },
-     {
-      "name": "Lay Low the Tyrants",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES INFANTRY.\nEFFECT: Your unit's melee attacks have [PRECISION]."
      }
     ]
    },
@@ -20316,6 +20316,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -20326,12 +20332,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -20451,16 +20451,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -20532,12 +20532,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -20574,7 +20574,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -20587,18 +20587,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -20609,6 +20597,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -20693,22 +20693,10 @@
     ],
     "stratagems": [
      {
-      "name": "Blazing Earth",
+      "name": "Crucible of Battle",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Start of your opponent's Charge phase.\nTARGET: One friendly unengaged ADEPTUS ASTARTES unit equipped with one or more TORRENT/MELTA weapons.\nEFFECT: Select one visible enemy unit within 12\" of your unit. That enemy unit has -1 to charge rolls."
-     },
-     {
-      "name": "Wrath and Ruin",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: The assault doctrine or tactical doctrine is active for your unit, until the start of your next Command phase."
-     },
-     {
-      "name": "Forged in Fire",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged ADEPTUS ASTARTES unit is selected to shoot.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's TORRENT weapons:\nDo not have [BLAST].\nHave [CLOSE-QUARTERS].\nHave +1 A."
+      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack an enemy unit within 6\".\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit's attacks can:\nRe-roll hit rolls of 1.\nRe-roll wound rolls of 1."
      },
      {
       "name": "Immolation Protocols",
@@ -20717,16 +20705,28 @@
       "text": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES INFANTRY.\nEFFECT: Your unit's ranged [TORRENT] attacks have +1AP."
      },
      {
-      "name": "Crucible of Battle",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack an enemy unit within 6\".\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit's attacks can:\nRe-roll hit rolls of 1.\nRe-roll wound rolls of 1."
-     },
-     {
       "name": "Burning Vengeance",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your opponent's Shooting phase, when an enemy unit has shot a friendly ADEPTUS ASTARTES TRANSPORT unit.\nTARGET: One friendly ADEPTUS ASTARTES unit embarked within that ADEPTUS ASTARTES TRANSPORT unit.\nEFFECT: Your ADEPTUS ASTARTES unit can:\nMake a disembark move.\nShoot using normal shooting, but when doing so your unit can only target that enemy unit."
+     },
+     {
+      "name": "Blazing Earth",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Start of your opponent's Charge phase.\nTARGET: One friendly unengaged ADEPTUS ASTARTES unit equipped with one or more TORRENT/MELTA weapons.\nEFFECT: Select one visible enemy unit within 12\" of your unit. That enemy unit has -1 to charge rolls."
+     },
+     {
+      "name": "Forged in Fire",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged ADEPTUS ASTARTES unit is selected to shoot.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's TORRENT weapons:\nDo not have [BLAST].\nHave [CLOSE-QUARTERS].\nHave +1 A."
+     },
+     {
+      "name": "Wrath and Ruin",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: The assault doctrine or tactical doctrine is active for your unit, until the start of your next Command phase."
      }
     ]
    },
@@ -21144,6 +21144,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -21154,12 +21160,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -21279,16 +21279,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -21364,7 +21364,7 @@
     "enhancements": [
      {
       "name": "Diabolic Savant",
-      "pts": 20,
+      "pts": 15,
       "text": "THOUSAND SONS INFANTRY model only. While the bearer is within 6\" of one or more friendly SCINTILLATING LEGIONS units, each time the bearer Channels the Warp, add 1 to the Psychic test result."
      },
      {
@@ -21459,13 +21459,13 @@
      },
      {
       "name": "Lord of Forbidden Lore",
-      "pts": 20,
+      "pts": 15,
       "text": "THOUSAND SONS model only. Each time the bearer manifests a Ritual, while resolving that Ritual, add 6\" to its range."
      },
      {
       "name": "Umbralefic Crystal",
       "pts": 30,
-      "text": "THOUSAND SONS model only. (Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do:\nPlace this unit in strategic reserves.\nThis unit has Deep Strike until the start of your next Shooting phase.\nThis unit must make an ingress move in your next Movement phase (including in your first turn)."
+      "text": "THOUSAND SONS model only. (Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do:\nIf this unit is on the battlefield, place this unit in strategic reserves.\nThis unit has Deep Strike until the start of your next Shooting phase.\nThis unit must make an ingress move in your next Movement phase (including in your first turn)."
      }
     ],
     "stratagems": [
@@ -21509,13 +21509,13 @@
    },
    {
     "name": "Hexwarp Thrallband",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/scintillating-legions/detachments/hexwarp-thrallband",
     "rule": {
      "blocks": [
       [
        "Flow of Magic",
-       "Certain areas of the battlefield are within your army's Flow of Magic, as follows:\nYour deployment zone is always within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within No Man's Land, until the end of that phase, No Man's Land is within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within your opponent's deployment zone, until the end of that phase, your opponent's deployment zone is within your army's Flow of Magic.\nEach time a THOUSAND SONS model from your army makes a Psychic Attack, re-roll a Wound roll of 1. If such a model is wholly within your army's Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead."
+       "Certain areas of the battlefield are within your army's Flow of Magic, as follows:\nYour deployment zone is always within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within No Man's Land, until the end of that phase, No Man's Land is within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within your opponent's deployment zone, until the end of that phase, your opponent's deployment zone is within your army's Flow of Magic.\nEach time a THOUSAND SONS model from your army makes a Psychic Attack, re-roll a Wound roll of 1. If a THOUSAND SONS model (excluding VEHICLE models) is wholly within your army's Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead."
       ]
      ]
     },
@@ -21595,7 +21595,7 @@
     "enhancements": [
      {
       "name": "Curse of Life",
-      "pts": 20,
+      "pts": 30,
       "text": "INFANTRY/MOUNTED THOUSAND SONS PSYKER model only. When this model heals as a result of the Sorcerous Invigoration detachment rule, you can add 3 to the number of wounds healed."
      },
      {
@@ -21627,7 +21627,7 @@
    },
    {
     "name": "Rubricae Phalanx",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/scintillating-legions/detachments/rubricae-phalanx",
     "rule": {
      "blocks": [
@@ -21655,7 +21655,7 @@
      },
      {
       "name": "Stave Abominus",
-      "pts": 20,
+      "pts": 15,
       "text": "THOUSAND SONS INFANTRY model only. The bearer's melee weapons have the [SUSTAINED HITS D3] and [DEVASTATING WOUNDS] abilities."
      }
     ],
@@ -21955,12 +21955,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -21997,7 +21997,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -22010,18 +22010,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -22032,6 +22020,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -22494,6 +22494,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -22504,12 +22510,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -22629,16 +22629,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -22710,12 +22710,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -22748,7 +22748,7 @@
      "blocks": [
       [
        "The Great Wolf Watches",
-       "Friendly ADEPTUS ASTARTES CHARACTER units have the following ability:\nCountercharge: (Once per battle round, per unit) When you target this unit with the Heroic Intervention stratagem, that use is -1CP."
+       "Friendly ADEPTUS ASTARTES CHARACTER units have the following ability:\nCountercharge: (Once per battle round, per unit) When you target this unit with the Heroic Intervention stratagem, that use is -1CP.\nRestrictions: Your army can include SPACE WOLVES units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       ]
      ]
     },
@@ -22766,10 +22766,10 @@
     ],
     "stratagems": [
      {
-      "name": "Champion's Guidance",
-      "cp": 1,
+      "name": "Heroic Resolve",
+      "cp": 2,
       "category": null,
-      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES CHARACTER unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES CHARACTER unit.\nEFFECT: Your unit's melee attacks can re-roll hit rolls of 1 and wound rolls of 1."
+      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES CHARACTER unit.\nTARGET: That ADEPTUS ASTARTES CHARACTER unit.\nEFFECT: Attacks that target your unit have -1 D until that enemy unit has attacked."
      },
      {
       "name": "Birth of a Saga",
@@ -22778,10 +22778,10 @@
       "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit (excluding MONSTER/VEHICLE units).\nEFFECT: Until the start of your next Command phase, your unit has CHARACTER."
      },
      {
-      "name": "Heroic Resolve",
-      "cp": 2,
+      "name": "Champion's Guidance",
+      "cp": 1,
       "category": null,
-      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES CHARACTER unit.\nTARGET: That ADEPTUS ASTARTES CHARACTER unit.\nEFFECT: Attacks that target your unit have -1 D until that enemy unit has attacked."
+      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES CHARACTER unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES CHARACTER unit.\nEFFECT: Your unit's melee attacks can re-roll hit rolls of 1 and wound rolls of 1."
      }
     ]
    },
@@ -22797,7 +22797,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -22810,18 +22810,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -22832,6 +22820,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -23276,7 +23276,7 @@
      "blocks": [
       [
        "Legendary Slayers",
-       "Attacks made by friendly BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN units have [LETHAL HITS: CHARACTER/MONSTER/VEHICLE]."
+       "Attacks made by friendly BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN units have [LETHAL HITS: CHARACTER/MONSTER/VEHICLE].\nRestrictions: Your army can include SPACE WOLVES units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       ]
      ]
     },
@@ -23288,22 +23288,22 @@
      },
      {
       "name": "Wolf-Touched",
-      "pts": 15,
-      "text": "ADEPTUS ASTARTES model only. This unit has:\nWULFEN.\n+2\"M."
+      "pts": 25,
+      "text": "ADEPTUS ASTARTES INFANTRY model only. This model has:\nWULFEN.\n+2\"M."
      }
     ],
     "stratagems": [
-     {
-      "name": "Co-Ordinated Strike",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One unengaged BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit that is within 9\" of one or more battlefield edges.\nEFFECT: Place your unit in strategic reserves."
-     },
      {
       "name": "Impetuosity",
       "cp": 1,
       "category": null,
       "text": "WHEN: Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit has shot.\nTARGET: That BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit.\nEFFECT: Your unit can make a surge move of up to D6\"."
+     },
+     {
+      "name": "Co-Ordinated Strike",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One unengaged BLOOD CLAWS/THUNDERWOLF CAVALRY/WULFEN unit that is within 9\" of one or more battlefield edges.\nEFFECT: Place your unit in strategic reserves."
      },
      {
       "name": "Unbridled Ferocity",
@@ -23349,6 +23349,18 @@
     ],
     "stratagems": [
      {
+      "name": "Fangs of the Pack",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit's melee attacks have [PRECISION]."
+     },
+     {
+      "name": "Grimnar's Command",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit (excluding MONSTER/VEHICLE units).\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
+     },
+     {
       "name": "Fenrisian Ferocity",
       "cp": 1,
       "category": null,
@@ -23361,28 +23373,16 @@
       "text": "WHEN: Your Shooting phase, or the Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY unit is selected to attack.\nTARGET: That ADEPTUS ASTARTES INFANTRY unit.\nEFFECT: Your unit's attacks can re-roll wound rolls of 1 and 2."
      },
      {
-      "name": "Battle Instincts",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED unit has shot.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
-     },
-     {
-      "name": "Grimnar's Command",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit (excluding MONSTER/VEHICLE units).\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
-     },
-     {
       "name": "Wolf Totems",
       "cp": 1,
       "category": null,
       "text": "WHEN: Any phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit suffers a mortal wound.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit has Feel No Pain 5+ against mortal wounds."
      },
      {
-      "name": "Fangs of the Pack",
+      "name": "Battle Instincts",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES INFANTRY/MOUNTED unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit's melee attacks have [PRECISION]."
+      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit that targeted a friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED unit has shot.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
      }
     ]
    },
@@ -23412,6 +23412,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -23422,12 +23428,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -23547,16 +23547,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -23666,7 +23666,7 @@
      "blocks": [
       [
        "Integrated Command Structure",
-       "Friendly KROOT/VESPID STINGWINGS units have the following ability:\nHarnessed Alien Instincts: In your Shooting phase, this unit can select one visible enemy unit within 12\". That enemy unit is prey-marked:\nWhile a unit is prey-marked, that unit has +3\" detection range.\nFriendly GHOSTKEEL BATTLESUIT/STEALTH BATTLESUITS units have the following ability:\nLocalised Stealth Projectors (Aura): When a friendly KROOT/VESPID STINGWINGS unit within 6\" of this unit has shot, those attacks do not prevent that unit from being hidden.\nThis detachment has the AUXILIARIES tag and cannot be taken with another AUXILIARIES detachment."
+       "Friendly KROOT/VESPID STINGWINGS units have the following ability:\nHarnessed Alien Instincts: In your Shooting phase, this unit can select one visible enemy unit within 24\". That enemy unit is prey-marked:\nWhile a unit is prey-marked, that unit has +3\" detection range.\nFriendly GHOSTKEEL BATTLESUIT/PATHFINDER TEAM/STEALTH BATTLESUITS units have the following ability:\nLocalised Stealth Projectors (Aura): When a friendly KROOT/VESPID STINGWINGS unit within 9\" of this unit has shot, those attacks do not prevent that unit from being hidden.\nThis detachment has the AUXILIARIES tag and cannot be taken with another AUXILIARIES detachment."
       ]
      ]
     },
@@ -23687,7 +23687,7 @@
       "name": "Alien Expertise",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly KROOT/VESPID STINGWINGS unit is selected to make an advance move.\nTARGET: That KROOT/VESPID STINGWINGS unit.\nEFFECT: That move does not prevent your unit from being eligible to declare a charge."
+      "text": "WHEN: Your Movement phase, when a friendly KROOT/VESPID STINGWINGS unit ends an advance move.\nTARGET: That KROOT/VESPID STINGWINGS unit.\nEFFECT: That move does not prevent your unit from being eligible to declare a charge."
      },
      {
       "name": "Guided by Unity",
@@ -23699,7 +23699,7 @@
       "name": "Experimental Modifications",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly KROOT/VESPID STINGWINGS unit is selected to attack.\nTARGET: That KROOT/VESPID STINGWINGS unit.\nEFFECT: Your unit's attacks have +1 AP."
+      "text": "WHEN: Your Shooting phase or the Fight phase, when a friendly KROOT/VESPID STINGWINGS unit is selected to attack.\nTARGET: That KROOT/VESPID STINGWINGS unit.\nEFFECT: Your unit's attacks have +1 AP and S."
      }
     ]
    },
@@ -23804,7 +23804,7 @@
       "name": "Photon Grenades",
       "cp": 1,
       "category": "Wargear",
-      "text": "WHEN: Your opponent's charge phase, just after an enemy unit has selected its charge target.\nTARGET: One T'AU EMPIRE GRENADES unit from your army that was selected as one of the targets of that charge.\nEFFECT: That enemy unit must immediately take a Battle-shock test, and until the end of the phase, subtract 2 from Charge rolls made for that enemy unit.\nRESTRICTION\nYou cannot target a unit that is within Engagement Range of one or more enemy units."
+      "text": "WHEN: Your opponent's charge phase, just after an enemy unit has selected its charge target.\nTARGET: One T'AU EMPIRE GRENADES unit from your army that was selected as one of the targets of that charge.\nEFFECT: That enemy unit must immediately take a Battle-shock test, and until the end of the phase, subtract 1 from Charge rolls made for that enemy unit.\nRESTRICTION\nYou cannot target a unit that is within Engagement Range of one or more enemy units."
      },
      {
       "name": "Wall of Mirrors",
@@ -24080,13 +24080,13 @@
      },
      {
       "name": "Lord of Forbidden Lore",
-      "pts": 20,
+      "pts": 15,
       "text": "THOUSAND SONS model only. Each time the bearer manifests a Ritual, while resolving that Ritual, add 6\" to its range."
      },
      {
       "name": "Umbralefic Crystal",
       "pts": 30,
-      "text": "THOUSAND SONS model only. (Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do:\nPlace this unit in strategic reserves.\nThis unit has Deep Strike until the start of your next Shooting phase.\nThis unit must make an ingress move in your next Movement phase (including in your first turn)."
+      "text": "THOUSAND SONS model only. (Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do:\nIf this unit is on the battlefield, place this unit in strategic reserves.\nThis unit has Deep Strike until the start of your next Shooting phase.\nThis unit must make an ingress move in your next Movement phase (including in your first turn)."
      }
     ],
     "stratagems": [
@@ -24130,13 +24130,13 @@
    },
    {
     "name": "Hexwarp Thrallband",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/thousand-sons/detachments/hexwarp-thrallband",
     "rule": {
      "blocks": [
       [
        "Flow of Magic",
-       "Certain areas of the battlefield are within your army's Flow of Magic, as follows:\nYour deployment zone is always within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within No Man's Land, until the end of that phase, No Man's Land is within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within your opponent's deployment zone, until the end of that phase, your opponent's deployment zone is within your army's Flow of Magic.\nEach time a THOUSAND SONS model from your army makes a Psychic Attack, re-roll a Wound roll of 1. If such a model is wholly within your army's Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead."
+       "Certain areas of the battlefield are within your army's Flow of Magic, as follows:\nYour deployment zone is always within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within No Man's Land, until the end of that phase, No Man's Land is within your army's Flow of Magic.\nAt the start of any phase, if you control at least half of the objective markers within your opponent's deployment zone, until the end of that phase, your opponent's deployment zone is within your army's Flow of Magic.\nEach time a THOUSAND SONS model from your army makes a Psychic Attack, re-roll a Wound roll of 1. If a THOUSAND SONS model (excluding VEHICLE models) is wholly within your army's Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead."
       ]
      ]
     },
@@ -24216,7 +24216,7 @@
     "enhancements": [
      {
       "name": "Curse of Life",
-      "pts": 20,
+      "pts": 30,
       "text": "INFANTRY/MOUNTED THOUSAND SONS PSYKER model only. When this model heals as a result of the Sorcerous Invigoration detachment rule, you can add 3 to the number of wounds healed."
      },
      {
@@ -24248,7 +24248,7 @@
    },
    {
     "name": "Rubricae Phalanx",
-    "dp": 3,
+    "dp": 2,
     "url": "https://www.40k.app/factions/thousand-sons/detachments/rubricae-phalanx",
     "rule": {
      "blocks": [
@@ -24276,7 +24276,7 @@
      },
      {
       "name": "Stave Abominus",
-      "pts": 20,
+      "pts": 15,
       "text": "THOUSAND SONS INFANTRY model only. The bearer's melee weapons have the [SUSTAINED HITS D3] and [DEVASTATING WOUNDS] abilities."
      }
     ],
@@ -24693,19 +24693,19 @@
     },
     "enhancements": [
      {
+      "name": "Enhanced Senses (upgrade)",
+      "pts": 10,
+      "text": "CARNIFEXES unit only. This unit has +1 BS."
+     },
+     {
       "name": "Enraged Reserves",
       "pts": 20,
-      "text": "TYRANIDS MONSTER model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 3+, do not remove it from play. It can fight after the attacking model's unit has finished making its attacks, and is then removed from play."
+      "text": "TYRANIDS MONSTER model only. If the bearer is destroyed by a melee attack, if it has not fought this phase, roll one D6: on a 2+, do not remove it from play. It can fight after the attacking model's unit has finished making its attacks, and is then removed from play."
      },
      {
       "name": "Monstrous Nemesis",
       "pts": 25,
       "text": "TYRANIDS MONSTER model only. Each time the bearer makes a melee attack that targets a MONSTER or VEHICLE unit, add 1 to the Wound roll."
-     },
-     {
-      "name": "Null Nodules",
-      "pts": 10,
-      "text": "TYRANIDS MONSTER model only. Once per battle, when a Psychic Attack is allocated to the bearer, it can use this ability. If it does, until the end of the phase, the bearer has the Feel No Pain 5+ ability against Psychic Attacks."
      },
      {
       "name": "Ominous Presence",
@@ -24736,7 +24736,7 @@
       "name": "Untrammelled Ferocity",
       "cp": 1,
       "category": "Strategic Ploy",
-      "text": "WHEN: Your Movement phase.\nTARGET: One TYRANIDS MONSTER unit from your army that has not been selected to move this phase.\nEFFECT: Until the end of the phase, each time a model in your unit makes a Normal, Advance or Fall Back move, it can move through models (excluding TITANIC models) and sections of terrain features that are 4\" or less in height. When doing so:\nIt can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them.\nIt can also move through sections of terrain features that are more than 4\" in height, but if it does, after its unit has moved, roll one D6: on a 1, your unit is Battle-shocked."
+      "text": "WHEN: Your Movement/Charge phase, when a friendly TYRANIDS MONSTER unit is selected to move or declares a charge.\nTARGET: That TYRANIDS MONSTER unit.\nEFFECT: Your unit has MOBILE."
      },
      {
       "name": "Swarm-Guided Salvoes",
@@ -24745,10 +24745,10 @@
       "text": "WHEN: Your Shooting phase.\nTARGET: One TYRANIDS MONSTER unit from your army that has not been selected to shoot this phase.\nEFFECT: Until the end of the phase, ranged weapons equipped by models in your unit have the [IGNORES COVER] ability, and until the end of the phase each time a model in your unit makes an attack, you can ignore any or all modifiers to that model's Ballistic Skill characteristic and any or all modifiers to the Hit roll."
      },
      {
-      "name": "Massive Impact",
-      "cp": 1,
+      "name": "Subdermal Cysts",
+      "cp": 2,
       "category": "Epic Deed",
-      "text": "WHEN: Your Charge phase, just after a TYRANIDS MONSTER model from your army ends a Charge move.\nTARGET: That TYRANIDS MONSTER model.\nEFFECT: Select one enemy unit within Engagement Range of your model and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly TYRANIDS MONSTER unit.\nTARGET: That TYRANIDS MONSTER unit.\nEFFECT: Attacks that target your unit have -1 D until that enemy unit has attacked."
      }
     ]
    },
@@ -25034,7 +25034,7 @@
    },
    {
     "name": "Unending Swarm",
-    "dp": 2,
+    "dp": 1,
     "url": "https://www.40k.app/factions/tyranids/detachments/unending-swarm",
     "rule": {
      "blocks": [
@@ -25244,12 +25244,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -25282,7 +25282,7 @@
      "blocks": [
       [
        "Mastered Doctrines",
-       "If your army includes a MARNEUS CALGAR unit, you can select the assault doctrine/devastator doctrine/tactical doctrine each one additional time per battle."
+       "If your army includes a MARNEUS CALGAR unit, you can select the assault doctrine/devastator doctrine/tactical doctrine each one additional time per battle.\nRestrictions: Your army can include ULTRAMARINES units, but it cannot include any ADEPTUS ASTARTES units drawn from any other Chapter."
       ]
      ]
     },
@@ -25310,10 +25310,10 @@
     ],
     "stratagems": [
      {
-      "name": "Armour of Contempt",
+      "name": "Ultramarian Adaptivity",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
+      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
      },
      {
       "name": "Exemplary Vigilance",
@@ -25322,16 +25322,16 @@
       "text": "WHEN: Your Shooting phase, when a friendly ADEPTUS ASTARTES unit is selected to shoot.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's ranged attacks have [IGNORES COVER]."
      },
      {
-      "name": "Ultramarian Adaptivity",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Command phase.\nTARGET: One friendly ADEPTUS ASTARTES unit.\nEFFECT: Select one combat doctrine. That combat doctrine is active for your unit until the start of your next Command phase."
-     },
-     {
       "name": "Courage and Honour!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks have [LANCE]."
+     },
+     {
+      "name": "Tactical Foresight",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit with a S greater than this unit's T have -1 to wound rolls."
      },
      {
       "name": "Practical Tactics",
@@ -25340,10 +25340,10 @@
       "text": "WHEN: Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
      },
      {
-      "name": "Tactical Foresight",
+      "name": "Armour of Contempt",
       "cp": 1,
       "category": null,
-      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit with a S greater than this unit's T have -1 to wound rolls."
+      "text": "WHEN: Your opponent's Shooting phase or the Fight phase, when an enemy unit targets a friendly ADEPTUS ASTARTES unit.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Attacks that target your unit have -1 AP until that enemy unit has attacked."
      }
     ]
    },
@@ -25359,7 +25359,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -25372,18 +25372,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -25394,6 +25382,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -25856,6 +25856,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -25866,12 +25872,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -25991,16 +25991,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -26072,12 +26072,12 @@
     "enhancements": [
      {
       "name": "Furious Assault (upgrade)",
-      "pts": 10,
+      "pts": 15,
       "text": "ADEPTUS ASTARTES INFANTRY unit only. This unit's melee attacks have [SUSTAINED HITS 1: non-Monster/Vehicle]."
      },
      {
       "name": "Imperium's Sword",
-      "pts": 20,
+      "pts": 30,
       "text": "ADEPTUS ASTARTES model only. This model has the following weapon:\nImperium's Sword (melee): A 6, WS 2+, S 7, AP -3, D 3"
      }
     ],
@@ -26114,7 +26114,7 @@
       ],
       [
        "Deathwatch Allies",
-       "You can include DEATHWATCH units in your army, even though they do not have the same Chapter faction keyword as other units in your army. The combined points value of such units cannot exceed 500 points.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition KILL TEAM units can only contain enhancements taken from this detachment.\nThis an exception to the Space Marine Chapters Army Rules (pg156)."
+       "You can include up to one DEATHWATCH KILL TEAM unit and up to one DEATHWATCH CHARACTER unit in your army, even though they do not have the same Chapter faction keyword as other units in your army.\nWhen mustering your army, unless otherwise stated, you cannot select a DEATHWATCH model to be your WARLORD. In addition DEATHWATCH units can only contain enhancements taken from this detachment.\nThis is an exception to the Space Marine Chapters army rule, as well as to the specific Chapter restrictions listed in detachments."
       ]
      ]
     },
@@ -26127,18 +26127,6 @@
     ],
     "stratagems": [
      {
-      "name": "Blackstar Extraction",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
-     },
-     {
-      "name": "Kraken Rounds",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
-     },
-     {
       "name": "Dragonfire Rounds",
       "cp": 1,
       "category": null,
@@ -26149,6 +26137,18 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks (excluding [DEVASTATING WOUNDS] attacks) have [ANTI-non-VEHICLE 4+]."
+     },
+     {
+      "name": "Kraken Rounds",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase when a KILL TEAM unit is selected to shoot.\nTARGET: That KILL TEAM unit.\nEFFECT: Your unit's ranged attacks have:\nHave +6\" R.\nHave +1S."
+     },
+     {
+      "name": "Blackstar Extraction",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: End of your opponent's Fight phase.\nTARGET: One friendly unengaged KILL TEAM unit.\nEFFECT: Place your unit in strategic reserves."
      }
     ]
    },
@@ -26621,30 +26621,6 @@
     ],
     "stratagems": [
      {
-      "name": "Evasive Manoeuvres",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Ranged attacks that target your unit have -1 to wound rolls."
-     },
-     {
-      "name": "Mobile Lethality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES unit is selected to make an advance/fall-back move.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: That fall-back move does not prevent your unit from being eligible to shoot.\nYour unit's ranged attacks have [ASSAULT]."
-     },
-     {
-      "name": "Flawless Riders",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement/Charge phase, when a friendly ADEPTUS ASTARTES MOUNTED unit is selected to move or declares a charge.\nTARGET: That ADEPTUS ASTARTES MOUNTED unit.\nEFFECT: Your unit has MOBILE."
-     },
-     {
-      "name": "Spear Thrust and Sabre Swing",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks:\nHave [LETHAL HITS].\nOr: Have [LANCE].\nOr: If your unit has MOUNTED, have [LETHAL HITS] and [LANCE]."
-     },
-     {
       "name": "Withdraw and Regroup",
       "cp": 1,
       "category": null,
@@ -26655,6 +26631,30 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: Your opponent's Movement phase, when an enemy unit ends a move within 8\" of a friendly unengaged ADEPTUS ASTARTES INFANTRY/MOUNTED/SPEEDER unit.\nTARGET: That ADEPTUS ASTARTES INFANTRY/MOUNTED/SPEEDER unit.\nEFFECT: Your unit can make a normal move of up to D3+3\"."
+     },
+     {
+      "name": "Spear Thrust and Sabre Swing",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Fight phase, when a friendly ADEPTUS ASTARTES unit is selected to fight.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: Your unit's melee attacks:\nHave [LETHAL HITS].\nOr: Have [LANCE].\nOr: If your unit has MOUNTED, have [LETHAL HITS] and [LANCE]."
+     },
+     {
+      "name": "Flawless Riders",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement/Charge phase, when a friendly ADEPTUS ASTARTES MOUNTED unit is selected to move or declares a charge.\nTARGET: That ADEPTUS ASTARTES MOUNTED unit.\nEFFECT: Your unit has MOBILE."
+     },
+     {
+      "name": "Evasive Manoeuvres",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your opponent's Shooting phase, when an enemy unit targets a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Ranged attacks that target your unit have -1 to wound rolls."
+     },
+     {
+      "name": "Mobile Lethality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES unit is selected to make an advance/fall-back move.\nTARGET: That ADEPTUS ASTARTES unit.\nEFFECT: That fall-back move does not prevent your unit from being eligible to shoot.\nYour unit's ranged attacks have [ASSAULT]."
      }
     ]
    },
@@ -26684,6 +26684,12 @@
     ],
     "stratagems": [
      {
+      "name": "Sudden Onslaught",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
+     },
+     {
       "name": "Hurtling Targets",
       "cp": 1,
       "category": null,
@@ -26694,12 +26700,6 @@
       "cp": 1,
       "category": null,
       "text": "WHEN: End of the Fight phase.\nTARGET: One friendly ADEPTUS ASTARTES MOUNTED unit that was eligible to fight this phase.\nEFFECT: If your unit is unengaged, your unit can make a normal move.\nOr: If your unit is engaged, your unit can make a fall-back move."
-     },
-     {
-      "name": "Sudden Onslaught",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Movement phase, when a friendly ADEPTUS ASTARTES MOUNTED/SPEEDER unit is selected to make an advance move.\nTARGET: That ADEPTUS ASTARTES MOUNTED/SPEEDER unit.\nEFFECT: Your unit can change its advance rolls to a 6."
      }
     ]
    },
@@ -26819,16 +26819,16 @@
     ],
     "stratagems": [
      {
-      "name": "Point-Blank Brutality",
-      "cp": 1,
-      "category": null,
-      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
-     },
-     {
       "name": "For the Emperor!",
       "cp": 1,
       "category": null,
       "text": "WHEN: Command phase.\nTARGET: One friendly TACTICUS unit that is within range of an objective.\nEFFECT: Your unit has +1 OC until the end of the turn."
+     },
+     {
+      "name": "Point-Blank Brutality",
+      "cp": 1,
+      "category": null,
+      "text": "WHEN: Your Shooting phase, when a friendly engaged TACTICUS unit is selected to shoot.\nTARGET: That TACTICUS unit.\nEFFECT: Your unit's ranged attacks (excluding [BLAST] attacks) have:\n[CLOSE-QUARTERS].\n[IGNORES COVER]."
      },
      {
       "name": "Relentless Assault",
@@ -27537,7 +27537,7 @@
       ],
       [
        "Strength from Death",
-       "You can use the following rules:\nLethal Intent\nAt the end of your opponent's Shooting phase, if one or more YNNARI units from your army were destroyed this phase, select one YNNARI INFANTRY or YNNARI MOUNTED unit from your army that was within 6\" of your destroyed unit. That unit can make a Normal move of up to D6+1\"."
+       "You can use the following rules:\nLethal Intent\nAt the end of your opponent's Shooting phase, if one or more YNNARI units from your army were destroyed this phase, select one YNNARI INFANTRY or YNNARI MOUNTED unit from your army that was within 6\" of your destroyed unit. That unit can make a normal move of up to 7\"."
       ],
       [
        "Lethal Surge",
@@ -27588,7 +27588,7 @@
      },
      {
       "name": "Parting the Veil",
-      "cp": 2,
+      "cp": 1,
       "category": "Strategic Ploy",
       "text": "WHEN: Fight phase, just after an enemy unit has selected its targets.\nTARGET: One YNNARI unit from your army that was selected as the target of one or more of the attacking unit's attacks.\nEFFECT: Until the end of the phase, each time a model in your unit is destroyed, if that model has not fought this phase, do not remove it from play. The destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play."
      },
@@ -28346,11 +28346,5 @@
     ]
    }
   ]
- },
- "faction_versions": {
-  "adeptus-custodes": {
-   "app_version": "995",
-   "released": "2026-10-16"
-  }
  }
 }

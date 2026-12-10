@@ -56,6 +56,9 @@ def blocks(lines):
 def parse(text):
     raw = [l.strip() for l in text.split("\n")]
     L = [l for l in raw if l]
+    if "IN ARMY LISTS" in L and "STATS" in L:       # 40k.app list-popularity block (Dec 2026) after the last ability
+        L = L[:L.index("STATS")] + ["Become a supporter"]
+    L = [l for l in L if not l.startswith("Army lists, datasheets, rules and a battle tracker")]
     i0 = L.index("DATASHEET") - 1
     while L[i0].startswith("This is a LEGENDS"):
         i0 -= 1
@@ -155,6 +158,8 @@ def apply(fid, units, f_ds, stats, report):
         if d.get("inv"):
             new["inv"] = d["inv"]
         new["wa"] = d.get("wa") or new.get("wa") or []   # always a list: the app filters it (a missing key broke the stats view)
+        if d.get("ml"):                                   # per-model gear for units whose loadout the app text changes (Damned Legionnaires)
+            new["ml"] = json.loads(json.dumps(d["ml"]))
         new.setdefault("ml", [])
         if d.get("wo"):
             new["wo"] = d["wo"]

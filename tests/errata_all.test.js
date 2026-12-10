@@ -53,7 +53,8 @@ test("Imperium: Sororitas, Agents, Astra Militarum, Knights", () => {
   assert.match(enh("astra-militarum", "Combined Arms", "Drill Commander")[2], /TITANIC units/);
   assert.match(det("astra-militarum", "Recon Element").rule[1], /more than 12" from that enemy unit have Stealth until that unit has shot/);
   assert.match(det("astra-militarum", "Abhuman Auxiliaries").rule[1], /Enemy Position Identified \(Once per phase, per army\)/);
-  assert.match(det("astra-militarum", "Designation Force").rule[1], /within 24"\. That enemy unit is designated[\s\S]*Enemy Position Identified[\s\S]*RECON tag/);
+  assert.match(det("astra-militarum", "Designation Force").rule[1], /within 24"\. That enemy unit is designated[\s\S]*Enemy Position Identified/);
+  assert.doesNotMatch(det("astra-militarum", "Designation Force").rule[1], /RECON tag/);   // v1.7 (Update Log + GW app) dropped the detachment tag sentence
   assert.match(rule("imperial-knights", "Code Chivalric")[1], /you gain 1CP, or 2CP if you randomly selected/);
   for (const fid of ["imperial-knights", "chaos-knights"]) assert.match(rule(fid, "Super-heavy Walker")[1], /MOBILE keyword until that move ends/);
   assert.match(ab("imperial-knights", "Knight Castellan", "Ion Aegis (Aura)"), /ARMIGER units within 6" of this unit have Feel No Pain 6\+/);
@@ -124,7 +125,7 @@ test("Xenos: Aeldari, Genestealer Cults, Necrons, Orks, T'au, Tyranids", () => {
   assert.match(det("necrons", "Cursed Legion").rule[1], /NEKROSOR AMMENTAR models have Strategic Commander/);
   assert.match(ab("necrons", "Annihilation Barge", "Malevolent Arcing"), /after this model has shot/);
   assert.match(st("orks", "Runt Swarm", "Grot Shields")[5], /EFFECT: When an enemy unit is making attacks, at the end of the Hit Rolls step/);
-  assert.match(st("orks", "Wreckas", "Grab It")[5], /embark within a Transport/);
+  assert.match(st("orks", "Wreckas", "Grab It")[5], /embark within a Transport/i);
   assert.match(det("tau-empire", "Auxiliary Cadre").rule[1], /PATHFINDER TEAM[\s\S]*within 9" of this unit/);
   assert.match(st("tau-empire", "Auxiliary Cadre", "Alien Expertise")[5], /^WHEN: Your Movement phase, when a friendly KROOT\/VESPID STINGWINGS unit ends an advance move\.\n/);
   assert.match(st("tau-empire", "Kauyon", "Photon Grenades")[5], /subtract 1 from Charge rolls[\s\S]*RESTRICTION/);
