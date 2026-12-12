@@ -2900,3 +2900,53 @@ test("Configuration: an 'Army rules' row between Battle Size and Detachment for 
   assert.ok(k && k.open); assert.equal(k.querySelectorAll("[data-testid=katah]").length, 6);
   k.querySelector("summary").click(); assert.ok(!k.open, "collapsible");
 });
+
+test("Destroyer Ankh: bearer melee Attacks +2, unit Move +2, DESTROYER CULT on the bearer only", async () => {
+  const { w, d } = makeApp();
+  await until(() => d.querySelector(".lists-page"));
+  const C = w.MusterCore, S = w.Muster.S;
+  await until(() => S.ds);
+  const F = S.idx.factions.necrons;
+  const l = C.newList({ name: "Ankh", faction: "necrons", sub: "necrons", size: "strikeforce" });
+  l.dets = ["Cursed Legion"];
+  const lg = C.newEntry(F.units.Lychguard);
+  const ol = C.newEntry(F.units.Overlord);
+  ol.enh = { det: "Cursed Legion", name: "Destroyer Ankh" };
+  ol.attach = lg.uid;
+  l.entries.push(lg, ol);
+  S.lists.push(l);
+  await go(w, "#/list/" + l.id);
+  await until(() => d.querySelector(".editor"));
+  const open = async (uid) => {
+    click(w, d.querySelector(`[data-action=select-entry][data-uid="${uid}"]`));
+    return until(() => d.querySelector(".panel [data-testid=profiles]"));
+  };
+  const cell = (root, table, stat) => [...root.querySelectorAll(`[data-testid=${table}] [data-testid=emod][data-stat="${stat}"]`)];
+  let p = await open(ol.uid);
+  const move = p.querySelector('[data-testid=ds-stats] [data-testid=emod][data-stat="M"]');
+  assert.equal(move.dataset.base, '5"'); assert.equal(move.textContent, '7"');
+  const atk = cell(p, "ds-melee", "A");
+  assert.ok(atk.length >= 1 && atk.every((e) => +e.textContent === +e.dataset.base + 2), atk.map((e) => e.dataset.base + "->" + e.textContent).join());
+  assert.equal(cell(p, "ds-ranged", "A").length, 0, "ranged Attacks unchanged");
+  const str = cell(p, "ds-melee", "S");
+  assert.ok(str.length >= 1 && str.every((e) => e.classList.contains("det") && +e.textContent === +e.dataset.base + 2), "Cursed Legion +2 S now that the bearer is DESTROYER CULT");
+  const grants = [...p.querySelectorAll("[data-testid=kw-grant]")].map((e) => e.dataset.kw);
+  assert.deepEqual(grants, ["DESTROYER CULT"]);
+  assert.match(p.querySelector("[data-testid=kw-grant]").title, /bearer gains DESTROYER CULT/);
+  // datasheet window
+  click(w, d.querySelector(`[data-action=ds-pop][data-uid="${ol.uid}"]`));
+  const win = await until(() => d.querySelector(".modal [data-testid=datasheet]"));
+  assert.equal(win.querySelector('[data-testid=ds-stats] [data-testid=emod][data-stat="M"]').textContent, '7"');
+  assert.equal(win.querySelector("[data-testid=kw-grant]").dataset.kw, "DESTROYER CULT");
+  click(w, d.querySelector("[data-action=close-modal]"));
+  // the unit he leads: Move +2, Attacks unchanged, no DESTROYER CULT
+  p = await open(lg.uid);
+  const bm = p.querySelector('[data-testid=ds-stats] [data-testid=emod][data-stat="M"]');
+  assert.equal(bm.dataset.base, '5"'); assert.equal(bm.textContent, '7"');
+  assert.match(bm.title, /Destroyer Ankh/);
+  assert.equal(cell(p, "ds-melee", "A").length, 0, "bodyguard Attacks unchanged");
+  assert.equal(p.querySelector("[data-testid=kw-grant]"), null);
+  click(w, d.querySelector("[data-action=export]"));
+  const exp = await until(() => d.querySelector("[data-testid=export-text]"));
+  assert.match(exp.value, /Destroyer Ankh — DESTROYER CULT \(bearer\)/);
+});

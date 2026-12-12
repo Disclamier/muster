@@ -418,6 +418,8 @@ button.kwc {
 td.kw, .ds-kws, .ab-chips { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 td.kw { align-items: center; }
 button.kwc.tip { min-height: 22px; padding: 0 1px; }
+button.kwc.grant { border: 1.5px solid #19b6d4; background: rgba(25,182,212,.12); border-radius: 3px; padding: 0 4px; font-weight: 700; }
+button.kwc.grant.cond { border-style: dashed; background: rgba(25,182,212,.06); }
 button.kwc.tip:hover, button.kwc.tip:focus-visible { background: color-mix(in srgb, var(--cost) 16%, transparent); }
 button.kwc.tip[aria-expanded="true"] { background: color-mix(in srgb, var(--cost) 22%, transparent); }
 button.kwc.tip:focus-visible { outline: 2px solid var(--cost); outline-offset: 1px; }

@@ -881,7 +881,8 @@
         for (const l of row.loLines || []) L.push(`  • ${loadoutText(l)}`);
         if (row.attachedTo) L.push(`  • ${attachText(row, c)}`);
         if (ledText(row)) L.push(`  • ${ledText(row)}`);
-        if (row.enhName) L.push(`  • Enhancement: ${row.enhName} (+${row.enh} pts)`);
+        if (row.enhName) L.push(`  • Enhancement: ${row.enhName} (+${row.enh} pts)${kwGrantNote(F, row)}`);
+        else { const note = kwGrantNote(F, row); if (note) L.push(`  • Keywords:${note.replace(/^ —/, "")}`); }
         for (const g of gearList(row)) L.push(`  • ${g}`);
         if (e.note) L.push(`  • ${e.note}`);
       }
@@ -993,7 +994,8 @@
           else for (const g of l.gear) L.push(`  • ${g.count}x ${g.name}`);
         }
         for (const g of gearList(r)) L.push(`  • ${/^\d+x /.test(g) ? g : "1x " + g}`);
-        if (r.enhName) L.push(`  • Enhancement: ${r.enhName}`);
+        if (r.enhName) L.push(`  • Enhancement: ${r.enhName}${kwGrantNote(X.F, r)}`);
+        else { const note = kwGrantNote(X.F, r); if (note) L.push(`  • Keywords:${note.replace(/^ —/, "")}`); }
         if (r.entry.note) L.push(`  • ${r.entry.note}`);
         L.push("");
       }
@@ -1025,7 +1027,8 @@
       L.push(`${r.charSlot ? `Char${r.charSlot}: ` : ""}${modelCount(r)}x ${r.name} (${r.base + r.wargear + r.addons} pts): ${gear.join(", ")}`.replace(/: $/, ""));
       if (r.attachedTo) L.push(attachText(r, X.c));
       if (ledText(r)) L.push(ledText(r));
-      if (r.enhName) L.push(`Enhancement: ${r.enhName} (+${r.enh} pts)`);
+      if (r.enhName) L.push(`Enhancement: ${r.enhName} (+${r.enh} pts)${kwGrantNote(X.F, r)}`);
+      else { const note = kwGrantNote(X.F, r); if (note) L.push(`Keywords:${note.replace(/^ —/, "")}`); }
     }
     for (const r of X.c.entries.filter((x) => x.missing)) L.push(`${r.name} (not in current MFM)`);
     return L.join("\n") + "\n";
@@ -1042,7 +1045,8 @@
         L.push(l.name ? `${l.count} with ${g}${(r.loLines.length > 1) ? ` (${l.name})` : ""}` : `• ${g}`); }
       const gear = gearList(r); if (gear.length) L.push(`• ${gear.join(", ")}`);
       if (r.entry.note) L.push(`• ${r.entry.note}`);
-      if (r.enhName) L.push(`Enhancement: ${r.enhName} (+${r.enh} pts)`);
+      if (r.enhName) L.push(`Enhancement: ${r.enhName} (+${r.enh} pts)${kwGrantNote(X.F, r)}`);
+      else { const note = kwGrantNote(X.F, r); if (note) L.push(`Keywords:${note.replace(/^ —/, "")}`); }
       L.push("");
     }
     return L.join("\n");
@@ -1228,6 +1232,7 @@
       const u = r.unit; const dsu = fds && u ? fds.units[u.n] : null;
       const role = u ? u.r : "Other";
       const cats = [role, ...((u && u.kw) || []).filter((k) => k !== role)];
+      if (X.F && u) for (const g of entryKeywordGrants(X.F, r)) if (!g.cond && !cats.some((c) => norm(c) === norm(g.kw))) cats.push(g.kw);
       cats.push(`Faction: ${(u && u.fk) || X.factionName}`);
       if (r.entry.warlord) cats.push("Warlord");
       if (!u || !dsu) issues.push(`${r.name}: no datasheet in Muster's data – exported by name only (no stats/weapons)`);
@@ -1817,7 +1822,8 @@
      have +1 S and AP', 'This unit has +2" M', '5+ invulnerable save'. Hit/Wound roll modifiers are not
      characteristics and are ignored; effects on enemy/other friendly units and on attacks made against the bearer
      are ignored. Mods in a sentence with a condition (while/if/each time/once per battle/until/'instead'/'Or:')
-     are marked cond (with the sentence as the condition). Display only: points and exports never change. */
+     are marked cond (with the sentence as the condition). Points never change. A printed or exported list names
+     keywords the enhancement grants on that enhancement's line. */
   const EM_STAT = { attacks: "A", strength: "S", damage: "D", "armour penetration": "AP", "weapon skill": "WS", "ballistic skill": "BS", range: "RANGE",
     toughness: "T", wounds: "W", move: "M", movement: "M", leadership: "LD", "objective control": "OC", save: "SV" };
   const EM_ABBR = { A: "A", S: "S", D: "D", AP: "AP", WS: "WS", BS: "BS", T: "T", W: "W", M: "M", OC: "OC", LD: "LD", SV: "SV" };
@@ -1872,6 +1878,27 @@
     if (/models? in (?:that|the bearer's|this|its) unit|equipped by models|\bthis unit\b|bearer's unit (?:have|has)\b/i.test(ctx)) return "unit";
     return "model";
   }
+  /* One sentence can change the bearer and the unit separately ('... of models in the bearer's unit and add 2 to ...
+     equipped by the bearer'). Scope and weapon filters are read from the clause that contains the change.
+     'those/such weapons' keeps the previous clause's subject. A clause with no subject of its own ('Add 3 to the
+     Strength and add 1 to the Attacks characteristics of the bearer's melee weapons') keeps the shared tail. */
+  function emWindow(ctx, at) {
+    const re = /\s+and\s+(?=(?:add|subtract|improve|worsen|increase)\b)/gi;
+    const cuts = [0]; let m;
+    while ((m = re.exec(ctx))) cuts.push(m.index);
+    cuts.push(ctx.length);
+    let i = 0;
+    for (; i < cuts.length - 1; i++) if (at < cuts[i + 1]) break;
+    const clause = ctx.slice(cuts[i], cuts[i + 1]);
+    const prev = i > 0 ? ctx.slice(cuts[i - 1], cuts[i]) : "";
+    // a leading 'While the bearer's unit is Righteous, ...' is the condition, not the effect's subject
+    const bare = clause.replace(/(?:^|:\s*)(?:or:\s*)?(?:if|while|when)\b[^,]*,\s*/gi, " ");
+    const anaphor = /\b(?:those|such|these)\s+(?:weapons?|attacks?)\b/i.test(bare) && !/\b(?:bearer|this model|this unit|models in)\b/i.test(bare);
+    if (anaphor && prev) return prev + " " + clause;
+    const own = /\b(?:characteristic of|equipped by|bearer's|the bearer|this model|this unit|models in)\b/i.test(bare);
+    if (!own && cuts[i + 1] < ctx.length) return ctx.slice(cuts[i]);
+    return clause;
+  }
   function enhStatMods(text, opt) {
     opt = opt || {};
     const mods = [];
@@ -1887,8 +1914,9 @@
       m.cond = cond ? ((lead ? lead + " … " : "") + sen.s.replace(/^or:\s*/i, "")) : null;
       if (m.stat === "RANGE" && /abilit/i.test(sen.s) && !/weapon/i.test(sen.s)) return;
       if (/\bselect one\b/i.test(sen.ctx)) m.pick = true;
-      if (EM_WEAPON.has(m.stat)) { m.filter = emWeaponFilter(sen.ctx, opt.wp); if (pick && !m.filter.name && /that weapon/i.test(sen.ctx)) { m.filter.name = pick; m.pick = true; } }
-      m.scope = emScope(sen.ctx, m.stat);
+      const local = emWindow(sen.ctx, sen.ctx.length - sen.s.length + (at || 0));
+      if (EM_WEAPON.has(m.stat)) { m.filter = emWeaponFilter(local, opt.wp); if (pick && !m.filter.name && /that weapon/i.test(sen.ctx)) { m.filter.name = pick; m.pick = true; } }
+      m.scope = emScope(local, m.stat);
       if (m.stat === "INV" && /against (ranged|melee) attacks/i.test(sen.s)) m.cond = sen.s;
       Object.defineProperty(m, "_ctx", { value: sen.ctx }); Object.defineProperty(m, "_gate", { value: sen.gate || "" }); Object.defineProperty(m, "_last", { value: sen.lastKw || "" });
       if (!mods.some((x) => x.stat === m.stat && x.v === m.v && x.op === m.op && x.cond === m.cond)) mods.push(m);
@@ -1931,6 +1959,34 @@
     // a conditional 'instead' / 'Or:' variant of an unconditional mod is an alternative, not cumulative
     for (const x of mods) { const b = mods.find((y) => !y.cond && y.stat === x.stat); if (x.cond && b) { x.alt = true; x.scope = b.scope; } }
     return mods.filter((x) => x.stat);
+  }
+  /* Keywords an enhancement gives the bearer or the bearer's unit ('The bearer has the DESTROYER CULT keyword',
+     'Models in the bearer's unit have the SOUL FORGE keyword'). scope is 'model' (the bearer only) or 'unit'.
+     A conditional lead-in marks cond; 'Faction keyword' swaps are not unit keywords. */
+  function enhKeywordGrants(text) {
+    const out = [];
+    const subRe = /\b(models in (?:the bearer's|this|its) unit|the bearer's unit|this unit|the bearer|this model)\s+(?:has|have|gains?)\b/gi;
+    const kwRe = /\bthe\s+([A-Z][A-Za-z'’+-]*(?:\s+[A-Z][A-Z'’+-]*)*)\s+keyword\b/g;
+    for (const sen of emSentences(text)) {
+      if (/\bfaction keyword\b/i.test(sen.s)) continue;
+      let sub;
+      const sr = new RegExp(subRe.source, "gi");
+      while ((sub = sr.exec(sen.s))) {
+        const who = sub[1];
+        const scope = /unit/i.test(who) && !/^the bearer|^this model/i.test(who) ? "unit" : "model";
+        const rest = sen.s.slice(sub.index + sub[0].length);
+        let km; const kr = new RegExp(kwRe.source, "g");
+        while ((km = kr.exec(rest))) {
+          const kw = km[1].replace(/\s+/g, " ").trim();
+          if (!kw || /faction$/i.test(kw)) continue;
+          const at = sub.index;
+          const pre = sen.ctx.slice(0, sen.ctx.length - sen.s.length + at);
+          const cond = EM_COND.test(pre) || sen.gate ? sen.s : null;
+          if (!out.some((x) => x.kw.toUpperCase() === kw.toUpperCase() && x.scope === scope)) out.push({ kw, scope, cond });
+        }
+      }
+    }
+    return out;
   }
   /* apply one mod to a characteristic value string ("3+", "6\"", "-1", "D6+1", "2") -> new string, or null */
   function applyStatMod(stat, val, mod) {
@@ -2035,6 +2091,25 @@
     scan("*", M.unit);
     return out;
   }
+  /* keyword grants on this entry: its own enhancement (bearer and unit), plus unit-scoped grants from Leaders attached to it.
+     [{kw, scope, cond, enh, via}] */
+  function entryKeywordGrants(F, r) {
+    const out = [];
+    const of = (x, unitOnly) => {
+      const en = x && x.entry && x.entry.enh; if (!en || !F) return;
+      const d = F.dets[en.det]; const e = d && d.enh.find((y) => y[0] === en.name); if (!e || !e[2]) return;
+      for (const g of enhKeywordGrants(e[2])) if (!unitOnly || g.scope === "unit") out.push(Object.assign({ enh: e[0], via: unitOnly ? x.name || (x.unit && x.unit.n) : null }, g));
+    };
+    of(r, false);
+    for (const x of (r && r.attached) || []) of(x, true);
+    return out;
+  }
+  /* printed/exported lists: keywords this row gains, after the enhancement name */
+  function kwGrantNote(F, r) {
+    const gs = entryKeywordGrants(F, r).filter((g) => !g.cond);
+    if (!gs.length) return "";
+    return " — " + gs.map((g) => `${g.kw} (${g.scope === "unit" ? "unit" : "bearer"})`).join(", ");
+  }
   function entryStatMods(F, r, dets, wp) {
     const out = [];
     const of = (x, unitOnly) => {
@@ -2056,11 +2131,14 @@
       if (nModels <= 1 || m.scope === "unit" || g.n >= nModels) out.push(Object.assign({ enh: label, src: "gear", via: null }, m));
       else if (m.stat && !m.filter && !m.cond) out.push(Object.assign({ enh: label, src: "gear", via: null }, m, { cond: `only the ${g.n} of ${nModels} models with ${g.name}` }));
     }
-    // a picked Mark of Chaos is a keyword ('excluding KHORNE units' then skips a Khorne Daemon Prince)
+    // a picked Mark of Chaos is a keyword ('excluding KHORNE units' then skips a Khorne Daemon Prince).
+    // so is a keyword the entry's enhancement grants ('the bearer has the DESTROYER CULT keyword')
     const marks = gear.filter((g) => /^marks? of chaos$/i.test(g.slot)).map((g) => g.name);
+    const granted = entryKeywordGrants(F, r).filter((g) => !g.cond).map((g) => g.kw);
     for (const dn of dets || []) {
       const d = F && F.dets[dn]; if (!d || !r || !r.unit) continue;
-      const u = marks.length ? Object.assign({}, r.unit, { kw: (r.unit.kw || []).concat(marks) }) : r.unit;
+      const extra = marks.concat(granted);
+      const u = extra.length ? Object.assign({}, r.unit, { kw: (r.unit.kw || []).concat(extra) }) : r.unit;
       for (const m of detStatMods(d, wp)) if (detModEligible(m, u, F)) out.push(Object.assign({ enh: `${d.n} – ${d.rule[0]}`, src: "det", via: null }, m, { scope: "unit" }));
     }
     return out;
@@ -2984,7 +3062,7 @@
     return kwGenericUnitText(folded, opts.unitName);
   }
 
-  return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, keywordText, KW_WEAPON_EXTRAS, KW_CATEGORY, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
+  return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, enhKeywordGrants, entryKeywordGrants, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, keywordText, KW_WEAPON_EXTRAS, KW_CATEGORY, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
     minCost, unitLimit, battlelineGrants, detBattlelineRules, isCharacter, isEpicHero, isBattleline, isTransport, newList, newEntry, calcList, searchUnits,
     diffData, diffLists, costSummary, listToText, exportLists, importLists, duplicateList,
     EXPORT_FORMATS, exportText, exportYellowscribe, exportYellowscribeRosz, ysCodeFrom, ysResolveGear, zipStore, crc32, discordBlocks, toMarkdown, b64urlEncode, b64urlDecode, shareableList, listFromShareable };
