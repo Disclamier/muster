@@ -34,7 +34,7 @@ def get(u, js="document.body ? document.body.innerText : ''"):
 res={}
 # the app data version the pages show (latest entry of the site's update log)
 t,_=get('https://www.40k.app/factions/updates')
-m=re.search(r'VERSION (\d+)\s*\nReleased (\d{4}-\d\d-\d\d)', t)
+m=re.search(r'VERSION ([\d.]+)\s*\nReleased (\d{4}-\d\d-\d\d)', t)
 json.dump({'version': m.group(1) if m else None, 'released': m.group(2) if m else None}, open(f'{OUT}/version.json','w'))
 print('app data version', m.group(1) if m else '?', m.group(2) if m else '?', flush=True)
 for fid in ids:

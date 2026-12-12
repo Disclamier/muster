@@ -97,7 +97,7 @@ def parse(path):
             "Become a supporter and remove ads",
             "Warhammer game guides", "Tabletop game accessories", "Multiplayer game platform",
             "Warhammer strategy guides",
-            "Warhammer 40k rules", "Games Workshop products", "Warhammer 40k factions"}  # 40k.app ad lines (Oct 12/17/19/26, Nov 2, Dec 10 2026)
+            "Warhammer 40k rules", "Games Workshop products", "Warhammer 40k factions", "Plan Growth", "Stratagem", "Stratagems"}  # 40k.app ad lines (Oct 12/17/19/26, Nov 2, Dec 10 2026)
     L = [l for l in L if l not in SHOP]                 # shop-link block the site inserts between sections
     i = L.index("CREATE LIST")
     hdr = L[:i]

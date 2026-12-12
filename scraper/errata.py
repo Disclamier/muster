@@ -23,7 +23,7 @@ Space Marine chapter faction). Per faction:
   inv             {unit: "4+"}                      invulnerable save
   tr              {unit: edit}                      transport capacity text
   lo_m            {unit: {model: [min, max]}}       unit composition (model counts)
-  wp              {unit|"*": {weapon: {"prof": {profile|"*": {r,a,bs,s,ap,d,kw,kw_add,kw_rm}}, "set": [profiles]}}}
+  wp              {unit|"*": {weapon: {"prof": {profile|"*": {r,a,bs,s,ap,d,kw,kw_add,kw_rm}}, "set": [profiles], "n": new name}}}
                   profile = [name|null, range, A, BS/WS, S, AP, D, [keywords]]
   ds_alias        {unit: source unit}               give a unit with no datasheet the datasheet/keywords/loadout of another
   dets            {detachment: {"rule": edit, "st": {name: edit}, "enh": {name: edit}}}
@@ -130,7 +130,9 @@ PF = {"r": 1, "a": 2, "bs": 3, "s": 4, "ap": 5, "d": 6}
 
 def _wp_apply(w, spec):
     """Edit one datasheet weapon [name, r|m, [profiles]] -> status."""
-    before = json.dumps(w[2])
+    before = json.dumps(w[2]) + "|" + w[0]
+    if "n" in spec:
+        w[0] = spec["n"]                              # weapon renamed
     if "set" in spec:
         w[2] = json.loads(json.dumps(spec["set"]))
     for pn, pe in (spec.get("prof") or {}).items():
@@ -152,7 +154,7 @@ def _wp_apply(w, spec):
             while len(p) < 8:
                 p.append(None)
             p[7] = kws
-    return "applied" if json.dumps(w[2]) != before else "already"
+    return "applied" if json.dumps(w[2]) + "|" + w[0] != before else "already"
 
 
 def _entries(fid):
@@ -340,7 +342,7 @@ def apply(fid, units, dets, f_ds, f_rules, stats, report=None):
                     _bump(stats, rep, f"*/{wn}", False, where)
                 for m in names:
                     d = DS(m)
-                    w = next((w for w in (d or {}).get("wp") or [] if _k(w[0]) == _k(wn)), None)
+                    w = next((w for w in (d or {}).get("wp") or [] if _k(w[0]) in (_k(wn), _k(spec.get("n")))), None)
                     _bump(stats, rep, f"{m}/{wn}", _wp_apply(w, spec) if w is not None else False, where)
         # ---- detachments
         D = {_k(d["n"]): d for d in dets}

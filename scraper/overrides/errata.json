@@ -1,5 +1,5 @@
 {
- "note": "Official errata from the GW rules site Update Log (https://40k-rules.warhammer-community.com/en/update-log), applied by scraper/errata.py until the Warhammer 40,000 app export carries it. Text transcribed from the Update Log; bullets as ■. Also corrects the Legends Sorcerer on Bike / on Disc of Tzeentch / on Steed of Slaanesh Combi-weapon BS to 4+ (secondary source had 2+; GW Legends datasheets = New Recruit wh40k-11e = Wahapedia 11e all print BS 4+, like every other Legends Chaos Lord/Sorcerer mount).",
+ "note": "Official errata from the GW rules site Update Log (https://40k-rules.warhammer-community.com/en/update-log), applied by scraper/errata.py until the Warhammer 40,000 app export carries it. Text transcribed from the Update Log; bullets as ■. Also corrects the Legends Sorcerer on Bike / on Disc of Tzeentch / on Steed of Slaanesh Combi-weapon BS to 4+ (secondary source had 2+; GW Legends datasheets = New Recruit wh40k-11e = Wahapedia 11e all print BS 4+, like every other Legends Chaos Lord/Sorcerer mount). Dec 12 2026: also carries 40k.app v1008 'Rules Updated' unit-page values the Update Log does not list (confirmed against Wahapedia 11e where it has the page): Exalted Sorcerer force weapon, Lord of Poxes / Lord Exultant / Lord Invocatus pistols, Lord Exultant power fist, Questoris Magaera/Styrix reaper chainsword (matches the Update Log Weapon Updates of the other Knights), Ancient in Terminator Armour weapon S, Gorkanaut Rokkit launcha S, Vyper bright lance range, and the Reave-captain, Berehk, Trazyn, Swooping Predator, Fulgrim and Techmarine ability texts.",
  "versions": {
   "v1.7": {
    "adepta-sororitas": {
@@ -249,6 +249,15 @@
          "ap": "-2",
          "d": "2",
          "kw": []
+        }
+       }
+      }
+     },
+     "Vyper": {
+      "Bright Lance": {
+       "prof": {
+        "": {
+         "r": "36\""
         }
        }
       }
@@ -896,6 +905,30 @@
         }
        }
       }
+     },
+     "Chaos Questoris Knight Magaera": {
+      "Reaper chainsword": {
+       "prof": {
+        "strike": {
+         "a": "5"
+        },
+        "sweep": {
+         "a": "15"
+        }
+       }
+      }
+     },
+     "Chaos Questoris Knight Styrix": {
+      "Reaper chainsword": {
+       "prof": {
+        "strike": {
+         "a": "5"
+        },
+        "sweep": {
+         "a": "15"
+        }
+       }
+      }
      }
     }
    },
@@ -945,6 +978,11 @@
       "Lord of Chaos": {
        "n": "Tactical Leader",
        "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     },
+     "Red Corsairs Reave-captain": {
+      "Raider's Due": {
+       "t": "When this unit declares a charge, if an enemy unit within range of an objective is within 12\" of this unit, you can use this ability. If you do:\n■ This unit can re-roll that charge roll.\n■ This unit must end that charge move engaged with one or more of those enemy units."
       }
      }
     },
@@ -1330,7 +1368,21 @@
       }
      }
     },
-    "dets": {}
+    "dets": {},
+    "wp": {
+     "Lord of Poxes": {
+      "Plasma pistol": {
+       "prof": {
+        "standard": {
+         "bs": "2+"
+        },
+        "supercharge": {
+         "bs": "2+"
+        }
+       }
+      }
+     }
+    }
    },
    "deathwatch": {
     "wp": {
@@ -1467,6 +1519,42 @@
       "Lord Exultant",
       "Lucius the Eternal"
      ]
+    },
+    "wp": {
+     "Lord Exultant": {
+      "Bolt pistol": {
+       "prof": {
+        "": {
+         "bs": "2+"
+        }
+       }
+      },
+      "Plasma pistol": {
+       "prof": {
+        "standard": {
+         "bs": "2+"
+        },
+        "supercharge": {
+         "bs": "2+"
+        }
+       }
+      },
+      "Power fist": {
+       "prof": {
+        "": {
+         "a": "5",
+         "bs": "2+"
+        }
+       }
+      }
+     }
+    },
+    "ab": {
+     "Fulgrim": {
+      "Beguiling Form": {
+       "t": "Each time a model makes an attack that targets this model, subtract 1 from the Hit roll."
+      }
+     }
     }
    },
    "genestealer-cults": {
@@ -2158,6 +2246,30 @@
         }
        }
       }
+     },
+     "Questoris Knight Magaera": {
+      "Reaper chainsword": {
+       "prof": {
+        "strike": {
+         "a": "5"
+        },
+        "sweep": {
+         "a": "15"
+        }
+       }
+      }
+     },
+     "Questoris Knight Styrix": {
+      "Reaper chainsword": {
+       "prof": {
+        "strike": {
+         "a": "5"
+        },
+        "sweep": {
+         "a": "15"
+        }
+       }
+      }
      }
     }
    },
@@ -2181,6 +2293,11 @@
       "Grim Efficiency": {
        "n": "Tactical Leader",
        "t": "(Once per battle round, per army): When you target this unit with a core stratagem, that use is -1 CP."
+      }
+     },
+     "Berehk Stornbröw": {
+      "Relentless Avalanche": {
+       "t": "You can target this unit with the Heroic Intervention stratagem, regardless of any other uses of that stratagem this phase. If you do:\n■ That use is -1 CP.\n■ That use does not prevent any uses of that stratagem on other units this phase."
       }
      }
     },
@@ -2263,12 +2380,28 @@
       "Malevolent Arcing": {
        "t": "In your Shooting phase, after this model has shot, select up to one enemy unit hit by an attack made by this model's Twin Tesla Destructor this phase. Roll one D6 for that enemy unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by arcing energies; after resolving all of this model's attacks against the target unit, each unit struck by arcing energies suffers D3 mortal wounds."
       }
+     },
+     "Trazyn the Infinite": {
+      "Ancient Collector": {
+       "t": "While this model is leading a unit, at the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase."
+      }
      }
     },
     "dets": {}
    },
    "orks": {
-    "dets": {}
+    "dets": {},
+    "wp": {
+     "Gorkanaut": {
+      "Rokkit Launcha": {
+       "prof": {
+        "Blasta": {
+         "s": "5"
+        }
+       }
+      }
+     }
+    }
    },
    "space-marines": {
     "kw": {
@@ -2288,7 +2421,30 @@
       ]
      }
     },
-    "dets": {}
+    "dets": {},
+    "wp": {
+     "Ancient in Terminator Armour": {
+      "Master-crafted Power Weapon": {
+       "prof": {
+        "": {
+         "s": "5"
+        }
+       }
+      }
+     }
+    },
+    "ab": {
+     "Techmarine": {
+      "Techmarine": {
+       "sub": [
+        [
+         "this unit has Lone Operative",
+         "this model has Lone Operative"
+        ]
+       ]
+      }
+     }
+    }
    },
    "space-wolves": {
     "ab": {
@@ -2444,6 +2600,28 @@
       "enh": {
        "Umbralefic Crystal": {
         "t": "THOUSAND SONS model only. (Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do:\n■ If this unit is on the battlefield, place this unit in strategic reserves.\n■ This unit has Deep Strike until the start of your next Shooting phase.\n■ This unit must make an ingress move in your next Movement phase (including in your first turn)."
+       }
+      }
+     }
+    },
+    "wp": {
+     "Exalted Sorcerer": {
+      "Force weapon": {
+       "prof": {
+        "": {
+         "a": "5",
+         "bs": "2+"
+        }
+       }
+      }
+     },
+     "Exalted Sorcerer on Disc of Tzeentch": {
+      "Force weapon": {
+       "prof": {
+        "": {
+         "a": "5",
+         "bs": "2+"
+        }
        }
       }
      }
@@ -2762,6 +2940,22 @@
       },
       "Unleash Wrath": {
        "t": "At the end of your opponent's Movement phase, you can select one enemy unit that was set up on the battlefield within 12\" of this model this phase; this model can then either:\n■ Shoot at that unit, but only if it is an eligible target.\n■ Declare a charge. This unit must end that charge move engaged with the enemy unit you selected."
+      }
+     },
+     "Daemon Prince of Khorne with wings": {
+      "Swooping Predator": {
+       "t": "Each time this model ends a Normal move, you can select one enemy unit that it moved over during that move and roll six D6: for each 4+, that enemy unit suffers 1 mortal wound."
+      }
+     }
+    },
+    "wp": {
+     "Lord Invocatus": {
+      "Bolt pistol": {
+       "prof": {
+        "": {
+         "bs": "4+"
+        }
+       }
       }
      }
     }
