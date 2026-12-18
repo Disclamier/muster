@@ -70,3 +70,81 @@ test("count: stat-modifying enhancements across all armies", () => {
   }
   assert.ok(n >= 140 && cond >= 30, `${n} stat-modifying (${cond} only conditional)`);
 });
+
+test("a sentence can change the bearer and the unit separately", () => {
+  // Destroyer Ankh: unit Move, bearer melee Attacks. The two clauses share one sentence.
+  assert.deepEqual(sig(C.enhStatMods(enh("necrons", "Cursed Legion", "Destroyer Ankh"))), ["m:A+2/m", "u:M+2"]);
+  // Master Artisan: bearer Wounds, the unit's Toughness (was both treated as the unit)
+  assert.deepEqual(sig(C.enhStatMods(enh("drukhari", "Covenite Coterie", "Master Artisan"))), ["m:W+1", "u:T+1"]);
+  // 'those/such weapons' keeps the subject of the clause before it
+  assert.deepEqual(sig(C.enhStatMods(enh("adeptus-mechanicus", "Eradication Cohort", "Belicosa-class Capacitor Vanes"))), ["u:RANGE+6/r", "u:S+1/r"]);
+  assert.deepEqual(sig(C.enhStatMods(enh("adeptus-mechanicus", "Eradication Cohort", "Omnissiah's Fury"))), ["m:A+2/m", "m:AP+1/m", "m:D+1/m"]);
+  assert.deepEqual(sig(C.enhStatMods(enh("aeldari", "Serpent's Brood", "Weavers' Wail"))), ["m:A+1/m", "m:S+3/m"]);
+  assert.deepEqual(sig(C.enhStatMods(enh("adepta-sororitas", "Champions of Faith", "Mark of Devotion"))), ["alt:m:A+2/m", "cond:m:D+1/m", "m:A+1/m"]);
+});
+
+test("enhancements grant keywords to the bearer or to the bearer's unit", () => {
+  const kw = (f, d, n) => C.enhKeywordGrants(enh(f, d, n)).map((g) => `${g.scope[0]}:${g.kw}${g.cond ? "?" : ""}`);
+  assert.deepEqual(kw("necrons", "Cursed Legion", "Destroyer Ankh"), ["m:DESTROYER CULT"]);
+  assert.deepEqual(kw("necrons", "Cursed Legion", "Murdermind"), ["m:DESTROYER CULT"]);
+  assert.deepEqual(sig(C.enhStatMods(enh("necrons", "Cursed Legion", "Murdermind"))), ["m:M+3"]);
+  assert.deepEqual(kw("adepta-sororitas", "Penitent Host", "Catechism of Divine Penitence"), ["m:PENITENT"]);
+  assert.deepEqual(kw("adeptus-mechanicus", "Eradication Cohort", "Martial Signatum Amplificator"), ["u:SKITARII"]);
+  assert.deepEqual(kw("chaos-space-marines", "Cult of the Arkifane", "Cybinfernal Font"), ["u:SOUL FORGE"]);
+  assert.deepEqual(kw("astra-militarum", "Steel Hammer", "Battalion Commander"), ["m:Officer"]);
+  assert.deepEqual(kw("tyranids", "Subterranean Assault", "Trygon Prime"), ["m:SYNAPSE"]);
+  assert.deepEqual(kw("tau-empire", "Retaliation Cadre", "Internal Grenade Racks"), ["m:GRENADES"]);
+  // not a standing grant: another unit, and only while attached
+  assert.deepEqual(kw("adeptus-mechanicus", "Haloscreed Battleclade", "Transoracular Dyad Wafers"), []);
+  // a faction-keyword swap is not a unit keyword
+  assert.deepEqual(kw("world-eaters", "Khorne Daemonkin", "Disciple of Khorne"), []);
+  const where = [];
+  for (const f of P.factions) for (const d of f.dets) for (const e of d.enh) if (e[0] === "Destroyer Ankh") where.push(`${f.id}/${d.n}`);
+  assert.deepEqual(where, ["necrons/Cursed Legion"]);
+});
+
+test("Destroyer Ankh on an Overlord: bearer Attacks and DESTROYER CULT, the unit's Move, not the bodyguard's Attacks", () => {
+  const I = C.indexData(P);
+  const F = I.factions.necrons;
+  const l = C.newList({ name: "Ankh", faction: "necrons", sub: "necrons", size: "strikeforce" });
+  l.dets = ["Cursed Legion"];
+  const lg = C.newEntry(F.units.Lychguard);
+  const ol = C.newEntry(F.units.Overlord);
+  ol.enh = { det: "Cursed Legion", name: "Destroyer Ankh" };
+  ol.attach = lg.uid;
+  l.entries.push(lg, ol);
+  const c = C.calcList(l, I);
+  const lord = c.entries.find((e) => e.name === "Overlord");
+  const body = c.entries.find((e) => e.name === "Lychguard");
+  const lm = C.entryStatMods(F, lord, ["Cursed Legion"]);
+  const bm = C.entryStatMods(F, body, ["Cursed Legion"]);
+  assert.equal(C.statWithMods("M", '5"', lm).v, '7"');
+  assert.equal(C.statWithMods("A", "4", lm.filter((m) => C.weaponMatches(m, "m", "Overlord's blade", []))).v, "6");
+  assert.equal(C.statWithMods("A", "1", lm.filter((m) => C.weaponMatches(m, "r", "Tachyon arrow", []))), null, "ranged Attacks unchanged");
+  // gaining DESTROYER CULT makes Cursed Legion's +2 S apply to the bearer's weapons, not the bodyguard's
+  const lordS = lm.filter((m) => m.stat === "S" && !m.cond);
+  assert.equal(lordS.length, 1); assert.equal(lordS[0].src, "det");
+  assert.equal(C.statWithMods("S", "8", lordS).v, "10");
+  assert.equal(C.statWithMods("M", '5"', bm).v, '7"', "the unit the bearer leads");
+  assert.equal(C.statWithMods("A", "2", bm.filter((m) => C.weaponMatches(m, "m", "Warscythe", []))), null);
+  assert.equal(bm.filter((m) => m.stat === "S" && !m.cond).length, 0);
+  assert.deepEqual(C.entryKeywordGrants(F, lord).map((g) => g.kw), ["DESTROYER CULT"]);
+  assert.deepEqual(C.entryKeywordGrants(F, body), []);
+  const det = F.dets["Cursed Legion"];
+  const plain = C.unitStratagems(F.units.Overlord, F, [det], []);
+  const named = plain.groups[0].items.map((x) => x.s[0]);
+  assert.ok(!named.includes("Image of Death"), "Overlord is not DESTROYER CULT until the enhancement");
+  const granted = Object.assign({}, lord.unit, { kw: lord.unit.kw.concat(["DESTROYER CULT"]) });
+  const withKw = C.unitStratagems(granted, F, [det], []).groups[0].items.map((x) => x.s[0]);
+  assert.ok(withKw.includes("Image of Death"));
+  const DS = require(path.join(__dirname, "../app/data/datasheets.json"));
+  const cats = [...C.exportYellowscribe(l, I, DS, {}).xml.matchAll(/<category [^>]*name="([^"]*)"/g)].map((m) => m[1]);
+  assert.equal(cats.filter((c) => c === "DESTROYER CULT").length, 1, "Yellowscribe keyword list: the bearer only");
+  for (const fmt of ["gw", "simple", "wtc", "wtc-full"]) {
+    const t = C.exportText(l, I, {}, fmt);
+    const lines = t.split("\n");
+    const note = lines.find((x) => /DESTROYER CULT \(bearer\)/.test(x));
+    assert.ok(note && /Destroyer Ankh/.test(note), fmt + ": " + note);
+    assert.ok(!lines.some((x) => /Lychguard/.test(x) && /DESTROYER CULT/.test(x)), fmt);
+  }
+});

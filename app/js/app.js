@@ -855,7 +855,7 @@
     const dets = (CUR.dets || []).map((n) => F.dets[n]).filter(Boolean);
     const head = (r.entry && r.entry.warlord ? `<div class="ab-card lead" data-testid="play-ds-warlord"><div class="ab-n">Warlord</div></div>` : "");
     const g = groupOf(r).filter((x) => x !== r).map((x) => x.name);
-    modal(r.name + (g.length ? ` (+ ${g.join(", ")})` : ""), `<div class="play-ds" data-testid="play-ds">${head}${memberDatasheet(F, r, { play: true })}${unitStratsHtml(F, r.unit, dets)}</div>`, floatOpts("ds"));
+    modal(r.name + (g.length ? ` (+ ${g.join(", ")})` : ""), `<div class="play-ds" data-testid="play-ds">${head}${memberDatasheet(F, r, { play: true })}${unitStratsHtml(F, unitWithGrants(F, r.unit, r), dets)}</div>`, floatOpts("ds"));
   }
 
   /* slim rail shown in place of the minimized catalog (side-by-side layout only) */
@@ -1108,6 +1108,20 @@
     }
     return s;
   }
+  /* the unit plus keywords its enhancement grants, so stratagems and detachment checks see them */
+  function unitWithGrants(F, u, r) {
+    if (!u || !r) return u;
+    const add = C.entryKeywordGrants(F, r).filter((g) => !g.cond).map((g) => g.kw);
+    if (!add.length) return u;
+    const kw = (u.kw || []).slice();
+    for (const k of add) if (!kw.some((x) => C.norm(x) === C.norm(k))) kw.push(k);
+    return Object.assign({}, u, { kw });
+  }
+  function grantKwChip(g) {
+    const who = g.scope === "unit" ? "the bearer's unit gains" : "the bearer gains";
+    const tip = `${g.enh}${g.via ? ` (from ${g.via})` : ""}: ${who} ${g.kw}.${g.cond ? " Conditional: " + g.cond : ""}`;
+    return `<button type="button" class="kwc tip grant${g.cond ? " cond" : ""}" data-action="kw-tip" data-testid="kw-grant" data-kw="${esc(g.kw)}" title="${esc(tip)}" aria-expanded="false" aria-label="${esc(g.kw + ". " + tip)}">${esc(g.kw)}</button><span class="kw-tip" hidden data-testid="kw-tip">${esc(tip)}</span>`;
+  }
   function kwChip(k, kind, unitDs, extraCls) {
     const t = C.keywordText(k, { glossary: S.ds && S.ds.weapon_keywords, unitDs, kind, factionNames: factionKwNames(), unitName: unitDs && unitDs.n, ds: S.ds });
     const label = String(k);
@@ -1271,7 +1285,10 @@
       const dk = ds || {};
       const unitKws = dk.kwm ? (u.kw || []).filter((k) => !dk.kwm.some((m) => m[1].includes(k))) : (u.kw || []);
       const facKws = dk.fkw && dk.fkw.length ? dk.fkw : [u.fk || (F && F.f && F.f.name)].filter(Boolean);
-      html += `<div class="ds-sec" data-testid="ds-keywords"><div class="ds-h">Keywords</div><div class="ds-ab ds-kws">${unitKws.length ? unitKws.map((k) => kwChip(k, "unit", Object.assign({ n: u.n }, dk))).join("") : "—"}</div>
+      const grants = r ? C.entryKeywordGrants(F, r) : [];
+      const haveKw = new Set(unitKws.concat((dk.kwm || []).flatMap((m) => m[1]), facKws).map((k) => C.norm(k)));
+      const grantHtml = grants.filter((g) => !haveKw.has(C.norm(g.kw))).map(grantKwChip).join("");
+      html += `<div class="ds-sec" data-testid="ds-keywords"><div class="ds-h">Keywords</div><div class="ds-ab ds-kws">${unitKws.length || grantHtml ? unitKws.map((k) => kwChip(k, "unit", Object.assign({ n: u.n }, dk))).join("") + grantHtml : "—"}</div>
         ${(dk.kwm || []).map((m) => `<div class="ds-ab ds-kws"><b>${esc(m[0])}:</b> ${m[1].map((k) => kwChip(k, "unit", Object.assign({ n: u.n }, dk))).join("")}</div>`).join("")}
         <div class="ds-ab ds-kws"><b>Faction keywords:</b> ${facKws.map((k) => kwChip(k, "faction", dk)).join("")}</div></div>`;
       if (!o.noPoints && !o.play) html += `<div class="ds-sec"><div class="ds-h">Points (MFM)</div>${pointsTable(u)}</div>`;
@@ -1419,7 +1436,7 @@
         ${enhHtml}
         <div class="grp"><div class="gh">Notes</div><div class="gb"><textarea class="note" placeholder="Notes (included in exports)" data-change="note">${esc(e.note || "")}</textarea></div></div>
         <details class="coll profiles" open data-testid="profiles"><summary>Profiles${r.attached && r.attached.length ? ` <span class="muted">(led by ${esc(r.attached.map((x) => x.name).join(", "))})</span>` : r.attachedTo ? ` <span class="muted">(attached to ${esc(r.attachedTo.name)})</span>` : ""}</summary><div class="cb">${memberDatasheet(F, r)}</div></details>
-        ${unitStratsHtml(F, u, dets)}
+        ${unitStratsHtml(F, unitWithGrants(F, u, r), dets)}
       </div>`;
   }
   /* New Recruit-style options tree: model types with counts, fixed weapons, weapon choices per slot */
@@ -2376,7 +2393,7 @@
       if (t.dataset.uid) {
         const c = C.calcList(CUR, S.idx); const r = c.entries.find((x) => x.uid === t.dataset.uid); if (!r || !r.unit) return;
         const dets = (CUR.dets || []).map((n) => F.dets[n]).filter(Boolean);
-        modal(r.name, memberDatasheet(F, r) + unitStratsHtml(F, r.unit, dets), floatOpts("ds"));
+        modal(r.name, memberDatasheet(F, r) + unitStratsHtml(F, unitWithGrants(F, r.unit, r), dets), floatOpts("ds"));
       } else {
         const u = F.units[t.dataset.unit]; if (!u) return;
         const c = C.calcList(CUR, S.idx); const r = S.ui.panel && S.ui.panel.uid ? c.entries.find((x) => x.uid === S.ui.panel.uid && x.unit === u) : null;
