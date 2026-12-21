@@ -34,6 +34,24 @@ BSDATA_WARGEAR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__f
 # ("For every 3 models in this unit, this unit can have 1 Plasmacyte." - GW app / 40k.app / BSData)
 OPTION_MAS = {("Skorpekh Destroyers", "Plasmacyte"): [[3, 1], [6, 2]], ("Ophydian Destroyers", "Plasmacyte"): [[3, 1], [6, 2]]}
 OPTION_MAS_CI = {(k[0].lower(), k[1].lower()): v for k, v in OPTION_MAS.items()}
+# Datasheet lines "Any number of models can each be equipped with 1 <item>" and
+# "Any number of models can each be equipped with one of the following: 1 A / 1 B"
+# (Wahapedia wh40k11ed, same text on the Warhammer 40,000 app). The secondary composition
+# stores max 1 on the option, and the app reads a numeric max as a cap for the whole unit.
+# Each model may take one. Options that already share a slot still total at most the model count,
+# so clearing that unit cap is the whole fix. "1 model can be equipped with ..." is a real unit cap
+# and is not listed here (Anchorite Sarcophagus, Homing beacon, Helix Gauntlet).
+PER_MODEL_GEAR = {
+    "Canoptek Wraiths": ("Particle caster", "Transdimensional beamer"),
+    "Canoptek Spyders": ("Two particle beamers", "Fabricator claw array", "Gloom prism"),
+    "Armoured Sentinels": ("Sentinel chainsaw", "Hunter-killer missile"),
+    "Scout Sentinels": ("Sentinel chainsaw", "Hunter-killer missile"),
+    "Cronos": ("Spirit Vortex",),
+    "Carnifexes": ("Bio-plasma", "Spine banks"),
+    "Ripper Swarms": ("Spinemaw",),
+    "Kapricus Defenders": ("Smoke launcher",),
+    "Veteran Bike Squad": ("Long Vigil melee weapon",),
+}
 BSDATA_LEADERS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides", "bsdata_leaders.json")))
 for _f, _v in BSDATA_LEADERS.get("xl", {}).items():
     for _n, _x in _v.items():
@@ -278,6 +296,25 @@ def compile_loadout(gu, wargear_costs):
     if mc.get("maxModels") is not None:
         lo["mx"] = mc.get("maxModels")
     return lo
+
+
+def loosen_per_model_gear(units, stats):
+    """Drop unit-wide max 1 on gear the datasheet allows on every model (see PER_MODEL_GEAR)."""
+    n = 0
+    for u in units:
+        names = PER_MODEL_GEAR.get(u.get("n"))
+        lo = u.get("lo")
+        if not names or not lo:
+            continue
+        want = {x.lower() for x in names}
+        slots = [sl for m in lo.get("m") or [] for sl in m[4] or []] + list(lo.get("u") or [])
+        for sl in slots:
+            for o in sl[1]:
+                if str(o[0]).strip().lower() in want and o[1] == 1 and not o[4]:
+                    o[1] = None
+                    n += 1
+    if n:
+        stats["per_model_gear_uncapped"] = stats.get("per_model_gear_uncapped", 0) + n
 
 
 def gs_alt_keys(name):
@@ -599,6 +636,7 @@ def merge(mfm, gs):
         curated.apply_rules(mf["id"], f_rules, stats, app=(json.load(open(gwapp_datasheets.PATH, encoding="utf-8")).get("factions") or {}).get(mf["id"]))
         merge.errata_report.extend(errata.apply(mf["id"], units, dets, f_ds, f_rules, stats))
         errata.apply_log(mf["id"], f_rules, stats)
+        loosen_per_model_gear(units, stats)
         for u in units:   # roles of units whose keywords arrived late (GW-app-only datasheets) or that are still unsorted
             u.pop("_army_group", None)
             if u.pop("_rerole", None) or u.get("r") == "Other":
