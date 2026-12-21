@@ -935,6 +935,27 @@ details.cfg-dd .dd-more:hover { border-color: var(--blue); }
   details.cfg-dd .dd-v { max-width: 68%; }
   details.cfg-dd .dd-list .opt { min-height: 42px; }
 }
+/* World Eaters Blessings of Khorne: New Recruit profile table (name | Roll, effect on the next row).
+   The list grows with the roster scroll so the whole chart stays readable on a phone. */
+details.cfg-dd.bless-dd .dd-list { max-height: none; overflow: visible; padding: 0; }
+.bok-note { margin: 0; padding: 8px 8px 6px; font-size: 12px; line-height: 1.4; color: var(--gray); }
+.bok { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; }
+.bok th { background: var(--hdr); color: var(--hdr-text, #fff); font-weight: 700; text-align: left; padding: 6px 8px; }
+.bok th.bok-roll { text-align: right; width: 38%; }
+.bok td { padding: 6px 8px; vertical-align: top; }
+.bok td.bok-n { font-weight: 700; text-align: left; line-height: 1.3; overflow-wrap: break-word; }
+.bok td.bok-r { width: 38%; text-align: right; font-weight: 700; color: var(--cost); background: var(--cost-bg); line-height: 1.3; overflow-wrap: break-word; }
+.bok tr.bok-row td { border-bottom: 0; padding-bottom: 2px; }
+.bok tr.bok-fx td { background: var(--sect); color: var(--text); font-weight: 400; font-size: 12px; line-height: 1.4; border-bottom: 1px solid var(--border); padding-top: 2px; }
+.bok tr.bok-fx p { margin: 0; }
+.bok tr.bok-fx ul { margin: 0; padding-left: 1.15em; }
+.bok tr.bok-fx li { margin: 1px 0; }
+.bok-kw { font-variant: small-caps; letter-spacing: .02em; }
+@media (max-width: 760px) {
+  .bok, .bok tr.bok-fx td { font-size: 13px; }
+  .bok th, .bok td { padding: 8px; }
+  details.cfg-dd.bless-dd > summary .dd-l { white-space: normal; line-height: 1.2; }
+}
 /* after the units: rules & options card */
 .card.cfgmore .cfgdet { margin-left: 0; }
 details.cfg-dd.opts-dd .dd-list { padding: 0; }

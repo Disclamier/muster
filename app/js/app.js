@@ -946,8 +946,9 @@
     const dpOver = c.dpLimit != null && c.dp > c.dpLimit && !(size.single3dp && dets.length === 1 && c.dp === 3);
     const errsFor = (uid) => c.errors.filter((x) => x.uid === uid).concat(c.warnings.filter((x) => x.uid === uid));
     const sel = S.ui.panel || {};
-    // Configuration (compact, New Recruit-style): Battle Size / Detachment / Force Disposition, each a dropdown in its
-    // own row, then straight into the units. Detachment rules + list options live in a card after the units.
+    // Configuration (compact, New Recruit-style): Battle Size, then (World Eaters only) the Blessings of Khorne
+    // chart, then Detachment / Force Disposition, each a dropdown in its own row, then straight into the units.
+    // Detachment rules + list options live in a card after the units.
     const ddOpen = (k) => (S.ui.cfgOpen === k ? " open" : "");
     const caret = `<span class="caret" aria-hidden="true"></span>`;
     const dpTxt = `${c.dp}${c.dpLimit != null ? " / " + c.dpLimit : ""} DP`;
@@ -960,6 +961,7 @@
     const cfg = `<div class="card cfgcard${collKey("cfg")}"><div class="sect-h" data-action="toggle-sect" data-key="cfg">${icon("gear")} Configuration${!dets.length ? ` <span class="need" title="Error: select a detachment">!</span>` : !l.disposition && ds.length ? ` <span class="need warn" title="Warning: no Force Disposition selected">!</span>` : ""}<span class="tri"></span></div><div class="sect-body">
       <details class="cfg-dd" data-dd="size" data-testid="size-dd"${ddOpen("size")}><summary class="cfgrow" data-testid="cfg-size"><span class="dd-l">Battle Size</span><span class="dd-v"><span class="dd-vn">${esc(size ? size.name : "?")}</span>${size ? pts(size.points) : ""}${caret}</span></summary>
         <div class="dd-list" role="radiogroup" aria-label="Battle Size">${(S.data.battle_sizes || []).map((b) => `<label class="opt${c.size && c.size.id === b.id ? " sel" : ""}"><input type="radio" name="size" value="${esc(b.id)}" ${c.size && c.size.id === b.id ? "checked" : ""} data-change="size"><span class="on"><b>${esc(b.name)}</b>${b.dp != null ? `<span class="desc">${b.dp} DP · ${b.enh} enhancements${b.single3dp ? " · or a single 3 DP detachment" : ""}</span>` : ""}</span>${pts(b.points)}</label>`).join("")}</div></details>
+      ${F ? blessRow(F, ddOpen("bless")) : ""}
       ${F ? armyRow(F) : ""}
       <details class="cfg-dd det-dd" data-dd="det" data-testid="det-dd"${ddOpen("det")}><summary class="cfgrow detsrow${dets.length > 1 ? " multi" : ""}" data-testid="cfg-dets"><span class="dd-l">${dets.length ? "" : `<span class="need" title="Error: select a detachment">!</span> `}Detachment${dets.length > 1 ? "s" : ""}</span><span class="dd-v">${dets.length ? `<span class="detchips">${dets.map((d) => `<span class="detchip" data-testid="det-chip" data-det="${esc(d.n)}"><span class="dn">${esc(d.n)}</span><span class="dpchip">${d.dp} DP</span></span>`).join("")}</span>` : `<span class="dd-vn err">None selected</span>`}<span class="dd-tot"><span class="dpchip${dpOver ? " over" : ""}" data-testid="dp" title="Detachment Points used">${dpTxt}</span>${caret}</span></span></summary>
         <div class="dd-list">
@@ -1487,8 +1489,62 @@
     if (!fr.length) return "";
     return `<details class="coll army-rules" data-testid="army-rules"${S.ui.armyOpen ? " open" : ""}><summary>Army rules (${fr.length})</summary><div class="cb">${fr.map((r) => `<details class="ab-card fac ar" data-testid="army-rule" data-rule="${esc(r[0])}"${S.ui.armyOpenRule === r[0] ? " open" : ""}><summary class="ab-n">${esc(r[0])}</summary><div class="ab-t">${armyRuleHtml(r, l, F)}</div></details>`).join("")}</div></details>`;
   }
-  /* Configuration row (between Battle Size and Detachment, every faction): the army rules at a glance, tap = Army rules panel */
+  /* Configuration row (between Battle Size and Detachment, every faction): the army rules at a glance, tap = Army rules panel.
+     World Eaters also get a Blessings of Khorne chart directly under Battle Size (see blessRow). */
   const factionRules = (F) => ((S.ds && S.ds.factions[F.f.id]) || {}).rules || [];
+  /* 11th-edition Blessings of Khorne, in New Recruit's "Blessings of Khorne Reference" order:
+     a profile table whose columns are the blessing name and Roll, with the effect on the row beneath.
+     {keywords} render in small caps, matching that table. The army-rule text only states the 8D6 / up to 2
+     procedure (the Example paragraph still names a 10th-edition blessing, so it is left off this chart). */
+  const KHORNE_BLESSINGS = [
+    { name: "1. Unbridled Bloodlust", roll: "Double 1+", fx: "Charge rolls for this unit: +1." },
+    { name: "2. Rage-fuelled Invigoration", roll: "Double 2+", fx: "Pile-In and Consolidation moves of this unit's models may go up to 6\" rather than up to 3\"." },
+    { name: "3. Death To Cowards (Greater Boon of Khorne)", roll: "Double 3+", fx: [
+      ["Timing", "Fall Back is selected for an enemy unit (not {Monsters} or {Vehicles}) in Engagement Range of ≥1 of your units with this ability"],
+      ["Result", "Desperate Escape tests for each of its models", ["Battle-shocked unit: −1 to each test"]],
+    ] },
+    { name: "3. Total Carnage", roll: "Double 3+", fx: [
+      ["Timing", "a melee attack destroys a model of this unit that is yet to fight in the phase"],
+      ["Result", "roll 1D6; 4+ keeps the model on the table for now", ["once the attacker's unit has completed its attacks, you may have it fight (optional), then it leaves play"]],
+    ] },
+    { name: "4. Blistering Fury (Greater Boon of Khorne)", roll: "Double 4+", fx: [
+      ["Timing", "this unit finishes a Charge move"],
+      ["Select", "1 enemy unit in Engagement Range of it"],
+      ["Result", "each of this unit's models within Engagement Range of it rolls 1D6; every 5+ inflicts 1 mortal wound on it, cap 6"],
+    ] },
+    { name: "4. Blood-soaked Nightmares (Greater Boon of Khorne)", roll: "Double 4+", fx: [
+      ["Timing", "each Command phase start (either player's)"],
+      ["Select", "units of the enemy that lie in Engagement Range of ≥1 unit having this ability"],
+      ["Result", "a Battle-shock test is mandatory for each unit picked"],
+    ] },
+    { name: "4. Martial Excellence", roll: "Double 4+ or Triple 1+", fx: "Every melee weapon carried by this unit's models gains [SUSTAINED HITS 1]." },
+    { name: "5. Bloodthirst (Greater Boon of Khorne)", roll: "Double 5+", fx: "Move characteristic of this unit's models: +2\"." },
+    { name: "5. Savage Guidance (Greater Boon of Khorne)", roll: "Double 5+", fx: "Melee weapons of this unit's models: Weapon Skill characteristic improves by 1." },
+    { name: "5. Warp Blades", roll: "Double 5+ or Triple 2+", fx: "Melee weapons of this unit's models carry [LETHAL HITS]." },
+    { name: "6. Cleaving Blows", roll: "Double 6+", fx: [
+      ["Result", "Armour Penetration characteristic +1 (improved) on all melee weapons carried by this unit's models"],
+    ] },
+    { name: "6. Decapitating Strikes", roll: "Double 6+ or Triple 3+", fx: "Melee attacks of this unit's models at an {Infantry} unit gain [DEVASTATING WOUNDS]." },
+  ];
+  const blessMarks = (s) => esc(s).replace(/\{([^}]+)\}/g, (_, w) => `<strong class="bok-kw">${w}</strong>`);
+  function blessFxHtml(fx) {
+    if (typeof fx === "string") return `<p>${blessMarks(fx)}</p>`;
+    return `<ul>${fx.map(([k, t, sub]) => `<li><strong>${esc(k)}:</strong> ${blessMarks(t)}${sub && sub.length ? `<ul>${sub.map((x) => `<li>${blessMarks(x)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`;
+  }
+  function blessIntro(F) {
+    const r = factionRules(F).find((x) => x[0] === "Blessings of Khorne");
+    const body = r ? clean(r[1]).split(/\n\s*Example\s*:/i)[0].trim() : "";
+    return body || "At the start of the battle round, roll eight D6. Use those dice to activate up to two Blessings of Khorne.";
+  }
+  /* Own Configuration row directly under Battle Size, World Eaters only. Same profile table as New Recruit. */
+  function blessRow(F, open) {
+    if (!F || F.f.id !== "world-eaters") return "";
+    const caret = `<span class="caret" aria-hidden="true"></span>`;
+    const rows = KHORNE_BLESSINGS.map((b) => `<tr class="bok-row" data-testid="bless-row" data-name="${esc(b.name)}" data-roll="${esc(b.roll)}"><td class="bok-n">${esc(b.name)}</td><td class="bok-r">${esc(b.roll)}</td></tr><tr class="bok-fx" data-testid="bless-fx"><td colspan="2">${blessFxHtml(b.fx)}</td></tr>`).join("");
+    return `<details class="cfg-dd bless-dd" data-dd="bless" data-testid="bless-dd"${open}><summary class="cfgrow" data-testid="cfg-bless"><span class="dd-l">Blessings of Khorne</span><span class="dd-v"><span class="dd-vn">8D6 · up to 2</span>${caret}</span></summary>
+      <div class="dd-list"><p class="bok-note" data-testid="bless-intro">${esc(blessIntro(F))}</p>
+        <table class="bok" data-testid="bless-chart"><thead><tr><th scope="col">Blessings of Khorne</th><th scope="col" class="bok-roll">Roll</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
+  }
   function armyRow(F) {
     const fr = factionRules(F);
     return `<button type="button" class="cfgrow armyrow" data-action="open-panel" data-panel="army" data-testid="cfg-army" title="Army rules">
