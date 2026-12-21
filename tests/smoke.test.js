@@ -1094,7 +1094,7 @@ test("datasheet abilities: separate Core / Faction / Abilities / Auras / Wargear
   assert.ok(m.querySelector("[data-testid=ds-gained]"));
   const css = read("css/app.css");
   assert.match(css, /\.ab-card\.aura \{/); assert.match(css, /html\[data-theme="dark"\] \.ab-card\.aura/);
-  assert.match(read("sw.js"), /muster-shell-v76/);
+  assert.match(read("sw.js"), /muster-shell-v77/);
 });
 
 /* ---------------------------------------------------------------- accounts + cloud sync (Supabase REST, mocked) */
@@ -1941,7 +1941,7 @@ test("compact Configuration: Battle Size / Detachment / Force Disposition / Opti
   await until(() => d.querySelector(".editor"));
   const WEf = WE(); const BW = WEf.dets.find((x) => x.n === "Berzerker Warband"), VW = WEf.dets.find((x) => x.n === "Vessels of Wrath");
   const card = d.querySelector(".roster .cfgcard");
-  assert.deepEqual([...card.querySelectorAll(":scope > .sect-body > details.cfg-dd")].map((x) => x.dataset.dd), ["size", "det", "disp", "opts"]);
+  assert.deepEqual([...card.querySelectorAll(":scope > .sect-body > details.cfg-dd")].map((x) => x.dataset.dd), ["size", "bless", "det", "disp", "opts"]);
   assert.ok([...card.querySelectorAll("details.cfg-dd")].every((x) => !x.open), "all collapsed");
   assert.deepEqual([...card.querySelectorAll("[data-action=open-panel]")].map((x) => x.dataset.panel), ["army", "dets"], "only the Army rules row and the detachment details link open a panel");
   assert.ok(!card.querySelector("[data-testid=cfg-det], [data-testid=det-rule-row]"), "no rule rows before a detachment is picked");
@@ -2882,8 +2882,9 @@ test("Configuration: an 'Army rules' row between Battle Size and Detachment for 
     await openFactionList(w, d, f.id, f.id, f.id); w.Muster.route();
     const card = d.querySelector(".cfgcard .sect-body"); assert.ok(card, f.id);
     const kids = [...card.children].map((x) => x.dataset.testid);
-    const iS = kids.indexOf("size-dd"), iA = kids.indexOf("cfg-army"), iD = kids.indexOf("det-dd");
-    assert.ok(iS >= 0 && iA === iS + 1 && iD === iA + 1, `${f.id}: ${kids.join(",")}`);
+    const iS = kids.indexOf("size-dd"), iA = kids.indexOf("cfg-army"), iD = kids.indexOf("det-dd"), iB = kids.indexOf("bless-dd");
+    if (f.id === "world-eaters") assert.ok(iS >= 0 && iB === iS + 1 && iA === iB + 1 && iD === iA + 1, `${f.id}: ${kids.join(",")}`);
+    else assert.ok(iS >= 0 && iB === -1 && iA === iS + 1 && iD === iA + 1, `${f.id}: ${kids.join(",")}`);
     const rules = DS.factions[f.id].rules; assert.ok(rules.length, `${f.id} has army rules`);
     const row = card.querySelector("[data-testid=cfg-army]"); assert.match(row.textContent, new RegExp(rules[0][0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
     click(w, row);
@@ -2899,4 +2900,58 @@ test("Configuration: an 'Army rules' row between Battle Size and Detachment for 
   const k = d.querySelector('[data-testid=army-panel] [data-testid=army-rule][data-rule="Martial Ka’tah"]');
   assert.ok(k && k.open); assert.equal(k.querySelectorAll("[data-testid=katah]").length, 6);
   k.querySelector("summary").click(); assert.ok(!k.open, "collapsible");
+});
+
+test("World Eaters: Blessings of Khorne chart is its own row directly under Battle Size, with each roll and effect", async () => {
+  const { w, d } = makeApp(); await until(() => d.querySelector(".lists-page"));
+  await until(() => w.Muster.S.ds);
+  await openFactionList(w, d, "world-eaters", "world-eaters", "Khorne"); w.Muster.route();
+  const body = d.querySelector(".cfgcard .sect-body");
+  const size = body.querySelector("[data-testid=size-dd]");
+  const bless = body.querySelector("[data-testid=bless-dd]");
+  const army = body.querySelector("[data-testid=cfg-army]");
+  assert.ok(size && bless && army);
+  assert.equal(size.nextElementSibling, bless, "directly under Battle Size");
+  assert.equal(bless.nextElementSibling, army, "Army rules stays next");
+  assert.ok(!bless.open, "collapsed until opened");
+  assert.match(bless.querySelector("[data-testid=cfg-bless]").textContent, /Blessings of Khorne/);
+  assert.match(bless.querySelector("[data-testid=cfg-bless]").textContent, /8D6/);
+  bless.open = true; bless.dispatchEvent(new w.Event("toggle"));
+  assert.ok(d.querySelector("[data-testid=bless-dd]").open);
+  const intro = d.querySelector("[data-testid=bless-intro]").textContent;
+  assert.match(intro, /eight D6/); assert.match(intro, /up to two/);
+  assert.doesNotMatch(intro, /Wrathful Devotion/);
+  const heads = [...d.querySelectorAll("[data-testid=bless-chart] th")].map((x) => x.textContent);
+  assert.deepEqual(heads, ["Blessings of Khorne", "Roll"]);
+  const want = [
+    ["1. Unbridled Bloodlust", "Double 1+", /Charge rolls for this unit: \+1/],
+    ["2. Rage-fuelled Invigoration", "Double 2+", /Pile-In and Consolidation moves/],
+    ["3. Death To Cowards (Greater Boon of Khorne)", "Double 3+", /Desperate Escape tests/],
+    ["3. Total Carnage", "Double 3+", /4\+ keeps the model on the table/],
+    ["4. Blistering Fury (Greater Boon of Khorne)", "Double 4+", /mortal wound/],
+    ["4. Blood-soaked Nightmares (Greater Boon of Khorne)", "Double 4+", /Battle-shock test/],
+    ["4. Martial Excellence", "Double 4+ or Triple 1+", /SUSTAINED HITS 1/],
+    ["5. Bloodthirst (Greater Boon of Khorne)", "Double 5+", /\+2/],
+    ["5. Savage Guidance (Greater Boon of Khorne)", "Double 5+", /Weapon Skill/],
+    ["5. Warp Blades", "Double 5+ or Triple 2+", /LETHAL HITS/],
+    ["6. Cleaving Blows", "Double 6+", /Armour Penetration/],
+    ["6. Decapitating Strikes", "Double 6+ or Triple 3+", /DEVASTATING WOUNDS/],
+  ];
+  const rows = [...d.querySelectorAll("[data-testid=bless-row]")];
+  assert.equal(rows.length, want.length);
+  rows.forEach((row, i) => {
+    assert.equal(row.dataset.name, want[i][0]);
+    assert.equal(row.dataset.roll, want[i][1]);
+    assert.equal(row.querySelector(".bok-r").textContent, want[i][1]);
+    const fx = row.nextElementSibling;
+    assert.equal(fx.dataset.testid, "bless-fx");
+    assert.match(fx.textContent, want[i][2], want[i][0]);
+  });
+  assert.match(d.querySelector("[data-testid=bless-chart]").textContent, /Monsters/);
+  assert.match(d.querySelector("[data-testid=bless-chart]").textContent, /Infantry/);
+  // other factions keep Army rules directly under Battle Size
+  await openFactionList(w, d, "space-marines", "space-marines", "Marines"); w.Muster.route();
+  const sm = d.querySelector(".cfgcard .sect-body");
+  assert.ok(!sm.querySelector("[data-testid=bless-dd]"));
+  assert.equal(sm.querySelector("[data-testid=size-dd]").nextElementSibling, sm.querySelector("[data-testid=cfg-army]"));
 });
