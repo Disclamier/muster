@@ -1831,6 +1831,16 @@
      "1 Chaplain with Jump Pack model",
      "This model is equipped with: 1 Inferno Pistol; 1 Crozius Arcanum."
     ],
+    "kw": [
+     "Infantry",
+     "Chaplain",
+     "Character",
+     "Explosives",
+     "Fly",
+     "Imperium",
+     "Jump Pack",
+     "Tacticus"
+    ],
     "fkw": [
      "Adeptus Astartes"
     ]
