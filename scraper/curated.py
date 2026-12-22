@@ -1,5 +1,5 @@
 """Curated datasheet layer (scraper/overrides/curated_datasheets.json), applied last by build_data.py:
-- factions.<fid>.<unit>: full datasheet for units no source covers (only fills a unit that still has none; 'kw' fills empty unit keywords)
+- factions.<fid>.<unit>: full datasheet for units no source covers (only fills a unit that still has none; 'kw' fills empty unit keywords; 'fkw' fills an empty unit faction keyword)
 - fixes.<fid|*>.<unit>: corrections confirmed by two sources ('s'/'sx' stat patch, 'replace' whole datasheet, 'lo' loadout model, 'wp' weapon profile patch, 'ml'/'comp' datasheet loadout text, 'wa_add'/'ab_add' missing ability cards)"""
 import json, os, re
 
@@ -83,6 +83,7 @@ def apply(fid, units, f_ds, stats=None, C=None):
         if not f_ds.get(n):
             f_ds[n] = json.loads(json.dumps({k: v for k, v in rec.items() if k not in ("kw", "r")})); stats["curated_datasheets"] = stats.get("curated_datasheets", 0) + 1
         if not u.get("kw") and rec.get("kw"): u["kw"] = [n] + rec["kw"]
+        if rec.get("fkw") and not u.get("fk"): u["fk"] = rec["fkw"][0]
         if rec.get("r") and u.get("r") in (None, "", "Other"): u["r"] = rec["r"]
     apply_fixes(fid, units, f_ds, stats, C)
 
