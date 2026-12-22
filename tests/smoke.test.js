@@ -623,12 +623,17 @@ test("listhammer scraper reads the Dec 2026 stats heading and detachmentIndividu
   assert.match(src, /detachmentIndividuals/);
 });
 
-test("Monday evening workflow refreshes Meta win rates after weekend events", () => {
+test("Monday 03:30 CST workflow refreshes Meta win rates after weekend events", () => {
   const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "refresh.yml"), "utf8");
   const sh = fs.readFileSync(path.join(__dirname, "..", "scripts", "refresh.sh"), "utf8");
-  assert.match(wf, /cron: "17 23 \* \* 1"/);
-  assert.match(wf, /REQUIRE_FRESH_WINRATES/);
+  assert.match(wf, /cron: "30 9 \* \* 1"/);
+  assert.match(wf, /cron: "37 9 \* \* 0,2-6"/);
+  assert.doesNotMatch(wf, /cron: "37 9 \* \* \*"/);
+  assert.doesNotMatch(wf, /17 23 \* \* 1/);
+  assert.match(wf, /REQUIRE_FRESH_WINRATES: \$\{\{ github\.event\.schedule == '30 9 \* \* 1'/);
+  assert.match(wf, /if: github\.event\.schedule == '30 9 \* \* 1'/);
   assert.match(wf, /Monday Meta refresh must publish this weekend's listhammer stats/);
+  assert.match(wf, /Published Meta dates do not match the Monday listhammer scrape/);
   assert.match(sh, /REQUIRE_FRESH_WINRATES/);
   assert.match(sh, /data\/\.winrates_fresh/);
 });
