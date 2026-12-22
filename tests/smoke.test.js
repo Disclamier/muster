@@ -616,6 +616,13 @@ test("listhammer scraper only requests robots-allowed pages", () => {
   for (const p of paths) assert.ok(!/^\/(api|players|events|list)\//.test(p), p);
 });
 
+test("listhammer scraper reads the Dec 2026 stats heading and detachmentIndividuals payload", () => {
+  const src = fs.readFileSync(path.join(__dirname, "..", "scraper", "fetch_winrates.py"), "utf8");
+  assert.match(src, /RANGE_LABEL_RE/);
+  assert.match(src, /40K Meta Breakdown/);
+  assert.match(src, /detachmentIndividuals/);
+});
+
 test("dark mode stylesheet: footer and surfaces are dark", () => {
   const css = fs.readFileSync(path.join(APP, "css/app.css"), "utf8");
   const dark = css.match(/html\[data-theme="dark"\] \{([^}]*)\}/)[1];

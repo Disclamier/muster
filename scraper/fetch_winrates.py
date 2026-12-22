@@ -7,8 +7,10 @@ every run and enforced for every request) disallows /api/, /players/, /events/, 
 read the allowed, server-rendered HTML pages. Their SSR honours two query parameters:
   /stats[?range=4weeks|dataslate][&includeRtt=true]
         faction table, events list, disposition win rates + disposition-vs-disposition matchups,
-        for each time window ("This Weekend", "Last 4 Weeks", "Since Dataslate (..)") with and
+        for each time window ("This Weekend", "Last 4 Weeks", "Since Dataslate") with and
         without RTTs (RTT mode widens the criteria to 3+ rounds / 8+ players).
+        As of Dec 2026 the heading is "40K Meta Breakdown" and the window sits on the next
+        line as "This Weekend · 17 Dec - 22 Dec 2026" (older pages used "This Weekend Meta Breakdown").
   /factions/<slug>[?includeRtt=true]
         per-faction headline, weekly trend, matchups, detachment combinations, dispositions and the
         first page of recent undefeated / X-1 lists (with list text) -- with and without RTTs.
@@ -27,6 +29,13 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/126.0 Safari/537.36 MusterPersonalApp/1.0")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATE_RE = re.compile(r"(\d{1,2} [A-Z][a-z]{2}(?: \d{4})? - \d{1,2} [A-Z][a-z]{2} \d{4})")
+# Old SSR: "This Weekend Meta Breakdown". Dec 2026 SSR: "40K Meta Breakdown" then "This Weekend · <dates>".
+RANGE_LABEL_RE = re.compile(
+    r"(This Weekend|Last 4 Weeks|Since [A-Za-z]+(?: \([^)]{1,40}\))?)"
+    r"(?=\s+Meta Breakdown|\s*[·•]\s*\d{1,2}\s+[A-Z][a-z]{2})"
+)
+# Faction pages used "Compiled from 25 5+ round / 16+ player majors."; Dec 2026 dropped "Compiled".
+FACTION_CRITERIA_RE = re.compile(r"((?:Compiled )?[Ff]rom \d+ [^.]*(?:round|player|major)[^.]*\.?)", re.I)
 SM_CHAPTERS = {"blood-angels", "dark-angels", "space-wolves", "black-templars", "deathwatch"}
 NAME_TO_MFM = {"genestealer cult": "genestealer-cults", "space marines (astartes)": "space-marines"}
 
@@ -151,12 +160,17 @@ def page_text(html):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", txt))
 
 
+def stats_label(txt):
+    """Window label from a /stats page, tolerating the Dec 2026 heading change."""
+    m = RANGE_LABEL_RE.search(txt or "")
+    return m.group(1).strip() if m else None
+
+
 def stats_dataset(html, key, rtt):
     """One /stats view -> {label, dates, criteria, table, events, dispositions}."""
     data = page_data(html)
     txt = page_text(html)
-    m = re.search(r"(This Weekend|Last 4 Weeks|Since [A-Za-z]+ \([^)]{1,30}\)) Meta Breakdown", txt)
-    label = m.group(1).strip() if m else None
+    label = stats_label(txt)
     dm = DATE_RE.search(txt)
     crit = re.search(r"(Stats are compiled from [^.]+\.)", txt)
     rows, events = stats_table(data)
@@ -186,7 +200,7 @@ def faction_detail(html, fid, det_idx, fac_idx):
     fd = next(v for v in data.values() if isinstance(v, dict) and "matchups" in v and "headline" in v)
     rl = next((v for k, v in data.items() if str(k).startswith("recentLists") and isinstance(v, dict)), {}) or {}
     txt = page_text(html)
-    cm = re.search(r"(Compiled from \d+ [^.]+\.)", txt)
+    cm = FACTION_CRITERIA_RE.search(txt)
     hl = fd.get("headline") or {}
     ov = fd.get("overall") or {}
     rec = {"win_rate": pct(hl.get("winRate")), "games": hl.get("total"), "wins": hl.get("wins"),
@@ -208,6 +222,11 @@ def faction_detail(html, fid, det_idx, fac_idx):
             s = single.setdefault(p, {"name": p, "wins": 0, "losses": 0, "games": 0, "mfm": mm})
             s["wins"] += c.get("wins") or 0; s["losses"] += c.get("losses") or 0; s["games"] += c.get("total") or 0
     usage = fd.get("detachments") or {}
+    if not usage:
+        # Dec 2026 SSR replaced the {name: players} map with detachmentIndividuals rows.
+        for row in fd.get("detachmentIndividuals") or []:
+            if isinstance(row, dict) and row.get("detachment"):
+                usage[row["detachment"]] = row.get("players")
     for p, s in single.items():
         s["win_rate"] = round(100 * s["wins"] / s["games"], 2) if s["games"] else None
         s["players"] = usage.get(p)
@@ -296,6 +315,11 @@ def main():
             exp = EXPECTED_LABEL[ds["range"]]
             if not ds["table"]:
                 raise RuntimeError("empty faction table")
+            if not ds["label"]:
+                # Keep the view if the table parsed; a missing label used to skip every window
+                # after listhammer renamed the heading, which froze published stats.
+                ds["label"] = {"weekend": "This Weekend", "4weeks": "Last 4 Weeks"}.get(
+                    ds["range"], "Since Dataslate")
             if not (ds["label"] or "").startswith(exp):  # e.g. no recent dataslate -> site falls back to This Weekend
                 print(f"  skip {key}: page shows '{ds['label']}'", file=sys.stderr)
                 continue

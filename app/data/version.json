@@ -7,9 +7,9 @@
  "built_at": "2026-12-17T16:04:11+00:00",
  "factions": 30,
  "units": 2967,
- "winrates_fetched_at": "2026-11-25T19:39:31Z",
- "winrates_range": "19 Nov - 24 Nov 2026",
- "winrates_hash": "5f5fceb453e4a685",
+ "winrates_fetched_at": "2026-12-22T16:48:33Z",
+ "winrates_range": "17 Dec - 22 Dec 2026",
+ "winrates_hash": "864e2f42ceef2b88",
  "datasheets_hash": "cb05a3316f8a9f96",
  "datasheets_version": "2026-12-17"
 }
