@@ -169,18 +169,20 @@ logs, `raw/`) is git-ignored: the workflow regenerates it, and keeps the last go
    `git remote add origin https://github.com/<user>/<repo>.git && git push -u origin main`.
 2. Repo → Settings → Pages → *Build and deployment*: **Source = GitHub Actions**.
 3. Settings → Actions → General → *Workflow permissions*: **Read and write permissions**.
-4. Run *Refresh points & publish* once from the Actions tab (workflow_dispatch). It then runs daily at 09:37 UTC
-   (04:37 CDT / 03:37 CST), plus Monday 23:17 UTC (17:17 CST / 18:17 CDT) so the Meta tab picks up weekend
-   tournament results after they land: restore cached scrapes → `scripts/refresh.sh` → tests → commit changed
-   `app/data` → publish `app/` to Pages. The Monday evening run fails if listhammer win rates were not refreshed.
+4. Run *Refresh points & publish* once from the Actions tab (workflow_dispatch). It then runs at 09:37 UTC
+   (04:37 CDT / 03:37 CST) on Sunday and Tuesday–Saturday, plus Monday 09:30 UTC (04:30 CDT / 03:30 CST)
+   so the Meta tab picks up weekend tournament results after they land: restore cached scrapes →
+   `scripts/refresh.sh` → tests → commit changed `app/data` → publish `app/` to Pages. The Monday
+   03:30 CST run fails if listhammer win rates were not refreshed, and if the published Meta dates do
+   not match that run's scrape.
    Every push to `main` re-runs tests + publishes (no scrape).
 5. Open `https://<user>.github.io/<repo>/` on the phone and "Add to Home Screen" / "Install app".
 
 Fail-safe behaviour (covered by `tests/refresh_failsafe.sh`):
 * MFM scrape fails / looks incomplete → refresh exits 1 before rebuilding; `app/data` untouched.
 * GrimSlate fails → previous `grimslate.json` (cache) is used; if there is none at all → exit 1, `app/data` untouched.
-* listhammer fails → previously published win rates are kept, except the Monday evening run, which fails if Meta
-  stats were not refreshed.
+* listhammer fails → previously published win rates are kept, except the Monday 03:30 CST run, which fails if Meta
+  stats were not refreshed or the published win-rate dates do not match that run's scrape.
 * Built data must pass sanity checks (factions, units, ≥1000 units with loadouts, ≥100 detachments with stratagems).
 * Same content hash as the published data → nothing is rewritten or committed (no daily 2 MB churn).
 * The refresh step may fail without failing the job; the tests then run on whatever is on disk. If tests fail,

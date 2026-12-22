@@ -5,7 +5,7 @@
 #   GrimSlate failure / too few factions     -> keep old grimslate.json (CI: restored from the Actions cache),
 #                                               still rebuild with fresh MFM; with NO GrimSlate data at all -> abort
 #   Win rates failure                        -> keep the previously published winrates
-#                                               (Monday evening: REQUIRE_FRESH_WINRATES=1 makes that fatal)
+#                                               (Monday 09:30 UTC: REQUIRE_FRESH_WINRATES=1 makes that fatal)
 #   Core rules failure                       -> keep the previously published core_rules.json
 #   Built data unchanged (same content hash) -> app/data left untouched (no daily commit churn)
 set -uo pipefail
