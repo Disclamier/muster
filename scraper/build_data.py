@@ -636,6 +636,10 @@ def merge(mfm, gs):
         curated.apply_rules(mf["id"], f_rules, stats, app=(json.load(open(gwapp_datasheets.PATH, encoding="utf-8")).get("factions") or {}).get(mf["id"]))
         merge.errata_report.extend(errata.apply(mf["id"], units, dets, f_ds, f_rules, stats))
         errata.apply_log(mf["id"], f_rules, stats)
+        # Re-apply two-source datasheet/loadout fixes after errata: Blood Angels Chaplain with Jump Pack is aliased
+        # from the generic Chaplain with Jump Pack when it still has no datasheet, and that copy must not restore
+        # the generic Absolvor Bolt Pistol or any other curated correction.
+        curated.apply_fixes(mf["id"], units, f_ds, stats)
         loosen_per_model_gear(units, stats)
         for u in units:   # roles of units whose keywords arrived late (GW-app-only datasheets) or that are still unsorted
             u.pop("_army_group", None)
