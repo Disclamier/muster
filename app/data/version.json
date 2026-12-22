@@ -3,13 +3,13 @@
  "fetched_at": "2026-12-17T16:00:10+00:00",
  "mfm_version": "v1.7",
  "gs_fetched_at": "2026-12-17T16:00:53+00:00",
- "hash": "1837e8132dca1180",
+ "hash": "eaa96d5c099c9863",
  "built_at": "2026-12-17T16:04:11+00:00",
  "factions": 30,
  "units": 2967,
  "winrates_fetched_at": "2026-11-25T19:39:31Z",
  "winrates_range": "19 Nov - 24 Nov 2026",
  "winrates_hash": "5f5fceb453e4a685",
- "datasheets_hash": "cb05a3316f8a9f96",
+ "datasheets_hash": "420c54d153a13bbb",
  "datasheets_version": "2026-12-17"
 }

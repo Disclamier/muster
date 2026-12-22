@@ -19,6 +19,27 @@ test("every curated datasheet and two-source fix is in the published data (the d
       if (p.sx) assert.deepEqual(d.sx, p.sx);
       if (p.replace) assert.deepEqual(d.wp, p.replace.wp);
       if (p.lo) assert.deepEqual(unit(fid, n).lo, p.lo);
+      if (p.ml) assert.deepEqual(d.ml, p.ml, `${fid}|${n} ml`);
+      if (p.comp) assert.deepEqual(d.comp, p.comp, `${fid}|${n} comp`);
+      if (p.wp) for (const [wn, spec] of Object.entries(p.wp)) {
+        const w = d.wp.find((x) => C.norm(x[0]) === C.norm(spec.n || wn) || C.norm(x[0]) === C.norm(wn));
+        assert.ok(w, `${fid}|${n} ${wn}`);
+        if (spec.n) assert.equal(w[0], spec.n, `${fid}|${n} ${wn} renamed`);
+        if (spec.set) assert.deepEqual(w[2], spec.set, `${fid}|${n} ${wn} set`);
+        for (const [pn, pe] of Object.entries(spec.prof || {})) {
+          const profs = w[2].filter((pr) => pn === "*" || C.norm(pr[0]) === C.norm(pn) || (pn === "" && pr[0] == null));
+          assert.ok(profs.length, `${fid}|${n} ${wn} ${pn}`);
+          for (const pr of profs) {
+            if (pe.r != null) assert.equal(pr[1], pe.r);
+            if (pe.a != null) assert.equal(pr[2], pe.a);
+            if (pe.bs != null) assert.equal(pr[3], pe.bs);
+            if (pe.s != null) assert.equal(pr[4], pe.s);
+            if (pe.ap != null) assert.equal(pr[5], pe.ap);
+            if (pe.d != null) assert.equal(pr[6], pe.d);
+            if (pe.kw) assert.deepEqual(pr[7], pe.kw);
+          }
+        }
+      }
       for (const a of p.wa_add || []) assert.ok(d.wa.some((x) => x[0] === a[0]), `${fid}|${n} ${a[0]}`);
     }
   }

@@ -1756,9 +1756,89 @@
     ]
    }
   }
+,
+  "blood-angels": {
+   "Blood Angels Chaplain with Jump Pack": {
+    "s": {
+     "M": "12\"",
+     "T": "5",
+     "SV": "3+",
+     "W": "4",
+     "LD": "5+",
+     "OC": "1"
+    },
+    "ab": [
+     [
+      "Litany of Hate",
+      "This unit's melee attacks have [LANCE]."
+     ],
+     [
+      "Exhortation of Rage",
+      "While this unit is at or below half-strength, this unit's melee attacks can re-roll wound rolls."
+     ]
+    ],
+    "wa": [],
+    "cr": [
+     "Deep Strike",
+     "Leader"
+    ],
+    "fa": [
+     "Combat Doctrines"
+    ],
+    "wp": [
+     [
+      "Inferno Pistol",
+      "r",
+      [
+       [
+        null,
+        "9\"",
+        "1",
+        "3+",
+        "8",
+        "-3",
+        "D3+2",
+        [
+         "Close-quarters",
+         "Melta 1"
+        ]
+       ]
+      ]
+     ],
+     [
+      "Crozius Arcanum",
+      "m",
+      [
+       [
+        null,
+        "Melee",
+        "5",
+        "2+",
+        "6",
+        "-1",
+        "2",
+        [
+         "Cleave 1"
+        ]
+       ]
+      ]
+     ]
+    ],
+    "ml": [],
+    "src": "curated: Blood Angels Chaplain with Jump Pack (Inferno Pistol, not the generic Absolvor Bolt Pistol)",
+    "inv": "4+",
+    "comp": [
+     "1 Chaplain with Jump Pack model",
+     "This model is equipped with: 1 Inferno Pistol; 1 Crozius Arcanum."
+    ],
+    "fkw": [
+     "Adeptus Astartes"
+    ]
+   }
+  }
  },
  "fixes": {
-  "note": "Datasheet corrections where New Recruit (BSData wh40k-11e) and Wahapedia (wh40k11ed) agree and Muster's source differed. 's'/'sx' patch the stat line(s); 'replace' swaps the whole datasheet; 'lo' replaces the unit's loadout model in points.json. Faction '*' = every faction that has the unit.",
+  "note": "Datasheet corrections where New Recruit (BSData wh40k-11e) and Wahapedia (wh40k11ed) agree and Muster's source differed. 's'/'sx' patch the stat line(s); 'replace' swaps the whole datasheet; 'lo' replaces the unit's loadout model in points.json; 'wp' patches weapon profiles; 'ml'/'comp' replace datasheet model-loadout / composition text. Faction '*' = every faction that has the unit.",
   "chaos-daemons": {
    "Pink Horrors": {
     "s": {
@@ -1768,6 +1848,18 @@
    }
   },
   "thousand-sons": {
+   "Helbrute": {
+    "_src": "Twin autocannon AP -2.",
+    "wp": {
+     "Twin autocannon": {
+      "prof": {
+       "*": {
+        "ap": "-2"
+       }
+      }
+     }
+    }
+   },
    "Pink Horrors": {
     "s": {
      "LD": "7+",
@@ -2363,6 +2455,312 @@
    }
   },
   "blood-angels": {
+   "Death Company Marines": {
+    "_src": "Eviscerator and Grenade Launcher 1 per 5 models; 1 alternate melee weapon per unit; 1 pistol replacement per unit; default Heavy Bolt Pistol.",
+    "lo": {
+     "m": [
+      [
+       "Death Company Marine w/Eviscerator",
+       0,
+       2,
+       [
+        "Eviscerator",
+        "Heavy Bolt Pistol"
+       ],
+       [],
+       "Death Company Marine w/ Chainsword and Heavy Bolt Pistol",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "Death Company Marine w/ Chainsword and Heavy Bolt Pistol",
+       0,
+       10,
+       [
+        "Heavy Bolt Pistol",
+        "Chainsword"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Death Company Marine w/ alternate weapons",
+       0,
+       1,
+       [
+        "Heavy Bolt Pistol"
+       ],
+       [
+        [
+         "Replace Chainsword",
+         [
+          [
+           "Chainsword",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Bolt rifle and combat blade",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Thunder Hammer",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Power weapon",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Power fist",
+           1,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Death Company Marine w/ Chainsword and Heavy Bolt Pistol",
+       null,
+       0
+      ],
+      [
+       "Death Company Marine w/ Bolt Rifle",
+       0,
+       10,
+       [
+        "Bolt Rifle",
+        "Heavy Bolt Pistol",
+        "Combat blade"
+       ],
+       [],
+       "Death Company Marine w/ Chainsword and Heavy Bolt Pistol",
+       null,
+       0
+      ],
+      [
+       "Death Company Marine w/ Bolt Rifle and Grenade Launcher",
+       0,
+       2,
+       [
+        "Bolt Rifle",
+        "Heavy Bolt Pistol",
+        "Combat blade",
+        "Grenade Launcher"
+       ],
+       [],
+       "Death Company Marine w/ Chainsword and Heavy Bolt Pistol",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ]
+     ],
+     "mn": 5,
+     "mx": 10,
+     "u": [
+      [
+       "Replace Heavy Bolt Pistol",
+       [
+        [
+         "Hand flamer",
+         1,
+         null,
+         null,
+         null
+        ],
+        [
+         "Inferno Pistol",
+         1,
+         null,
+         null,
+         null
+        ],
+        [
+         "Plasma pistol",
+         1,
+         null,
+         null,
+         null
+        ]
+       ],
+       [],
+       0,
+       1,
+       1
+      ]
+     ]
+    },
+    "ml": [
+     [
+      "Death Company Marine w/Eviscerator",
+      [
+       "Eviscerator",
+       "Heavy Bolt Pistol"
+      ]
+     ],
+     [
+      "Death Company Marine w/ Chainsword and Heavy Bolt Pistol",
+      [
+       "Heavy Bolt Pistol",
+       "Chainsword"
+      ]
+     ],
+     [
+      "Death Company Marine w/ alternate weapons",
+      [
+       "Heavy Bolt Pistol"
+      ]
+     ],
+     [
+      "Death Company Marine w/ Bolt Rifle",
+      [
+       "Bolt Rifle",
+       "Heavy Bolt Pistol",
+       "Combat blade"
+      ]
+     ],
+     [
+      "Death Company Marine w/ Bolt Rifle and Grenade Launcher",
+      [
+       "Bolt Rifle",
+       "Heavy Bolt Pistol",
+       "Combat blade",
+       "Grenade Launcher"
+      ]
+     ]
+    ]
+   },
+   "Blood Angels Chaplain with Jump Pack": {
+    "_src": "Blood Angels Chaplain with Jump Pack is equipped with Inferno Pistol, not the generic Absolvor Bolt Pistol.",
+    "lo": {
+     "m": [
+      [
+       "Chaplain with Jump Pack",
+       1,
+       1,
+       [
+        "Inferno Pistol",
+        "Crozius Arcanum"
+       ],
+       [],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 1,
+     "mx": 1
+    },
+    "comp": [
+     "1 Chaplain with Jump Pack model",
+     "This model is equipped with: 1 Inferno Pistol; 1 Crozius Arcanum."
+    ],
+    "wp": {
+     "Absolvor Bolt Pistol": {
+      "n": "Inferno Pistol",
+      "set": [
+       [
+        null,
+        "9\"",
+        "1",
+        "3+",
+        "8",
+        "-3",
+        "D3+2",
+        [
+         "Close-quarters",
+         "Melta 1"
+        ]
+       ]
+      ]
+     },
+     "Inferno Pistol": {
+      "set": [
+       [
+        null,
+        "9\"",
+        "1",
+        "3+",
+        "8",
+        "-3",
+        "D3+2",
+        [
+         "Close-quarters",
+         "Melta 1"
+        ]
+       ]
+      ]
+     }
+    }
+   },
+   "Blood Angels Captain": {
+    "_src": "Relic Weapon S6.",
+    "wp": {
+     "Relic Weapon": {
+      "prof": {
+       "*": {
+        "s": "6"
+       }
+      }
+     }
+    }
+   },
+   "Death Company Captain with Jump Pack": {
+    "_src": "Relic Weapon S6; Heavy Bolt Pistol S5.",
+    "wp": {
+     "Relic Weapon": {
+      "prof": {
+       "*": {
+        "s": "6"
+       }
+      }
+     },
+     "Heavy Bolt Pistol": {
+      "prof": {
+       "*": {
+        "s": "5"
+       }
+      }
+     }
+    }
+   },
    "Death Company Dreadnought": {
     "s": {
      "M": "10\""
@@ -2506,6 +2904,256 @@
    }
   },
   "*": {
+   "Troupe": {
+    "_src": "Any number of models can replace Harlequin's blade with 1 Harlequin's special weapon, including Player with Neuro Disruptor.",
+    "lo": {
+     "m": [
+      [
+       "Player with Harlequin's Blade",
+       0,
+       11,
+       [
+        "Shuriken Pistol",
+        "Harlequin's Blade"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Player with Harlequin's Special Weapon",
+       0,
+       11,
+       [
+        "Shuriken Pistol",
+        "Harlequin's Special Weapon"
+       ],
+       [],
+       "Player with Harlequin's Blade",
+       null,
+       0
+      ],
+      [
+       "Player with Fusion Pistol",
+       0,
+       2,
+       [
+        "Fusion Pistol"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Harlequin's Blade",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Harlequin's Special Weapon",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Harlequin's Blade"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Player with Harlequin's Blade",
+       [
+        [
+         10,
+         4
+        ]
+       ],
+       0
+      ],
+      [
+       "Player with Neuro Disruptor",
+       0,
+       2,
+       [
+        "Neuro Disruptor"
+       ],
+       [
+        [
+         "Weapon",
+         [
+          [
+           "Harlequin's Blade",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Harlequin's Special Weapon",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Harlequin's Blade"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       "Player with Harlequin's Blade",
+       [
+        [
+         10,
+         4
+        ]
+       ],
+       0
+      ],
+      [
+       "Lead Player",
+       1,
+       1,
+       [],
+       [
+        [
+         "Melee Weapon",
+         [
+          [
+           "Harlequin's Blade",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Harlequin's Special Weapon",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Power sword",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Harlequin's Blade"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Pistol",
+         [
+          [
+           "Shuriken Pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Fusion Pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Neuro Disruptor",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Shuriken Pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 5,
+     "mx": 12
+    }
+   },
+   "Thunderhawk Gunship": {
+    "_src": "Thunderhawk Gunship M 14\"; Heavy cannon A10 Blast 2; Turbo-laser destructor A3 Blast 2; Lascannon D D3+3.",
+    "s": {
+     "M": "14\""
+    },
+    "wp": {
+     "Thunderhawk heavy cannon": {
+      "prof": {
+       "*": {
+        "a": "10",
+        "kw": [
+         "Blast 2"
+        ]
+       }
+      }
+     },
+     "Turbo-laser destructor": {
+      "prof": {
+       "*": {
+        "a": "3",
+        "kw": [
+         "Blast 2"
+        ]
+       }
+      }
+     },
+     "Lascannon": {
+      "prof": {
+       "*": {
+        "d": "D3+3"
+       }
+      }
+     }
+    }
+   },
+   "Astraeus": {
+    "_src": "Twin macro-accelerator cannon S10; Astraeus las-ripper A2.",
+    "wp": {
+     "Twin macro-accelerator cannon": {
+      "prof": {
+       "*": {
+        "s": "10"
+       }
+      }
+     },
+     "Astraeus las-ripper": {
+      "prof": {
+       "*": {
+        "a": "2"
+       }
+      }
+     }
+    }
+   },
    "Deathwatch Kill Team": {
     "s": {
      "T": "5"
@@ -2871,6 +3519,485 @@
    }
   },
   "astra-militarum": {
+   "Militarum Tempestus Command Squad": {
+    "_src": "Special weapons unique per unit; 1 Medi-pack per unit.",
+    "lo": {
+     "m": [
+      [
+       "Tempestor Prime",
+       1,
+       1,
+       [
+        "Tempestus dagger"
+       ],
+       [
+        [
+         "Bolt pistol",
+         [
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Command Rod",
+           null,
+           "While the bearer is leading a unit, that unit can be affected by up to two different Orders at the same time.",
+           null,
+           null
+          ]
+         ],
+         [
+          "Bolt pistol"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ],
+      [
+       "Tempestus Scion",
+       4,
+       4,
+       [
+        "Close combat weapon"
+       ],
+       [
+        [
+         "Hot-shot Lasgun",
+         [
+          [
+           "Hot-shot lasgun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Flamer",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Grenade launcher",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Meltagun",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Hot-shot volley gun",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma gun",
+           1,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Hot-shot lasgun"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ],
+      [
+       "Tempestus Scion w/ Regimental Standard",
+       0,
+       1,
+       [
+        "Hot-shot lasgun",
+        "Close combat weapon"
+       ],
+       [],
+       "Tempestus Scion",
+       null,
+       0
+      ],
+      [
+       "Tempestus Scion w/ Master Vox",
+       0,
+       1,
+       [
+        "Close combat weapon",
+        "Hot-shot laspistol"
+       ],
+       [],
+       "Tempestus Scion",
+       null,
+       0
+      ],
+      [
+       "Tempestus Scion w/ Medi-pack",
+       0,
+       1,
+       [
+        "Close combat weapon",
+        "Hot-shot laspistol"
+       ],
+       [],
+       "Tempestus Scion",
+       [
+        [
+         5,
+         1
+        ]
+       ],
+       0
+      ]
+     ],
+     "mn": 5,
+     "mx": 5
+    },
+    "ml": [
+     [
+      "Tempestor Prime",
+      [
+       "Tempestus dagger"
+      ]
+     ],
+     [
+      "Tempestus Scion",
+      [
+       "Close combat weapon"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Regimental Standard",
+      [
+       "Hot-shot lasgun",
+       "Close combat weapon"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Master Vox",
+      [
+       "Close combat weapon",
+       "Hot-shot laspistol"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Medi-pack",
+      [
+       "Close combat weapon",
+       "Hot-shot laspistol"
+      ]
+     ]
+    ]
+   },
+   "Tempestus Scions": {
+    "_src": "1 Tempestus Scion per unit can replace hot-shot lasgun with hot-shot laspistol and vox-caster; duplicate vox model group removed.",
+    "lo": {
+     "m": [
+      [
+       "Tempestor",
+       1,
+       1,
+       [],
+       [
+        [
+         "Hot-shot Laspistol",
+         [
+          [
+           "Hot-shot laspistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Bolt pistol",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Plasma pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Hot-shot laspistol"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Chainsword",
+         [
+          [
+           "Chainsword",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Power fist",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Power weapon",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Chainsword"
+         ],
+         1,
+         null,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ],
+      [
+       "Tempestus Scion",
+       4,
+       9,
+       [
+        "Close combat weapon"
+       ],
+       [
+        [
+         "Hot-shot lasgun",
+         [
+          [
+           "Hot-shot lasgun",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "hot-shot laspistol + vox-caster",
+           1,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Hot-shot lasgun"
+         ],
+         1,
+         1,
+         0
+        ]
+       ],
+       null,
+       null,
+       0
+      ],
+      [
+       "Tempestus Scion w/ Flamer",
+       0,
+       2,
+       [
+        "Close combat weapon",
+        "Flamer"
+       ],
+       [],
+       "Tempestus Scion",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "Tempestus Scion w/ Grenade launcher",
+       0,
+       2,
+       [
+        "Close combat weapon",
+        "Grenade launcher"
+       ],
+       [],
+       "Tempestus Scion",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "Tempestus Scion w/ Hot-shot volley gun",
+       0,
+       2,
+       [
+        "Close combat weapon",
+        "Hot-shot volley gun"
+       ],
+       [],
+       "Tempestus Scion",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "Tempestus Scion w/ Meltagun",
+       0,
+       2,
+       [
+        "Close combat weapon",
+        "Meltagun"
+       ],
+       [],
+       "Tempestus Scion",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ],
+      [
+       "Tempestus Scion w/ Plasma gun",
+       0,
+       2,
+       [
+        "Close combat weapon",
+        "Plasma gun"
+       ],
+       [],
+       "Tempestus Scion",
+       [
+        [
+         5,
+         1
+        ],
+        [
+         10,
+         2
+        ]
+       ],
+       0
+      ]
+     ],
+     "mn": 5,
+     "mx": 10
+    },
+    "ml": [
+     [
+      "Tempestor",
+      []
+     ],
+     [
+      "Tempestus Scion",
+      [
+       "Hot-shot lasgun",
+       "Close combat weapon"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Flamer",
+      [
+       "Close combat weapon",
+       "Flamer"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Grenade launcher",
+      [
+       "Close combat weapon",
+       "Grenade launcher"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Hot-shot volley gun",
+      [
+       "Close combat weapon",
+       "Hot-shot volley gun"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Meltagun",
+      [
+       "Close combat weapon",
+       "Meltagun"
+      ]
+     ],
+     [
+      "Tempestus Scion w/ Plasma gun",
+      [
+       "Close combat weapon",
+       "Plasma gun"
+      ]
+     ]
+    ]
+   },
    "Death Korps of Krieg": {
     "wa_add": [
      [
@@ -4690,6 +5817,36 @@
    }
   },
   "deathwatch": {
+   "Fortis Kill Team": {
+    "_src": "Pyreblaster A3 AP-1 Blast 1 Torrent.",
+    "wp": {
+     "Pyreblaster": {
+      "prof": {
+       "*": {
+        "a": "3",
+        "ap": "-1",
+        "kw": [
+         "Blast 1",
+         "Torrent"
+        ]
+       }
+      }
+     }
+    }
+   },
+   "Spectrus Kill Team": {
+    "_src": "Instigator bolt carbine A2 BS 2+.",
+    "wp": {
+     "Instigator bolt carbine": {
+      "prof": {
+       "*": {
+        "a": "2",
+        "bs": "2+"
+       }
+      }
+     }
+    }
+   },
    "Damned Legionnaires": {
     "lo": {
      "m": [
@@ -4824,6 +5981,342 @@
      ],
      "mn": 10,
      "mx": 10
+    }
+   }
+  }
+,
+  "adepta-sororitas": {
+   "Mortifiers": {
+    "_src": "Any number of models can each replace their 2 heavy bolters and twin penitent buzz-blades; Anchorite Sarcophagus stays 1 per unit.",
+    "lo": {
+     "m": [
+      [
+       "Mortifier",
+       1,
+       2,
+       [],
+       [
+        [
+         "Melee Weapons",
+         [
+          [
+           "Twin Penitent Buzz-Blades",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Twin Penitent Flails",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Penitent Buzz-Blade and Penitent Flail",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "Twin Penitent Buzz-Blades"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Ranged Weapons",
+         [
+          [
+           "2 Heavy Bolters",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "2 Mortifier Flamers",
+           null,
+           null,
+           null,
+           null
+          ],
+          [
+           "Heavy Bolter and Mortifier Flamer",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [
+          "2 Heavy Bolters"
+         ],
+         1,
+         null,
+         0
+        ],
+        [
+         "Anchorite Sarcophagus",
+         [
+          [
+           "Anchorite Sarcophagus",
+           1,
+           "The bearer has a Move characteristic of 7\" and a Save Characteristic of 3+.",
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ]
+       ],
+       null,
+       null,
+       0
+      ]
+     ],
+     "mn": 1,
+     "mx": 2
+    }
+   }
+  }
+,
+  "tau-empire": {
+   "Stealth Battlesuits": {
+    "_src": "1 Stealth Shas'ui per unit can be equipped with 1 homing beacon.",
+    "lo": {
+     "m": [
+      [
+       "Stealth Shas'ui w/ burst cannon",
+       2,
+       4,
+       [
+        "Battlesuit fists",
+        "Burst cannon"
+       ],
+       [],
+       null,
+       null,
+       0
+      ],
+      [
+       "Stealth Shas'ui w/ fusion blaster",
+       0,
+       2,
+       [
+        "Battlesuit fists",
+        "Fusion blaster"
+       ],
+       [],
+       "Stealth Shas'ui w/ burst cannon",
+       null,
+       0
+      ],
+      [
+       "Stealth Shas'vre",
+       1,
+       1,
+       [
+        "Battlesuit fists",
+        "Burst cannon"
+       ],
+       [
+        [
+         "Pulse pistol",
+         [
+          [
+           "Pulse pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ],
+        [
+         "Drone 1",
+         [
+          [
+           "Gun Drone",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Marker Drone",
+           1,
+           "The bearer’s unit has the Markerlight keyword and can act as an Observer unit for another unit even if it Advanced this turn.",
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ],
+        [
+         "Drone 2",
+         [
+          [
+           "Gun Drone",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Marker Drone",
+           1,
+           "The bearer’s unit has the Markerlight keyword and can act as an Observer unit for another unit even if it Advanced this turn.",
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ]
+       ],
+       null,
+       null,
+       0
+      ],
+      [
+       "Stealth Shas'vre w/ fusion blaster",
+       0,
+       1,
+       [
+        "Battlesuit fists",
+        "Fusion blaster"
+       ],
+       [
+        [
+         "Pulse pistol",
+         [
+          [
+           "Pulse pistol",
+           null,
+           null,
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ],
+        [
+         "Drone 1",
+         [
+          [
+           "Gun Drone",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Marker Drone",
+           1,
+           "The bearer’s unit has the Markerlight keyword and can act as an Observer unit for another unit even if it Advanced this turn.",
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ],
+        [
+         "Drone 2",
+         [
+          [
+           "Gun Drone",
+           1,
+           null,
+           null,
+           null
+          ],
+          [
+           "Marker Drone",
+           1,
+           "The bearer’s unit has the Markerlight keyword and can act as an Observer unit for another unit even if it Advanced this turn.",
+           null,
+           null
+          ]
+         ],
+         [],
+         0,
+         null,
+         1
+        ]
+       ],
+       "Stealth Shas'vre",
+       null,
+       0
+      ]
+     ],
+     "u": [
+      [
+       "Unit Composition",
+       [
+        [
+         "Stealth Shas'ui w/ fusion blaster",
+         null,
+         null,
+         null,
+         null
+        ],
+        [
+         "Stealth Shas'vre w/ fusion blaster",
+         null,
+         null,
+         null,
+         null
+        ]
+       ],
+       [
+        "Stealth Shas'ui w/ fusion blaster"
+       ],
+       1,
+       2,
+       0
+      ],
+      [
+       "Homing beacon",
+       [
+        [
+         "Homing beacon",
+         1,
+         "Once per battle, you can use the Rapid Ingress Stratagem for 0CP. The target must be set up within 3\" of the bearer’s unit and more than 8\" away from all enemy units.\n**Designer’s Note:** *Place a Homing Beacon token next to this unit, removing it once this ability is used.*",
+         null,
+         null
+        ]
+       ],
+       [],
+       0,
+       1,
+       1
+      ]
+     ],
+     "mn": 5,
+     "mx": 5
     }
    }
   }
