@@ -122,8 +122,9 @@ test("the same per-model wording is not left as a unit-wide max of 1", () => {
   const anchor = C.getLoadout(mort, { lo: { c: { Mortifier: 2 }, p: { "Mortifier|Anchorite Sarcophagus": { "Anchorite Sarcophagus": 2 } } } }, 2);
   assert.equal(anchor.p["Mortifier|Anchorite Sarcophagus"]["Anchorite Sarcophagus"], 1);
   const stealth = P.factions.find((f) => f.id === "tau-empire").units.find((x) => x.n === "Stealth Battlesuits");
-  const beacon = C.getLoadout(stealth, { lo: { c: { "Stealth Shas'ui w/ burst cannon": 4, "Stealth Shas'vre": 1 }, p: { "Stealth Shas'ui w/ burst cannon|Homing beacon": { "Homing beacon": 2 } } } }, 5);
-  assert.equal(beacon.p["Stealth Shas'ui w/ burst cannon|Homing beacon"]["Homing beacon"], 1);
+  const beacon = C.getLoadout(stealth, { lo: { c: { "Stealth Shas'ui w/ burst cannon": 2, "Stealth Shas'ui w/ fusion blaster": 2, "Stealth Shas'vre": 1 }, p: { "*|Homing beacon": { "Homing beacon": 2 } } } }, 5);
+  assert.equal(beacon.p["*|Homing beacon"]["Homing beacon"], 1);
+  assert.ok(!stealth.lo.m.some((m) => (m[4] || []).some((sl) => sl[0] === "Homing beacon")), "Homing beacon is a single unit slot");
 });
 
 test("Accelerator Mandible (targets a friendly unit within 3\") is not a change to the Macrocytes profile", () => {
