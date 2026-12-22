@@ -1,10 +1,12 @@
 # Daily data refresh + GitHub Pages publish for Muster.
+# Monday 23:17 UTC also runs so Meta win rates catch weekend tournament results.
 # See README "Deploy".
 name: Refresh points & publish
 
 on:
   schedule:
     - cron: "37 9 * * *"    # daily 09:37 UTC (04:37 CDT / 03:37 CST), off-peak
+    - cron: "17 23 * * 1"   # Monday 23:17 UTC (17:17 CST / 18:17 CDT): Meta after weekend events
   workflow_dispatch: {}
   push:
     branches: [main]      # every push to main: tests + deploy (no scrape). The bot's data commits use GITHUB_TOKEN and don't re-trigger.
@@ -64,6 +66,9 @@ jobs:
         if: github.event_name != 'push'
         id: refresh
         continue-on-error: true
+        env:
+          # Monday evening run must land fresh listhammer stats; daily runs still keep the last good Meta file.
+          REQUIRE_FRESH_WINRATES: ${{ github.event.schedule == '17 23 * * 1' && '1' || '0' }}
         run: bash scripts/refresh.sh
       - uses: actions/setup-node@v4
         with:
@@ -94,6 +99,30 @@ jobs:
           path: audit/out/
           if-no-files-found: ignore
           retention-days: 14
+      # Monday evening Meta guarantee: the scrape above must have succeeded this run, and the published
+      # winrates.json must carry that scrape's weekend dates. A stale November snapshot fails the job
+      # instead of silently republishing last month's Meta tab.
+      - name: Monday Meta refresh must publish this weekend's listhammer stats
+        if: github.event.schedule == '17 23 * * 1'
+        run: |
+          set -euo pipefail
+          if [ ! -f data/.winrates_fresh ]; then
+            echo "::error::Monday Meta refresh did not fetch fresh listhammer win rates"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, sys
+          fresh = json.load(open("data/winrates.json"))
+          pub = json.load(open("app/data/winrates.json"))
+          fd, pd = (fresh.get("date_range") or {}).get("dates"), (pub.get("date_range") or {}).get("dates")
+          print(f"scraped {fresh.get('fetched_at')} {fd}; published {pub.get('fetched_at')} {pd}")
+          if not fd or fd != pd:
+              print("::error::Published Meta dates do not match the Monday listhammer scrape")
+              sys.exit(1)
+          if "weekend" not in (pub.get("datasets") or {}):
+              print("::error::Published Meta data is missing the This Weekend view")
+              sys.exit(1)
+          PY
       - name: Commit refreshed data
         if: github.event_name != 'push'
         run: |

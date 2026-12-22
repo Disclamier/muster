@@ -623,6 +623,16 @@ test("listhammer scraper reads the Dec 2026 stats heading and detachmentIndividu
   assert.match(src, /detachmentIndividuals/);
 });
 
+test("Monday evening workflow refreshes Meta win rates after weekend events", () => {
+  const wf = fs.readFileSync(path.join(__dirname, "..", ".github", "workflows", "refresh.yml"), "utf8");
+  const sh = fs.readFileSync(path.join(__dirname, "..", "scripts", "refresh.sh"), "utf8");
+  assert.match(wf, /cron: "17 23 \* \* 1"/);
+  assert.match(wf, /REQUIRE_FRESH_WINRATES/);
+  assert.match(wf, /Monday Meta refresh must publish this weekend's listhammer stats/);
+  assert.match(sh, /REQUIRE_FRESH_WINRATES/);
+  assert.match(sh, /data\/\.winrates_fresh/);
+});
+
 test("dark mode stylesheet: footer and surfaces are dark", () => {
   const css = fs.readFileSync(path.join(APP, "css/app.css"), "utf8");
   const dark = css.match(/html\[data-theme="dark"\] \{([^}]*)\}/)[1];

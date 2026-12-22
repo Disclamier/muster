@@ -5,6 +5,7 @@
 #   GrimSlate failure / too few factions     -> keep old grimslate.json (CI: restored from the Actions cache),
 #                                               still rebuild with fresh MFM; with NO GrimSlate data at all -> abort
 #   Win rates failure                        -> keep the previously published winrates
+#                                               (Monday evening: REQUIRE_FRESH_WINRATES=1 makes that fatal)
 #   Core rules failure                       -> keep the previously published core_rules.json
 #   Built data unchanged (same content hash) -> app/data left untouched (no daily commit churn)
 set -uo pipefail
@@ -57,6 +58,8 @@ echo "== Faction artwork (MFM tiles -> app/assets/factions, existing images kept
 "$PY" scraper/fetch_images.py || echo "!! image download failed - keeping existing images" >&2
 
 echo "== Meta win rates (listhammer.info, non-fatal; previous winrates.json kept on failure)"
+rm -f data/.winrates_fresh
+WINRATES_OK=0
 if "$PY" scraper/fetch_winrates.py --out "$TMP/winrates.json" && "$PY" - "$TMP/winrates.json" <<'PYEOF'
 import json, sys
 d = json.load(open(sys.argv[1])); n = len([f for f in d["factions"] if f.get("matchups")])
@@ -67,6 +70,8 @@ sys.exit(0 if len(d["factions"]) >= 20 and n >= 15 and "weekend" in ds else 1)
 PYEOF
 then
   cp "$TMP/winrates.json" data/winrates.json
+  date -u +%Y-%m-%dT%H:%M:%SZ > data/.winrates_fresh
+  WINRATES_OK=1
 else
   echo "!! win-rate fetch failed or looks incomplete - keeping previous winrates.json" >&2
 fi
@@ -156,5 +161,10 @@ PYEOF
   echo "OK: $(tr -d '\n ' < app/data/version.json)"
 else
   echo "!! build failed or GrimSlate merge looks incomplete - app data unchanged" >&2
+  exit 1
+fi
+
+if [ "${REQUIRE_FRESH_WINRATES:-0}" = 1 ] && [ "$WINRATES_OK" != 1 ]; then
+  echo "!! Monday Meta refresh requires fresh listhammer win rates" >&2
   exit 1
 fi
