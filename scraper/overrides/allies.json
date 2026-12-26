@@ -303,6 +303,76 @@
    ],
    "src": "Chaos Daemons army rule 'Daemonic Pact' (GW app / Wahapedia 11e); per-god Battleline ratio as BSData wh40k-11e Daemons Library '<God> non-Battleline' categories",
    "text": "Daemonic Pact (Chaos Daemons army rule): if every model in your army has the CHAOS KNIGHTS or HERETIC ASTARTES keyword, you can include LEGIONES DAEMONICA units. Combined points: Incursion up to 250, Strike Force up to 500, Onslaught up to 750. None of these models can be your WARLORD or be given Enhancements. For each of KHORNE, TZEENTCH, NURGLE and SLAANESH, the number of non-BATTLELINE units with that keyword you include this way cannot be greater than the number of BATTLELINE units with that keyword. (Shadow of Chaos does not apply to these units.)"
+  },
+  {
+   "to": [
+    "adepta-sororitas",
+    "adeptus-custodes",
+    "adeptus-mechanicus",
+    "astra-militarum",
+    "black-templars",
+    "blood-angels",
+    "dark-angels",
+    "deathwatch",
+    "grey-knights",
+    "imperial-agents",
+    "imperial-knights",
+    "space-marines",
+    "space-wolves"
+   ],
+   "from": "titan-legions",
+   "label": "Titanic Support",
+   "units": [
+    "Warhound Titan",
+    "Reaver Titan",
+    "Warbringer Nemesis Titan",
+    "Warlord Titan"
+   ],
+   "req_kw": "Imperium",
+   "titans": true,
+   "uc": {
+    "cats": [
+     {
+      "name": "Titan",
+      "kw": "Titanic",
+      "max": 1
+     }
+    ]
+   },
+   "src": "Adeptus Titanicus army rule Titanic Support (GW Imperial Armour: Titans; Wahapedia 11e; New Recruit Show Titans)",
+   "text": "Titanic Support: if every model in your army has the IMPERIUM keyword, you can include 1 ADEPTUS TITANICUS model in your army, even if it does not have the Faction keyword you selected in the Select Army Faction step."
+  },
+  {
+   "to": [
+    "chaos-space-marines",
+    "death-guard",
+    "emperors-children",
+    "thousand-sons",
+    "world-eaters",
+    "chaos-daemons",
+    "chaos-knights"
+   ],
+   "from": "chaos-titan-legions",
+   "label": "Titanic Support",
+   "units": [
+    "Chaos Warhound Titan",
+    "Chaos Reaver Titan",
+    "Chaos Warbringer Nemesis Titan",
+    "Chaos Warlord Titan"
+   ],
+   "req_kw": "Chaos",
+   "titans": true,
+   "uc": {
+    "cats": [
+     {
+      "name": "Titan",
+      "kw": "Titanic",
+      "max": 1
+     }
+    ]
+   },
+   "src": "Titanicus Traitoris keyword swap of Titanic Support (GW Imperial Armour: Titans; 40k.app Chaos Titan Legions; New Recruit Show Titans)",
+   "text": "Titanic Support: if every model in your army has the CHAOS keyword, you can include 1 TITANICUS TRAITORIS model in your army, even if it does not have the Faction keyword you selected in the Select Army Faction step."
   }
  ]
 }

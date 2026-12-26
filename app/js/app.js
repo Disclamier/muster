@@ -881,7 +881,7 @@
   }
   function renderCatalogBody(l, F, c) {
     const copies = {}; for (const e of l.entries) copies[e.unit] = (copies[e.unit] || 0) + 1;
-    let units = F.f.units.filter((u) => l.showLegends || !u.lg || copies[u.n]).map((u) => C.allyView(u, l, F));   // detachment ally rules (Reaper's Wager Harlequins)
+    let units = F.f.units.filter((u) => (l.showLegends || !u.lg || copies[u.n]) && (l.showTitans || !u.tn || copies[u.n])).map((u) => C.allyView(u, l, F));   // detachment ally rules (Reaper's Wager Harlequins); Titans hidden until Show Titans
     // units that need a detachment the list doesn't have (e.g. Blood Legions daemons -> Khorne Daemonkin)
     const lockedAll = units.filter((u) => !C.unitAllowed(u, l).ok);
     units = units.filter((u) => C.unitAllowed(u, l).ok || copies[u.n] || l.showLocked);
@@ -895,12 +895,12 @@
           const n = copies[u.n] || 0; const lim = C.unitLimit(u, size, blg); let al = C.unitAllowed(u, l);
           if (al.ok && u.af) al = C.allyAddCheck(u, c.allies, size, C.minCost(u, n + 1));   // allied: points cap / Daemonic Pact god ratio
           if (!al.ok) return `<div class="crow locked" data-unit="${esc(u.n)}" data-testid="locked-unit" title="${esc(al.reason)}">
-            ${pts(C.minCost(u, n + 1))}<span class="cname">${esc(u.n)}${u.lg ? `<span class="tag">Legends</span>` : ""}<span class="why">🔒 ${esc(al.reason)}</span></span>
+            ${pts(C.minCost(u, n + 1))}<span class="cname">${esc(u.n)}${u.lg ? `<span class="tag">Legends</span>` : ""}${u.tn ? `<span class="tag">Titan</span>` : ""}<span class="why">🔒 ${esc(al.reason)}</span></span>
             <span class="cnt">${n ? n : ""}</span>
             <button class="ibtn" data-action="preview-unit" data-unit="${esc(u.n)}" title="View">${icon("eye")}</button>
             <button class="ibtn add" disabled title="${esc(al.reason)}">${icon("plusbox")}</button></div>`;
           return `<div class="crow" data-action="add-unit" data-unit="${esc(u.n)}" title="Add ${esc(u.n)}">
-            ${pts(C.minCost(u, n + 1))}<span class="cname">${esc(u.n)}${u.lg ? `<span class="tag">Legends</span>` : ""}${chgMark(u)}</span>
+            ${pts(C.minCost(u, n + 1))}<span class="cname">${esc(u.n)}${u.lg ? `<span class="tag">Legends</span>` : ""}${u.tn ? `<span class="tag">Titan</span>` : ""}${chgMark(u)}</span>
             <span class="cnt${lim != null && n > lim ? " over" : ""}">${lim != null ? `${n}/${lim}` : n ? n : ""}</span>
             <button class="ibtn" data-action="preview-unit" data-unit="${esc(u.n)}" title="View">${icon("eye")}</button>
             <button class="ibtn add" data-action="add-unit" data-unit="${esc(u.n)}" title="Add">${icon("plusbox", "green")}</button></div>`;
@@ -975,9 +975,10 @@
         <div class="dd-list" role="radiogroup" aria-label="Force Disposition">${ds.length ? `<label class="opt${!l.disposition ? " sel" : ""}"><input type="radio" name="disp" value="" ${!l.disposition ? "checked" : ""} data-change="disp"><span class="on muted">None</span></label>` +
           ds.map((d) => `<label class="opt${l.disposition === d ? " sel" : ""}" data-testid="disp-opt"><input type="radio" name="disp" value="${esc(d)}" ${l.disposition === d ? "checked" : ""} data-change="disp"><span class="on">${dispChip(d)}</span></label>`).join("")
           : `<span class="muted">Select a detachment first; each detachment lists the Force Dispositions it offers.</span>`}</div></details>
-      <details class="cfg-dd opts-dd" data-dd="opts" data-testid="opts-dd"${ddOpen("opts")}><summary class="cfgrow" data-testid="cfg-opts"><span class="dd-l">Options</span><span class="dd-v"><span class="dd-vn muted">${[l.showLegends ? "Legends" : "", l.leadersOwnCat ? "Characters separate" : ""].filter(Boolean).join(" · ") || "Default"}</span>${caret}</span></summary>
+      <details class="cfg-dd opts-dd" data-dd="opts" data-testid="opts-dd"${ddOpen("opts")}><summary class="cfgrow" data-testid="cfg-opts"><span class="dd-l">Options</span><span class="dd-v"><span class="dd-vn muted">${[l.showLegends ? "Legends" : "", l.showTitans && C.factionHasTitans(F) ? "Titans" : "", l.leadersOwnCat ? "Characters separate" : ""].filter(Boolean).join(" · ") || "Default"}</span>${caret}</span></summary>
         <div class="dd-list">
           <label class="cfgrow"><span class="n"><b>Show Legends</b></span><input type="checkbox" ${l.showLegends ? "checked" : ""} data-change="legends" data-testid="legends"></label>
+          ${C.factionHasTitans(F) ? `<label class="cfgrow"><span class="n"><b>Show Titans</b></span><input type="checkbox" ${l.showTitans ? "checked" : ""} data-change="titans" data-testid="titans"></label>` : ""}
           <label class="cfgrow" title="Off: attached Leaders/Support units appear inside their bodyguard unit's card"><span class="n"><b>Attached characters in their own category</b></span><input type="checkbox" ${l.leadersOwnCat ? "checked" : ""} data-change="leaders-own" data-testid="leaders-own"></label>
           <div class="cfgnote" data-testid="cfg-note">Enhancements ${c.enhCount}${c.enhLimit != null ? " / " + c.enhLimit : ""} · Units ${c.units} pts · Enhancements ${c.enhancements} pts</div>
         </div></details>
@@ -2540,6 +2541,7 @@
   const changes = {
     "stats-nocount": (t) => { if (MS) MS.setNoCount(t.checked); toast(t.checked ? "Your visits on this device are not counted" : "Your visits on this device are counted"); },
     "legends": (t) => mutate((l) => { l.showLegends = t.checked; }),
+    "titans": (t) => mutate((l) => { l.showTitans = t.checked; }),
     "show-locked": (t) => mutate((l) => { l.showLocked = t.checked; }),
     "leaders-own": (t) => mutate((l) => { if (t.checked) l.leadersOwnCat = true; else delete l.leadersOwnCat; }),
     "attach": (t) => mutate((l) => { const e = l.entries.find((x) => x.uid === S.ui.panel.uid); if (!e) return; if (t.value) e.attach = t.value; else delete e.attach; }),

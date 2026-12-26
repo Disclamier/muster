@@ -367,6 +367,35 @@ def normalize_inv(datasheets, stats):
     stats["inv_text_shortened"] = stats.get("inv_text_shortened", 0) + n
 
 
+def apply_titanicus_traitoris(factions, ds, stats):
+    """Chaos Titan Legions use the Adeptus Titanicus datasheets with IMPERIUM -> CHAOS (Titanicus Traitoris)."""
+    f = next((x for x in factions if x["id"] == "chaos-titan-legions"), None)
+    if not f:
+        return
+    n = 0
+    for u in f.get("units") or []:
+        if u.get("af"):
+            continue
+        kw = list(u.get("kw") or [])
+        swapped = ["Chaos" if str(k) == "Imperium" else k for k in kw]
+        if "Chaos" not in swapped:
+            swapped.append("Chaos")
+        if swapped != kw:
+            u["kw"] = swapped; n += 1
+        if u.get("fk") == "Adeptus Titanicus":
+            u["fk"] = "Titanicus Traitoris"
+    fd = (ds or {}).get("chaos-titan-legions") or {}
+    for name, d in (fd.get("units") or {}).items():
+        if not str(name).startswith("Chaos"):
+            continue
+        for a in d.get("ab") or []:
+            if len(a) > 1 and isinstance(a[1], str) and "friendly Imperium model" in a[1]:
+                a[1] = a[1].replace("friendly Imperium model", "friendly Chaos model"); n += 1
+        if d.get("kw"):
+            d["kw"] = ["Chaos" if str(k) == "Imperium" else k for k in d["kw"]]
+    stats["titanicus_traitoris_swaps"] = stats.get("titanicus_traitoris_swaps", 0) + n
+
+
 def apply_allies(factions, ds, stats):
     """Allied units from faction rules (overrides/allies.json): copy the source faction's units in as a group with a points cap."""
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "overrides", "allies.json")
@@ -395,9 +424,10 @@ def apply_allies(factions, ds, stats):
         for u in (src or {}).get("units", []):
             kw = set(u.get("kw") or [])
             ok = r.get("all") or u["n"] in r.get("units", []) or kw & set(r.get("kw_any", [])) or (u.get("fk") in r.get("fk_any", []))
-            if not ok or kw & set(r.get("kw_none", [])) or u["n"] in have or u.get("req") or (u.get("grp") and not (u.get("fk") in r.get("fk_any", []) or kw & set(r.get("kw_any", [])))):
+            if not ok or u.get("af") or kw & set(r.get("kw_none", [])) or u["n"] in have or u.get("req") or (u.get("grp") and not (u.get("fk") in r.get("fk_any", []) or kw & set(r.get("kw_any", [])))):
                 continue
             c = json.loads(json.dumps(u)); c["grp"] = r["label"]; c["ally"] = al; c["af"] = r["from"]
+            if r.get("titans"): c["tn"] = 1   # Titanic Support: hidden until the list's Show Titans option is on
             if r.get("src_kw") and r["src_kw"] not in (c.get("kw") or []): c["kw"] = (c.get("kw") or []) + [r["src_kw"]]   # every Knight carries its allegiance keyword
             to["units"].append(c); n += 1
             if u["n"] in ds.get(r["from"], {}).get("units", {}):
@@ -835,6 +865,7 @@ def main():
         print(f"warning: GrimSlate data unavailable ({e}); building MFM-only", file=sys.stderr)
         gs = {"factions": []}
     factions, stats, unmatched = merge(mfm, gs)
+    apply_titanicus_traitoris(factions, merge.datasheets, stats)
     apply_allies(factions, merge.datasheets, stats)
     normalize_inv(merge.datasheets, stats)
     ids = {f["id"]: f["name"] for f in factions}

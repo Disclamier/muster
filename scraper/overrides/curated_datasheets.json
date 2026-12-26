@@ -1109,7 +1109,7 @@
     "src": "curated: Wahapedia wh40k11ed; statline + 5+ InSv (ranged) confirmed by New Recruit (BSData)",
     "inv": "5+",
     "kw": [
-     "Imperium",
+     "Chaos",
      "Vehicle",
      "Walker",
      "Titanic",
@@ -1286,7 +1286,7 @@
     "src": "curated: Wahapedia wh40k11ed; statline + 5+ InSv (ranged) confirmed by New Recruit (BSData)",
     "inv": "5+",
     "kw": [
-     "Imperium",
+     "Chaos",
      "Towering",
      "Titanic",
      "Reaver Titan",
@@ -1545,7 +1545,7 @@
     "kw": [
      "Titanic",
      "Warlord Titan",
-     "Imperium",
+     "Chaos",
      "Frame",
      "Towering",
      "Walker",
@@ -1731,7 +1731,7 @@
      ],
      [
       "Titanic Fire Support",
-      "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a friendly Imperium model makes an attack that targets that enemy unit, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1."
+      "In your Shooting phase, after this model has shot, select one enemy unit hit by one or more of those attacks. Until the end of the phase, each time a friendly Chaos model makes an attack that targets that enemy unit, on a Critical Wound, improve the Armour Penetration characteristic of that attack by 1."
      ]
     ],
     "cr": [
@@ -1751,7 +1751,7 @@
      "Vehicle",
      "Towering",
      "Frame",
-     "Imperium",
+     "Chaos",
      "Warbringer Nemesis Titan"
     ]
    }
