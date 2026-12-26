@@ -1116,7 +1116,7 @@ test("datasheet abilities: separate Core / Faction / Abilities / Auras / Wargear
   assert.ok(m.querySelector("[data-testid=ds-gained]"));
   const css = read("css/app.css");
   assert.match(css, /\.ab-card\.aura \{/); assert.match(css, /html\[data-theme="dark"\] \.ab-card\.aura/);
-  assert.match(read("sw.js"), /muster-shell-v77/);
+  assert.match(read("sw.js"), /muster-shell-v78/);
 });
 
 /* ---------------------------------------------------------------- accounts + cloud sync (Supabase REST, mocked) */
@@ -2007,12 +2007,17 @@ test("compact Configuration: Battle Size / Detachment / Force Disposition / Opti
     assert.ok(!d.querySelector("[data-testid=disp-dd]").open, "closed after picking");
     assert.ok(d.querySelector("[data-testid=cfg-disp] .dispc") && !d.querySelector("[data-testid=cfg-disp] .need"));
   }
-  // Options dropdown holds the two checkboxes + totals, collapsed by default
+  // Options dropdown holds the checkboxes + totals, collapsed by default
   const od = d.querySelector("[data-testid=opts-dd]");
-  assert.ok(!od.open && od.querySelector("[data-testid=legends]") && od.querySelector("[data-testid=leaders-own]") && od.querySelector("[data-testid=cfg-note]"));
+  assert.ok(!od.open && od.querySelector("[data-testid=legends]") && od.querySelector("[data-testid=titans]") && od.querySelector("[data-testid=leaders-own]") && od.querySelector("[data-testid=cfg-note]"));
   change(w, od.querySelector("[data-testid=legends]"), true);
   assert.equal(l.showLegends, true);
   assert.match(d.querySelector("[data-testid=cfg-opts]").textContent, /Legends/);
+  assert.equal(d.querySelector("#catcol [data-unit='Chaos Warhound Titan']"), null, "Titans stay hidden until Show Titans");
+  change(w, d.querySelector("[data-testid=titans]"), true);
+  assert.equal(l.showTitans, true);
+  assert.match(d.querySelector("[data-testid=cfg-opts]").textContent, /Titans/);
+  assert.ok(d.querySelector("#catcol [data-unit='Chaos Warhound Titan']"), "Show Titans reveals Chaos Titan Legions allies");
   // rules & stratagems after the units, one collapsed row per detachment
   const more = d.querySelector("[data-testid=cfg-more]");
   const cards = [...d.querySelectorAll(".roster > .card, .roster .card")];
@@ -2976,4 +2981,25 @@ test("World Eaters: Blessings of Khorne chart is its own row directly under Batt
   const sm = d.querySelector(".cfgcard .sect-body");
   assert.ok(!sm.querySelector("[data-testid=bless-dd]"));
   assert.equal(sm.querySelector("[data-testid=size-dd]").nextElementSibling, sm.querySelector("[data-testid=cfg-army]"));
+});
+
+test("Show Titans: Imperium lists get the toggle and Titan allies; Necrons do not", async () => {
+  const { w, d } = makeApp();
+  await until(() => d.querySelector(".lists-page"));
+  const sm = await openFactionList(w, d, "space-marines");
+  const od = d.querySelector("[data-testid=opts-dd]");
+  assert.ok(od.querySelector("[data-testid=titans]"), "Space Marines can take Titans");
+  assert.equal(d.querySelector("#catcol [data-unit='Warhound Titan']"), null);
+  change(w, od.querySelector("[data-testid=titans]"), true);
+  assert.equal(sm.showTitans, true);
+  const hound = d.querySelector("#catcol [data-unit='Warhound Titan']");
+  assert.ok(hound);
+  assert.match(hound.textContent, /1,?100/);
+  click(w, hound.querySelector("[data-action=preview-unit]"));
+  const panel = await until(() => d.querySelector(".panel [data-testid=profiles], .panel [data-testid=ds-stats]"));
+  assert.match(panel.textContent, /Warhound Titan|T\s*13|W\s*40/);
+  const nec = await openFactionList(w, d, "necrons");
+  assert.equal(d.querySelector("[data-testid=titans]"), null, "Necrons cannot take Titans");
+  assert.equal(nec.showTitans, false);
+  assert.equal(d.querySelector("#catcol [data-unit='Warhound Titan']"), null);
 });

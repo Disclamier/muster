@@ -87,6 +87,12 @@
     const ok = u.req.some((d) => (list.dets || []).includes(d));
     return { ok, reason: ok ? "" : `Only with the ${u.req.join(" or ")} detachment` };
   }
+  /* Titanic Support allies (u.tn): shown only when the list's Show Titans option is on, like Legends */
+  const isTitanAlly = (u) => !!(u && u.tn);
+  function factionHasTitans(F) {
+    const units = (F && F.f && F.f.units) || (F && F.units) || [];
+    return units.some(isTitanAlly);
+  }
 
   /* ---------------------------------------------------------------- leaders / support attachment */
   const unitKey = (n) => norm(String(n || "").replace(/\s*\[Legends\]\s*$/i, ""));
@@ -377,7 +383,7 @@
   function newList({ name, faction, sub, size }) {
     const now = new Date().toISOString();
     return { id: uid(), name: name || "Unnamed list", faction, sub: sub || faction, size: size || "strikeforce",
-      dets: [], entries: [], showLegends: false, created: now, updated: now, app: "muster", schema: 1 };
+      dets: [], entries: [], showLegends: false, showTitans: false, created: now, updated: now, app: "muster", schema: 1 };
   }
   function newEntry(unit) {
     return { uid: uid(), unit: unit.n, models: defaultModels(unit), wargear: {}, addons: [], enh: null, warlord: false };
@@ -770,7 +776,7 @@
     if (!q) return units;
     const terms = q.split(/\s+/);
     return units.filter((u) => {
-      const hay = [u.n, u.r, ...(u.kw || []), u.lg ? "legends" : "", ...(u.t || []).flatMap((t) => t[2].map((r) => `${r[1]}`))]
+      const hay = [u.n, u.r, ...(u.kw || []), u.lg ? "legends" : "", u.tn ? "titans" : "", ...(u.t || []).flatMap((t) => t[2].map((r) => `${r[1]}`))]
         .join(" | ").toLowerCase();
       return terms.every((t) => {
         const m = t.match(/^([<>]=?)(\d+)$/);
@@ -2984,7 +2990,7 @@
     return kwGenericUnitText(folded, opts.unitName);
   }
 
-  return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, keywordText, KW_WEAPON_EXTRAS, KW_CATEGORY, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
+  return { allyView, detAllyRules, parseListText, buildFromParse, importSummary, tiKey, tiSim, tiDetectFormat, TI_FORMAT_NAMES, allyGodCounts, allyRatioIssues, allyAddCheck, unitMark, markEffects, wargearAbilities, favouredKatah, armyRuleBody, gearWeapons, allyCapText, allyCountIssues, MARKS, markChoices, markRuleActive, leadersOk, enhAttach, detFits, detStatMods, detModEligible, pointsLeft, enhStatMods, applyStatMod, weaponMatches, entryStatMods, pickedGearTexts, setUnitAbilities, statWithMods, rulesIndex, rulesSearch, rulesMarks, ruleText, ruleNorm, scrubList, scrubSourceName, syncTime, pendingPush, syncRow, mergeLists, attachText, unitAllowed, isTitanAlly, factionHasTitans, attachKind, canAttach, attachTargets, enhRestriction, enhEligible, enhancementChoices, groupOf, findUnit, loadoutSummary, fmtLocal, loModel, hasLoadout, getLoadout, setModelCount, loadoutIssues, loadoutWargear, linkedWargear, loadoutLines, loadoutText, defaultCounts, effMin, loN, slotRange, typeMax, optMax, sortRows, metaFaction, metaDetachment, metaRanges, metaHasRtt, metaView, metaDetail, fmtPct, ROLE_ORDER, norm, uid, keywordText, KW_WEAPON_EXTRAS, KW_CATEGORY, indexData, getFaction, getSize, tierFor, modelOptions, pickModelOption, stratTargetText, unitKeywords, unitStratMatch, unitStratagems, addonOptions, defaultModels,
     minCost, unitLimit, battlelineGrants, detBattlelineRules, isCharacter, isEpicHero, isBattleline, isTransport, newList, newEntry, calcList, searchUnits,
     diffData, diffLists, costSummary, listToText, exportLists, importLists, duplicateList,
     EXPORT_FORMATS, exportText, exportYellowscribe, exportYellowscribeRosz, ysCodeFrom, ysResolveGear, zipStore, crc32, discordBlocks, toMarkdown, b64urlEncode, b64urlDecode, shareableList, listFromShareable };
